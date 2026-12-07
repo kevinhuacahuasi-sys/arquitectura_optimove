@@ -1,0 +1,3690 @@
+{
+  "views": {
+    "as-is": {
+      "eyebrow": "01 · AS-IS · SITUACIÓN ACTUAL",
+      "title": "Arquitectura actual de datos",
+      "sub": "Presentación para Alejandro Aguilar (CTO) y Martín (Cloud) · Estado previo a Data Lake y Optimove · Ref. tabla tb_user_operation ≈ 34M filas / 20 GB",
+      "filters": [
+        {
+          "id": "all",
+          "label": "Flujo"
+        },
+        {
+          "id": "op",
+          "label": "Flujo Operativo y BI"
+        },
+        {
+          "id": "ext",
+          "label": "Analítica Digital Externa"
+        },
+        {
+          "id": "pain",
+          "label": "Puntos de Dolor"
+        }
+      ],
+      "viewBox": "0 0 1240 520",
+      "label": "01 · AS-IS",
+      "walkthrough": [
+        {
+          "title": "Canales y Frontend Web",
+          "description": "Usuarios B2C (user_id) y B2B (teléfono) operan sobre Frontend Web, que además envía eventos digitales de forma independiente a Google Analytics y Meta.",
+          "nodes": [
+            "usuarios",
+            "frontend",
+            "ga_meta"
+          ],
+          "edges": [
+            "as1",
+            "as2"
+          ]
+        },
+        {
+          "title": "Núcleo Transaccional (Backend + Aurora OLTP)",
+          "description": "Backend y proveedores de juegos registran apuestas, Wallet, recargas y premios en Aurora MySQL OLTP con tablas fragmentadas por producto y canal.",
+          "nodes": [
+            "frontend",
+            "backend",
+            "proveedores",
+            "aurora_oltp"
+          ],
+          "edges": [
+            "as3",
+            "as4",
+            "as5"
+          ]
+        },
+        {
+          "title": "ETL Nocturno y Stored Procedures",
+          "description": "Procesos nocturnos sin un orquestador corporativo centralizado mueven datos y ejecutan reglas dispersas en SP hacia Aurora BI.",
+          "nodes": [
+            "aurora_oltp",
+            "etl_nocturno",
+            "aurora_bi"
+          ],
+          "edges": [
+            "as6",
+            "as7"
+          ]
+        },
+        {
+          "title": "Carga Analítica sobre Aurora BI",
+          "description": "Power BI, reportes operativos y extracciones manuales consultan directamente Aurora BI, generando contención, lentitud y timeouts reportados.",
+          "nodes": [
+            "aurora_bi",
+            "powerbi",
+            "reportes_manuales"
+          ],
+          "edges": [
+            "as8",
+            "as9"
+          ]
+        }
+      ],
+      "notes": [
+        "Información fragmentada B2B/B2C",
+        "Dependencia de ETL nocturno y SP",
+        "Procesos y extracciones manuales",
+        "Carga analítica y timeouts en BD",
+        "Sin orquestador ni gobierno central",
+        "Analítica digital en terceros"
+      ],
+      "kpis": [],
+      "sections": [
+        {
+          "id": "op",
+          "title": "01 · Canales y operación",
+          "color": "#38bdf8",
+          "members": [
+            "usuarios",
+            "frontend",
+            "backend"
+          ]
+        },
+        {
+          "id": "analytics",
+          "title": "Analítica externa",
+          "color": "#fbbf24",
+          "members": [
+            "ga_meta"
+          ]
+        },
+        {
+          "id": "partners",
+          "title": "Proveedores externos",
+          "color": "#94a3b8",
+          "members": [
+            "proveedores"
+          ]
+        },
+        {
+          "id": "etl",
+          "title": "02 · Plataforma actual · Aurora y ETL",
+          "color": "#818cf8",
+          "members": [
+            "aurora_oltp",
+            "etl_nocturno",
+            "aurora_bi"
+          ]
+        },
+        {
+          "id": "bi",
+          "title": "03 · Reportería",
+          "color": "#34d399",
+          "members": [
+            "powerbi",
+            "reportes_manuales"
+          ]
+        }
+      ]
+    },
+    "mvp": {
+      "eyebrow": "02 · MVP · INTEGRACIÓN OPTIMOVE (BATCH DIARIO)",
+      "title": "Arquitectura mínima viable para Optimove",
+      "sub": "Hito pruebas de integración: 15 de diciembre de 2026 · Reutilización de Aurora BI · Procesamiento incremental, QA y publicación aislada",
+      "filters": [
+        {
+          "id": "all",
+          "label": "Flujo"
+        },
+        {
+          "id": "batch",
+          "label": "Pipeline Batch (4 Etapas)"
+        },
+        {
+          "id": "orch",
+          "label": "Orquestación y Metadatos"
+        },
+        {
+          "id": "error",
+          "label": "Ruta de Error / Cuarentena"
+        }
+      ],
+      "viewBox": "0 0 1320 620",
+      "label": "02 · MVP Optimove",
+      "walkthrough": [
+        {
+          "title": "Control propuesto · disponibilidad de Aurora BI",
+          "description": "Verificar que la carga nocturna terminó correctamente antes de extraer. El mecanismo de confirmación no está confirmado; acordarlo con Martín.",
+          "nodes": [
+            "etl_cierre_bi",
+            "mvp_aurora_bi",
+            "mvp_workflows"
+          ],
+          "edges": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "title": "3–6 · Glue Workflows + Extracción Incremental JDBC",
+          "description": "Glue Workflows lee el watermark y dispara Etapa 1: extracción incremental desde Aurora Reader (sin releer 34M filas) consolidando B2B/B2C.",
+          "nodes": [
+            "mvp_workflows",
+            "mvp_aurora_bi",
+            "mvp_etapa1"
+          ],
+          "edges": [
+            "m3",
+            "m10"
+          ]
+        },
+        {
+          "title": "7 · Persistencia en S3 Zona Interna",
+          "description": "Los datos homologados se guardan en Parquet dentro de S3 privado (con staging, controles y cuarentena), completamente inaccesible para Optimove.",
+          "nodes": [
+            "mvp_etapa1",
+            "mvp_s3_interno",
+            "mvp_catalog"
+          ],
+          "edges": [
+            "m4",
+            "m12"
+          ]
+        },
+        {
+          "title": "8–9 · Contrato Optimove y Pseudonimización",
+          "description": "Etapa 2 transforma hacia Customers, Transactions, Purchases, Draws y Lotteries, aplicando minimización y pseudonimización de PII.",
+          "nodes": [
+            "mvp_s3_interno",
+            "mvp_etapa2"
+          ],
+          "edges": [
+            "m5"
+          ]
+        },
+        {
+          "title": "10–12 · Validación QA y Conciliación con Athena",
+          "description": "Etapa 3 valida esquemas, duplicados, FK, ausencia de PII y concilia importes usando Amazon Athena + Glue Data Catalog.",
+          "nodes": [
+            "mvp_etapa2",
+            "mvp_etapa3",
+            "mvp_athena",
+            "mvp_catalog"
+          ],
+          "edges": [
+            "m6",
+            "m13",
+            "m14",
+            "m15"
+          ]
+        },
+        {
+          "title": "13–15 · Publicación S3 CRM, Optimove y Checkpoint",
+          "description": "Solo si QA aprueba, Etapa 4 publica Parquet + manifest en el bucket aislado S3 CRM para lectura de Optimove y actualiza el watermark.",
+          "nodes": [
+            "mvp_etapa3",
+            "mvp_etapa4",
+            "mvp_s3_crm",
+            "mvp_optimove"
+          ],
+          "edges": [
+            "m7",
+            "m8",
+            "m9"
+          ]
+        },
+        {
+          "title": "Ruta de Error Independiente (Cuarentena + SNS)",
+          "description": "Ante un fallo crítico de QA, se bloquea la publicación, se guarda evidencia en cuarentena sin avanzar watermark y CloudWatch/SNS alerta para reproceso seguro.",
+          "nodes": [
+            "mvp_etapa3",
+            "mvp_error_cuarentena",
+            "mvp_alertas_reproceso"
+          ],
+          "edges": [
+            "m16",
+            "m17"
+          ]
+        }
+      ],
+      "notes": [
+        "Seguridad transversal: AWS IAM, Secrets Manager, AWS KMS (según política), VPC / Endpoints, CloudWatch, SNS, CloudTrail, AWS Budgets, EventBridge (condicional)."
+      ],
+      "kpis": [],
+      "sections": [
+        {
+          "id": "source",
+          "title": "01 · Fuente privada",
+          "color": "#2dd4bf",
+          "members": [
+            "mvp_aurora_bi",
+            "etl_cierre_bi"
+          ]
+        },
+        {
+          "id": "workflow",
+          "title": "Orquestación propuesta",
+          "color": "#818cf8",
+          "members": [
+            "mvp_workflows"
+          ]
+        },
+        {
+          "id": "etl",
+          "title": "02 · Procesamiento e integración",
+          "color": "#38bdf8",
+          "members": [
+            "mvp_etapa1",
+            "mvp_s3_interno",
+            "mvp_etapa2",
+            "mvp_etapa3"
+          ]
+        },
+        {
+          "id": "pub",
+          "title": "03 · Entrega controlada",
+          "color": "#34d399",
+          "members": [
+            "mvp_etapa4",
+            "mvp_s3_crm"
+          ]
+        },
+        {
+          "id": "ext",
+          "title": "CRM externo",
+          "color": "#fbbf24",
+          "members": [
+            "mvp_optimove"
+          ]
+        },
+        {
+          "id": "catalog",
+          "title": "Acceso SQL y catálogo",
+          "color": "#818cf8",
+          "members": [
+            "mvp_catalog",
+            "mvp_athena"
+          ]
+        },
+        {
+          "id": "error",
+          "title": "Observabilidad y contingencia",
+          "color": "#fb7185",
+          "members": [
+            "mvp_error_cuarentena",
+            "mvp_alertas_reproceso"
+          ]
+        }
+      ]
+    },
+    "to-be": {
+      "eyebrow": "03 · TO-BE · DATA LAKE CORPORATIVO (2027)",
+      "title": "Evolución progresiva: Batch diario + Eventos + Medallion",
+      "sub": "Propuesta · eventos propios y batch · publicación CRM aislada · explotación interna separada",
+      "filters": [
+        {
+          "id": "all",
+          "label": "Flujo"
+        },
+        {
+          "id": "batch",
+          "label": "Flujo A · Batch Diario"
+        },
+        {
+          "id": "events",
+          "label": "Flujo B · Eventos (Front/Back)"
+        },
+        {
+          "id": "cdc",
+          "label": "Flujo CDC Opcional"
+        },
+        {
+          "id": "gov",
+          "label": "Orquestación y Gobierno"
+        }
+      ],
+      "viewBox": "0 0 1380 720",
+      "label": "03 · TO-BE Data Lake",
+      "walkthrough": [
+        {
+          "title": "Flujo A · Batch Diario Consolidado",
+          "description": "Aurora MySQL continúa alimentando cargas incrementales, históricas y conciliaciones financieras vía Glue JDBC hacia S3 Bronze.",
+          "nodes": [
+            "tobe_aurora",
+            "tobe_jdbc",
+            "tobe_bronze"
+          ],
+          "edges": [
+            "t8",
+            "t9"
+          ]
+        },
+        {
+          "title": "Flujo B · Eventos Propios Frontend y Backend Outbox",
+          "description": "Frontend instrumentado y Backend con patrón Transactional Outbox envían eventos confirmados al Colector propio (manteniendo GA/Meta solo como destinos).",
+          "nodes": [
+            "tobe_frontend",
+            "tobe_ga_meta",
+            "tobe_backend",
+            "tobe_colector"
+          ],
+          "edges": [
+            "t1",
+            "t2",
+            "t3"
+          ]
+        },
+        {
+          "title": "Desacoplamiento Asíncrono: SQS, DLQ y Lambda",
+          "description": "SQS absorbe picos, DLQ retiene fallos para reproceso y Lambda (idempotente) agrupa eventos hacia S3 Bronze evitando archivos diminutos.",
+          "nodes": [
+            "tobe_colector",
+            "tobe_sqs",
+            "tobe_dlq",
+            "tobe_lambda",
+            "tobe_bronze"
+          ],
+          "edges": [
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        },
+        {
+          "title": "Flujo CDC Opcional (AWS DMS)",
+          "description": "Solo si se justifica replicación continua, DMS captura binlogs hacia Bronze, diferenciándose de los eventos de negocio con reglas de reconciliación.",
+          "nodes": [
+            "tobe_aurora",
+            "tobe_dms",
+            "tobe_bronze"
+          ],
+          "edges": [
+            "t10",
+            "t11"
+          ]
+        },
+        {
+          "title": "Arquitectura Medallion + Glue / EMR Serverless",
+          "description": "Glue candidato cura Bronze hacia Silver; otro job modela Silver hacia Gold. EMR es alternativa, no una obligación.",
+          "nodes": [
+            "tobe_bronze",
+            "tobe_compute",
+            "tobe_silver",
+            "tobe_gold_job",
+            "tobe_gold"
+          ],
+          "edges": [
+            "t12",
+            "t13",
+            "t14",
+            "t20"
+          ]
+        },
+        {
+          "title": "Orquestación Corporativa y Gobierno",
+          "description": "MWAA/Airflow es candidato, no decisión cerrada; catálogo y gobierno soportan acceso y calidad.",
+          "nodes": [
+            "tobe_airflow",
+            "tobe_gobierno",
+            "tobe_compute",
+            "tobe_bronze",
+            "tobe_gold_job",
+            "tobe_athena_pbi"
+          ],
+          "edges": [
+            "t15",
+            "t16",
+            "t25",
+            "t26"
+          ]
+        },
+        {
+          "title": "Publicación CRM y reportería interna",
+          "description": "Silver es fuente candidata del contrato CRM; se publica en bucket aislado. Gold alimenta Athena para reportería interna. No se entrega raw ni se exige Gold al CRM.",
+          "nodes": [
+            "tobe_silver",
+            "tobe_crm_job",
+            "tobe_s3_crm",
+            "tobe_optimove",
+            "tobe_gold",
+            "tobe_athena_pbi",
+            "tobe_powerbi",
+            "tobe_excel"
+          ],
+          "edges": [
+            "t17",
+            "t21",
+            "t22",
+            "t18",
+            "t23",
+            "t24"
+          ]
+        }
+      ],
+      "notes": [
+        "Seguridad transversal: AWS IAM, Secrets Manager, AWS KMS (según política), VPC / Endpoints, CloudWatch, SNS, CloudTrail, AWS Budgets, EventBridge (condicional).",
+        "Silver como origen del contrato CRM es una propuesta, no una decisión de Alejandro. No se entrega raw. SPLAFT, Wallet y ML quedan fuera de alcance de esta presentación.",
+        "Glue para Silver y Gold; EMR alternativa condicionada. Power BI/Excel acceden vía Athena según prueba de conexión."
+      ],
+      "kpis": [],
+      "sections": [
+        {
+          "id": "apps",
+          "title": "01 · Aplicaciones propias",
+          "color": "#38bdf8",
+          "members": [
+            "tobe_frontend",
+            "tobe_backend"
+          ]
+        },
+        {
+          "id": "analytics",
+          "title": "Analítica externa",
+          "color": "#fbbf24",
+          "members": [
+            "tobe_ga_meta"
+          ]
+        },
+        {
+          "id": "source",
+          "title": "Fuente transaccional",
+          "color": "#2dd4bf",
+          "members": [
+            "tobe_aurora"
+          ]
+        },
+        {
+          "id": "orch",
+          "title": "Orquestación · candidata",
+          "color": "#818cf8",
+          "members": [
+            "tobe_airflow"
+          ]
+        },
+        {
+          "id": "gov",
+          "title": "Gobierno y calidad",
+          "color": "#818cf8",
+          "members": [
+            "tobe_gobierno"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "02 · Ingesta de eventos",
+          "color": "#fbbf24",
+          "members": [
+            "tobe_colector",
+            "tobe_sqs",
+            "tobe_lambda",
+            "tobe_dlq"
+          ]
+        },
+        {
+          "id": "batch",
+          "title": "Ingesta batch / CDC opcional",
+          "color": "#38bdf8",
+          "members": [
+            "tobe_jdbc",
+            "tobe_dms"
+          ]
+        },
+        {
+          "id": "lake",
+          "title": "03 · Data Lake corporativo · Medallion",
+          "color": "#34d399",
+          "members": [
+            "tobe_bronze",
+            "tobe_compute",
+            "tobe_silver",
+            "tobe_gold_job",
+            "tobe_gold"
+          ]
+        },
+        {
+          "id": "crm",
+          "title": "04 · Publicación CRM",
+          "color": "#34d399",
+          "members": [
+            "tobe_crm_job",
+            "tobe_s3_crm"
+          ]
+        },
+        {
+          "id": "external",
+          "title": "CRM externo",
+          "color": "#fbbf24",
+          "members": [
+            "tobe_optimove"
+          ]
+        },
+        {
+          "id": "query",
+          "title": "Acceso analítico",
+          "color": "#818cf8",
+          "members": [
+            "tobe_athena_pbi"
+          ]
+        },
+        {
+          "id": "reports",
+          "title": "05 · Reportería interna",
+          "color": "#34d399",
+          "members": [
+            "tobe_powerbi",
+            "tobe_excel"
+          ]
+        }
+      ]
+    }
+  },
+  "info": {
+    "usuarios": {
+      "name": "Usuarios y Clientes (B2B / B2C)",
+      "cat": "Canales de Negocio",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Jugadores y puntos de venta que interactúan en productos lotéricos, juegos instantáneos, video loterías, recargas, apuestas, premios y retiros.",
+      "why": "Origen de toda la demanda transaccional y de comportamiento digital de Loterías Torito.",
+      "in": "Interacciones de navegación, compras de boletos, recargas de Wallet y operaciones en canal B2B/B2C.",
+      "out": "Peticiones hacia Frontend Web y canales operativos.",
+      "dep": "Disponibilidad de Frontend Web y mecanismos de identificación (user_id en B2C; teléfono en B2B).",
+      "alt": "No aplica (entidad de negocio). Requiere estrategia de identidad unificada en MVP/TO-BE.",
+      "cost": "No genera coste directo de infraestructura analítica.",
+      "state": "Hecho confirmado en contexto operativo actual.",
+      "val": "Confirmar reglas de conciliación B2B (teléfono) vs B2C (user_id) sin fusionar personas erróneamente.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "proveedores": {
+      "name": "Proveedores Externos de Juegos",
+      "cat": "Ecosistema Conceptual",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Proveen plataformas de juegos instantáneos y video loterías integradas con el negocio.",
+      "why": "Parte de la lógica y detalle de partidas reside en los proveedores; Torito registra principalmente movimientos y operaciones financieras asociadas.",
+      "in": "Solicitudes de sesión, apuestas y liquidación desde Backend.",
+      "out": "Resultados de juego, premios y movimientos financieros hacia Backend.",
+      "dep": "Integraciones API/contratos vigentes con cada proveedor.",
+      "alt": "No aplica como servicio AWS; su información debe modelarse sin inventar entidades inexistentes.",
+      "cost": "Acuerdos comerciales existentes.",
+      "state": "Hecho confirmado a nivel conceptual.",
+      "val": "Validar con negocio y Optimove qué campos de juegos instantáneos existen realmente en Torito.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 760,
+            "y": 0
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 760,
+            "y": 0
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "frontend": {
+      "name": "Frontend Web",
+      "cat": "Capa de Aplicación",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Interfaz web para registro, inicio de sesión, navegación, compras y recargas.",
+      "why": "Punto de contacto digital con el cliente y emisor actual de tags hacia herramientas externas.",
+      "in": "Acciones de usuarios B2C y operadores.",
+      "out": "Llamadas transaccionales a Backend y eventos digitales independientes hacia Google Analytics / Meta.",
+      "dep": "Backend / Middleware y scripts de analítica externa.",
+      "alt": "En TO-BE incorporará instrumentación propia hacia colector corporativo.",
+      "cost": "Infraestructura web existente.",
+      "state": "Hecho confirmado.",
+      "val": "Confirmar cobertura actual de eventos digitales y consentimientos de privacidad.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 165
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 175
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "backend": {
+      "name": "Backend / Middleware",
+      "cat": "Capa de Aplicación",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Orquesta la lógica transaccional de Wallet, recargas, compras, apuestas, premios, retiros, sorteos y correlativos.",
+      "why": "Núcleo operativo que garantiza la integridad de las transacciones de negocio.",
+      "in": "Peticiones del Frontend y respuestas de proveedores de juegos.",
+      "out": "Escrituras transaccionales en Amazon Aurora MySQL.",
+      "dep": "Amazon Aurora MySQL transaccional y proveedores externos.",
+      "alt": "En TO-BE podrá emitir eventos confirmados mediante patrón Transactional Outbox.",
+      "cost": "Infraestructura AWS existente.",
+      "state": "Hecho confirmado.",
+      "val": "Validar si el backend dispone de columnas LastUpdated fiables en tablas clave.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 330
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 350
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "ga_meta": {
+      "name": "Google Analytics & Meta",
+      "cat": "Analítica Digital Externa",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Capturan parcialmente el comportamiento digital y atribución de campañas de marketing.",
+      "why": "Herramientas externas ya utilizadas; no constituyen una plataforma corporativa de eventos propia.",
+      "in": "Eventos digitales enviados desde Frontend (flujo independiente del transaccional).",
+      "out": "Reportes de marketing y audiencias externas.",
+      "dep": "Etiquetado en Frontend y políticas de cookies/consentimiento.",
+      "alt": "En TO-BE coexistirán con una capa propia de captura de eventos hacia S3 Bronze.",
+      "cost": "Licenciamiento/gestión de marketing existente.",
+      "state": "Hecho confirmado (diferenciando lo existente de integraciones futuras).",
+      "val": "Confirmar qué eventos están activos hoy y qué métricas requieren gobierno propio.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 390,
+            "y": 0
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 390,
+            "y": 0
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "serviceKey": "google-analytics",
+      "serviceKeys": [
+        "google-analytics",
+        "meta"
+      ],
+      "source": "05:18–07:20: integración directa a Google Analytics en nueva web prevista 11/12; Meta Pixel también mencionado."
+    },
+    "aurora_oltp": {
+      "name": "Amazon Aurora MySQL Transaccional",
+      "cat": "Base de Datos OLTP",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Persiste en tiempo real las operaciones de negocio (ej. tb_user_operation ≈ 34M registros / 20 GB históricos como referencia parcial).",
+      "why": "Motor transaccional principal en AWS; debe protegerse frente a cargas analíticas o de terceros.",
+      "in": "Transacciones desde Backend / Middleware.",
+      "out": "Lecturas por procesos ETL nocturnos hacia Aurora BI.",
+      "dep": "Amazon VPC privada y operación del Backend.",
+      "alt": "Se conserva como OLTP en MVP y TO-BE; no conectar Optimove directamente.",
+      "cost": "Coste existente en AWS.",
+      "state": "Hecho confirmado.",
+      "val": "Validar inventario real, volumen total de todas las tablas y crecimiento diario.",
+      "serviceKey": "aws-aurora",
+      "serviceKeys": [
+        "aws-aurora"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 390,
+            "y": 330
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 390,
+            "y": 350
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "etl_nocturno": {
+      "name": "ETL Nocturno y Stored Procedures",
+      "cat": "Procesamiento Actual",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Mueve datos desde Aurora OLTP a Aurora BI y aplica reglas de negocio dispersas en procedimientos almacenados.",
+      "why": "Mecanismo vigente que sostiene los reportes actuales mientras se moderniza progresivamente.",
+      "in": "Tablas fragmentadas de Aurora OLTP.",
+      "out": "Tablas de reportes en Aurora MySQL BI.",
+      "dep": "Ventana nocturna sin un orquestador corporativo centralizado claramente definido.",
+      "alt": "En MVP se coordina tras su cierre; en TO-BE se desacopla gradualmente hacia Glue/EMR y Airflow.",
+      "cost": "Consumo de cómputo y base de datos existente.",
+      "state": "Hecho confirmado.",
+      "val": "Confirmar horario exacto de cierre, señal fiable de finalización y dependencias críticas.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 760,
+            "y": 330
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 700,
+            "y": 350
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "aurora_bi": {
+      "name": "Amazon Aurora MySQL BI",
+      "cat": "Base de Datos de Reportes",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Aloja tablas consolidadas para Power BI, reportes regulatorios, financieros, comerciales y SP.",
+      "why": "Base analítica actual; presenta carga analítica concentrada, consultas pesadas y timeouts reportados.",
+      "in": "Cargas del ETL nocturno y ejecuciones de Stored Procedures.",
+      "out": "Consultas de Power BI, reportes operativos y extracciones manuales.",
+      "dep": "Finalización del ETL nocturno.",
+      "alt": "No se elimina de inmediato; será la fuente inicial del MVP y se aliviará progresivamente con S3/Athena.",
+      "cost": "Instancia Aurora existente.",
+      "state": "Hecho confirmado (sin afirmar causa técnica única no demostrada de los timeouts).",
+      "val": "Validar disponibilidad de instancia Reader, replication lag, índices e IOPS.",
+      "serviceKey": "aws-aurora",
+      "serviceKeys": [
+        "aws-aurora"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1130,
+            "y": 330
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1010,
+            "y": 350
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "powerbi": {
+      "name": "Power BI",
+      "cat": "Explotación y BI",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Explotación visual de reportes financieros, comerciales y de seguimiento operativo.",
+      "why": "Herramienta corporativa de visualización ya adoptada por negocio.",
+      "in": "Consultas directas sobre Aurora MySQL BI.",
+      "out": "Dashboards para dirección y áreas de negocio.",
+      "dep": "Disponibilidad y rendimiento de Aurora BI.",
+      "alt": "En TO-BE podrá consumir modelos Gold vía Amazon Athena reduciendo carga en Aurora.",
+      "cost": "Licencias Power BI existentes.",
+      "state": "Hecho confirmado.",
+      "val": "Priorizar qué tableros sufren mayor lentitud para migrar primero en 2027.",
+      "serviceKey": "powerbi",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1530,
+            "y": 165
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1390,
+            "y": 225
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "reportes_manuales": {
+      "name": "Excel · reportes manuales",
+      "cat": "Consumo y Extracciones",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Extracciones ad-hoc, conciliaciones manuales y entregas operativas o regulatorias.",
+      "why": "Refleja procesos aún no automatizados que consumen tiempo y generan riesgo operativo.",
+      "in": "Consultas y SP sobre Aurora BI.",
+      "out": "Archivos Excel principalmente (aclaración del usuario).",
+      "dep": "Intervención manual y disponibilidad de Aurora BI.",
+      "alt": "Automatización progresiva mediante Data Lake S3, Athena y orquestación centralizada.",
+      "cost": "Coste operativo humano y carga puntual sobre BD.",
+      "state": "Hecho confirmado.",
+      "val": "Levantar inventario priorizado de reportes manuales (sin migrar todos de golpe).",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1530,
+            "y": 330
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1390,
+            "y": 450
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "source": "Aclaración de Kevin; inventario de reportes pendiente.",
+      "serviceKey": "excel"
+    },
+    "etl_cierre_bi": {
+      "name": "Disponibilidad de BI",
+      "cat": "Precondición Operativa",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Verifica que los datos de BI están listos antes de extraerlos.",
+      "why": "Evita extraer datos incompletos; no se asume que una hora fija garantice el cierre.",
+      "in": "Estado del ETL nocturno sobre Aurora BI.",
+      "out": "Señal explícita de disponibilidad (tabla de control o estado) para Glue Workflows.",
+      "dep": "Estabilidad del ETL nocturno actual.",
+      "alt": "Verificación vía tabla de control, archivo bandera o API de estado.",
+      "cost": "Sin coste adicional relevante.",
+      "state": "Control propuesto; no consta que exista una señal automatizada.",
+      "val": "Validar con Martín tabla de control, logs o estado de ejecución.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 180
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "source": "Diseño propuesto; ETL nocturno existente descrito 04:51–05:18."
+    },
+    "mvp_aurora_bi": {
+      "name": "Amazon Aurora MySQL BI (Reader)",
+      "cat": "Fuente Inicial MVP",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Fuente de datos inicial para el MVP, preferentemente mediante instancia Reader controlada.",
+      "why": "Reutiliza infraestructura existente evitando impactar Aurora OLTP ni contratar CDC prematuramente.",
+      "in": "Datos actualizados tras el cierre del ETL nocturno.",
+      "out": "Lecturas JDBC incrementales hacia AWS Glue Job (Etapa 1).",
+      "dep": "Subred privada VPC, Security Groups, índices y lag de réplica aceptable.",
+      "alt": "En TO-BE podrá complementarse con AWS DMS (CDC) si se justifica.",
+      "cost": "Infraestructura existente; vigilar IOPS y coste de réplica si se requiere crear.",
+      "state": "Hecho confirmado (reutilización); Reader sujeto a validación.",
+      "val": "Validar disponibilidad de Reader, capacidad de lectura, índices, lag e impacto en ventana nocturna.",
+      "serviceKey": "aws-aurora",
+      "serviceKeys": [
+        "aws-aurora"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 360
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 260
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_workflows": {
+      "name": "AWS Glue Workflows",
+      "cat": "Orquestación Inicial",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Coordina la ejecución secuencial del batch diario, dependencias entre etapas y control de estados.",
+      "why": "Orquestador nativo serverless de muy bajo coste, ideal para un pipeline acotado sin operar Airflow aún.",
+      "in": "Disparador programado + verificación explícita de cierre de Aurora BI.",
+      "out": "Ejecución ordenada de Glue Jobs, estados y eventos hacia CloudWatch/SNS.",
+      "dep": "IAM Roles y Glue Jobs parametrizados.",
+      "alt": "AWS Step Functions (alternativa) o Apache Airflow / MWAA (candidato TO-BE). No duplicar horario con EventBridge.",
+      "cost": "Coste marginal (incluido en uso de Glue / transiciones mínimas).",
+      "state": "Propuesta MVP.",
+      "val": "Confirmar ventana horaria de ejecución y política de reintentos.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 740,
+            "y": 0
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 400,
+            "y": 0
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_etapa1": {
+      "name": "Glue · extracción",
+      "cat": "AWS Glue Job (Responsabilidad Lógica)",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Conexión JDBC incremental a Aurora BI por watermark, consolidación B2B/B2C, homologación de productos y escritura en S3 interno.",
+      "why": "Evita extraer los 34M de registros cada día; reduce carga en Aurora y crea base reutilizable en Parquet.",
+      "in": "Aurora MySQL BI (ventana incremental) + último watermark confirmado.",
+      "out": "Archivos Parquet consolidados y staging por run_id en S3 Zona Interna.",
+      "dep": "Secrets Manager, VPC/ENI, índices en Aurora BI y Glue Workflows.",
+      "alt": "Glue Python Shell (cargas ligeras) vs Glue Spark (cruces complejos). No obligatorio separar en 4 jobs físicos si agrupar es más eficiente.",
+      "cost": "$0.44 por DPU-hora (bajo demanda; Python Shell desde 0.0625 DPU).",
+      "state": "Propuesta MVP.",
+      "val": "Validar columnas de modificación fiables, manejo de datos tardíos y benchmark Python Shell vs Spark.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 390,
+            "y": 360
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 360,
+            "y": 260
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_s3_interno": {
+      "name": "Amazon S3 · Zona Interna",
+      "cat": "Almacenamiento Privado",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Almacena datos consolidados en Parquet, staging por ejecución, controles de watermark, validaciones y cuarentena.",
+      "why": "Desacopla Aurora del procesamiento analítico y sienta las bases del Data Lake corporativo.",
+      "in": "Escrituras de Etapa 1, resultados de QA y evidencias de cuarentena.",
+      "out": "Lectura para Etapa 2 (Contrato), Amazon Athena y auditorías.",
+      "dep": "Cifrado KMS, Block Public Access, políticas IAM y VPC Endpoint S3.",
+      "alt": "Prefijos lógicos o buckets separados; bucket independiente frente a S3 CRM es preferente.",
+      "cost": "~$0.023 USD/GB-mes en S3 Standard; muy económico con Parquet comprimido.",
+      "state": "Propuesta MVP.",
+      "val": "Definir política de retención, particionamiento y cifrado KMS corporativo.",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 760,
+            "y": 360
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 650,
+            "y": 260
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_etapa2": {
+      "name": "Glue · contrato CRM",
+      "cat": "AWS Glue Job (Responsabilidad Lógica)",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Aplica el contrato de datos Optimove (Customers, Transactions, Purchases, Draws, Lotteries), genera IDs estables y minimiza/pseudonimiza PII.",
+      "why": "Protege datos personales (DNI, teléfono, correo) y garantiza estabilidad de esquema hacia el CRM sin inventar entidades de juegos instantáneos.",
+      "in": "Datos consolidados desde S3 Zona Interna + especificación de contrato versionada.",
+      "out": "Archivos candidatos a publicación en staging privado.",
+      "dep": "Aprobación legal de pseudonimización y contrato definitivo con Optimove.",
+      "alt": "Agrupable con Etapa 1/3 si el benchmark demuestra menor latencia manteniendo separación lógica.",
+      "cost": "Facturación por DPU-h de AWS Glue.",
+      "state": "Propuesta MVP (el contrato es especificación técnica, no servicio AWS).",
+      "val": "Cerrar con Optimove y Legal los campos exactos, Logins/instantáneos y reglas de pseudonimización.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1130,
+            "y": 360
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 940,
+            "y": 260
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_etapa3": {
+      "name": "Glue · calidad",
+      "cat": "Compuerta de Calidad (Glue + Athena)",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Valida esquemas, duplicados, campos obligatorios, integridad referencial, conteos, importes y ausencia de PII no autorizada.",
+      "why": "Compuerta crítica: si falla una validación, Optimove nunca recibe archivos incompletos o erróneos.",
+      "in": "Archivos candidatos de Etapa 2 + consultas de conciliación vía Amazon Athena.",
+      "out": "Aprobación hacia Etapa 4 o desvío inmediato hacia Bloqueo/Cuarentena.",
+      "dep": "Glue Data Catalog, Amazon Athena y umbrales de tolerancia aprobados.",
+      "alt": "AWS Glue Data Quality o Great Expectations (evaluables en fases posteriores).",
+      "cost": "DPU-h mínimas de Glue + escaneo acotado en Athena.",
+      "state": "Propuesta MVP.",
+      "val": "Acordar tolerancias de conciliación monetaria y criterios exactos de bloqueo.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue",
+        "aws-athena"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1130,
+            "y": 180
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 940,
+            "y": 460
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_etapa4": {
+      "name": "Glue · publicación",
+      "cat": "AWS Glue Job (Publicación)",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Publica únicamente archivos Parquet aprobados en S3 CRM, genera run_id, señal de disponibilidad y actualiza el watermark.",
+      "why": "Asegura atomicidad e idempotencia: el checkpoint solo avanza tras una publicación exitosa.",
+      "in": "Lote aprobado por Etapa 3.",
+      "out": "Archivos Parquet + manifest en S3 CRM y registro de ejecución.",
+      "dep": "Aprobación explícita de Etapa 3 y permisos de escritura en S3 CRM.",
+      "alt": "Publicación con partición por fecha/lote y archivos de 10–100 MB recomendados por Optimove.",
+      "cost": "Mínimo (copia S3 intra-región y registro de estado).",
+      "state": "Propuesta MVP.",
+      "val": "Confirmar con Optimove el protocolo exacto de señal de lote disponible.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1510,
+            "y": 0
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1300,
+            "y": 260
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_catalog": {
+      "name": "AWS Glue Data Catalog",
+      "cat": "Catálogo de Metadatos",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Registra esquemas, tablas analíticas y particiones sobre S3 para habilitar consultas SQL en Athena.",
+      "why": "Centraliza metadatos sin almacenar físicamente datos transaccionales; evita crawlers diarios innecesarios gestionando particiones por código.",
+      "in": "Definiciones de esquemas y particiones desde el pipeline Glue.",
+      "out": "Metadatos consultados por Amazon Athena y futuros consumidores.",
+      "dep": "Permisos IAM y estructura consistente de prefijos en S3.",
+      "alt": "OpenMetadata / DataHub (evaluables a futuro para linaje avanzado).",
+      "cost": "Primer millón de objetos y solicitudes gratuitos al mes.",
+      "state": "Propuesta MVP.",
+      "val": "Definir convención de bases de datos y nomenclatura de tablas.",
+      "serviceKey": "aws-glue-catalog",
+      "serviceKeys": [
+        "aws-glue-catalog"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 390,
+            "y": 660
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 360,
+            "y": 760
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_athena": {
+      "name": "Amazon Athena",
+      "cat": "Motor SQL Serverless",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Ejecuta consultas SQL sobre Parquet en S3 para conciliación de importes, QA e investigación operativa.",
+      "why": "Reduce consultas analíticas pesadas sobre Aurora sin mantener servidores activos 24/7. No sustituye a Aurora OLTP.",
+      "in": "Archivos Parquet en S3 + metadatos de Glue Data Catalog.",
+      "out": "Resultados de conciliación, conteos y auditorías.",
+      "dep": "Glue Data Catalog, Workgroup con límites de escaneo y S3 cifrado.",
+      "alt": "Amazon Redshift (pospuesto por coste fijo innecesario en esta etapa).",
+      "cost": "$5.00 USD por TB escaneado (muy bajo gracias a Parquet y particiones).",
+      "state": "Propuesta MVP.",
+      "val": "Configurar Workgroup con límite máximo de escaneo por consulta.",
+      "serviceKey": "aws-athena",
+      "serviceKeys": [
+        "aws-athena"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 760,
+            "y": 660
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 650,
+            "y": 760
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_s3_crm": {
+      "name": "Amazon S3 · Zona Publicación CRM",
+      "cat": "Bucket Aislado de Entrega",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Expone exclusivamente archivos Parquet aprobados y autorizados para lectura externa de Optimove.",
+      "why": "Bucket independiente que garantiza aislamiento total frente a S3 interno, staging y datos sensibles.",
+      "in": "Publicación controlada desde Etapa 4.",
+      "out": "Lectura externa autorizada por Optimove.",
+      "dep": "Política IAM de solo lectura, cifrado y auditoría CloudTrail.",
+      "alt": "Prefijo restringido (menos recomendable que bucket independiente).",
+      "cost": "~$0.023 USD/GB-mes + solicitudes GET.",
+      "state": "Propuesta MVP.",
+      "val": "Definir con Martín y Optimove el mecanismo de acceso (IAM Role cross-account o credenciales rotables).",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1510,
+            "y": 180
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1300,
+            "y": 460
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_optimove": {
+      "name": "Optimove",
+      "cat": "Consumidor Externo CRM",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Consume diariamente los archivos Parquet aprobados para segmentación y campañas CRM.",
+      "why": "Primer hito estratégico de modernización (inicio de pruebas: 15 de diciembre de 2026).",
+      "in": "Lectura exclusiva de S3 Zona Publicación CRM.",
+      "out": "Campañas CRM y confirmaciones de ingesta según acuerdo.",
+      "dep": "Contrato de datos aprobado y acceso restringido a S3 CRM.",
+      "alt": "No aplica (herramienta CRM seleccionada por negocio).",
+      "cost": "Licenciamiento comercial con Optimove (fuera de factura AWS).",
+      "state": "Integración objetivo MVP (sin acceso a Aurora, S3 interno ni PII no autorizada).",
+      "val": "Acordar rango histórico inicial (no se requiere todo el histórico para el 15/12) y protocolo de corrección.",
+      "serviceKey": "optimove",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1910,
+            "y": 180
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1670,
+            "y": 460
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_error_cuarentena": {
+      "name": "Bloqueo de Publicación y Cuarentena",
+      "cat": "Ruta de Error / Contingencia",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Detiene la entrega a S3 CRM ante fallos críticos de QA, conserva evidencia en cuarentena y congela el watermark.",
+      "why": "Impide contaminar Optimove con datos duplicados, incompletos o con PII expuesta.",
+      "in": "Fallos de validación desde Etapa 3.",
+      "out": "Evidencia en prefijo de cuarentena S3 interno y evento de fallo.",
+      "dep": "Reglas de calidad en Etapa 3 y prefijo privado en S3.",
+      "alt": "Manejo manual (descartado por alto riesgo operativo).",
+      "cost": "Almacenamiento marginal en S3.",
+      "state": "Propuesta MVP.",
+      "val": "Definir tiempo de retención de lotes en cuarentena y responsables de revisión.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1260,
+            "y": 660
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1040,
+            "y": 760
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "mvp_alertas_reproceso": {
+      "name": "CloudWatch / SNS → Reproceso Controlado",
+      "cat": "Observabilidad y Recuperación",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Registra logs sin PII, dispara alertas operativas por SNS y habilita reprocesamiento idempotente por run_id.",
+      "why": "Permite corregir incidencias y reejecutar la ventana fallida sin duplicar registros.",
+      "in": "Alertas de bloqueo/cuarentena y fallos de Glue Jobs.",
+      "out": "Notificaciones al equipo técnico y reintento seguro en Etapa 1.",
+      "dep": "Amazon CloudWatch, Amazon SNS y diseño idempotente de Jobs.",
+      "alt": "Integración futura con Slack/PagerDuty vía SNS o EventBridge.",
+      "cost": "Coste muy bajo (logs y notificaciones por demanda).",
+      "state": "Propuesta MVP.",
+      "val": "Definir destinatarios de alertas y SLA de respuesta operativa.",
+      "serviceKey": "aws-cloudwatch",
+      "serviceKeys": [
+        "aws-cloudwatch",
+        "aws-sns"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1630,
+            "y": 660
+          },
+          "style": {
+            "width": 224,
+            "height": 80
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1330,
+            "y": 760
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_frontend": {
+      "name": "Frontend + Capa de Instrumentación",
+      "cat": "Fuente de Eventos Propios",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Captura eventos propios de navegación, registro, login, clics, inicio y abandono de compra.",
+      "why": "Responde a la visión de Alejandro de gobernar el comportamiento digital sin depender solo de terceros.",
+      "in": "Interacciones de usuarios en web/app.",
+      "out": "Eventos propios hacia Colector y eventos autorizados hacia Google Analytics / Meta.",
+      "dep": "SDK/instrumentación propia y gestión de consentimiento.",
+      "alt": "Dependencia exclusiva de terceros (descartada por visión estratégica).",
+      "cost": "Esfuerzo de desarrollo frontend; coste de red mínimo.",
+      "state": "Candidato TO-BE (2027).",
+      "val": "Definir taxonomía inicial de eventos frontend y volumen estimado.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_ga_meta": {
+      "name": "Google Analytics & Meta (Destinos)",
+      "cat": "Analítica Externa",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Reciben eventos digitales autorizados para marketing, coexistiendo con la captura propia.",
+      "why": "Se mantienen para atribución publicitaria, pero dejan de ser el almacén principal corporativo.",
+      "in": "Eventos autorizados desde Frontend.",
+      "out": "Métricas de campañas y audiencias.",
+      "dep": "Políticas de consentimiento y etiquetado.",
+      "alt": "Server-side tagging futuro si se requiere.",
+      "cost": "Gestión de marketing existente.",
+      "state": "Existente (rol redefinido en TO-BE).",
+      "val": "Confirmar qué eventos seguirán enviándose a terceros.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "serviceKey": "google-analytics",
+      "serviceKeys": [
+        "google-analytics",
+        "meta"
+      ],
+      "source": "06:21–07:51: mantener analítica externa y capturar eventos propios."
+    },
+    "tobe_backend": {
+      "name": "Backend + Transactional Outbox",
+      "cat": "Eventos de Negocio Fiables",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Publica eventos confirmados (pago, boleto, Wallet, apuesta, premio, retiro, reembolso) mediante patrón Outbox y mecanismo Publisher.",
+      "why": "Un evento de navegador nunca es evidencia definitiva de una transacción financiera; Outbox asegura fiabilidad atómica.",
+      "in": "Transacciones confirmadas en el núcleo de negocio.",
+      "out": "Eventos de dominio hacia Colector / SQS.",
+      "dep": "Tabla Outbox transaccional y proceso publicador fiable.",
+      "alt": "Publicación directa sin Outbox (riesgo de pérdida o inconsistencia).",
+      "cost": "Implementación en backend existente.",
+      "state": "Candidato TO-BE.",
+      "val": "Evaluar viabilidad técnica con el equipo de desarrollo backend.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 430
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 430
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_aurora": {
+      "name": "Amazon Aurora MySQL (OLTP / BI)",
+      "cat": "Base de Datos en VPC Privada",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Conserva su función transaccional OLTP y mantiene BI durante la transición progresiva hacia el Data Lake.",
+      "why": "Evolución sin ruptura: se alivia progresivamente su carga analítica con conciliaciones previas.",
+      "in": "Operaciones de Backend.",
+      "out": "Extracciones batch JDBC y replicación CDC opcional (DMS).",
+      "dep": "Amazon VPC privada y políticas de acceso.",
+      "alt": "Mantener Aurora como OLTP es principio rector de la arquitectura.",
+      "cost": "Infraestructura existente (posible ahorro futuro al descargar BI).",
+      "state": "Hecho confirmado.",
+      "val": "Definir plan gradual de desacople de reportes y SP.",
+      "serviceKey": "aws-aurora",
+      "serviceKeys": [
+        "aws-aurora"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 0,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 0,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_colector": {
+      "name": "Colector de eventos",
+      "cat": "Ingesta de Eventos",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Recibe eventos front/back, valida esquema básico, identifica origen, asigna ID único/timestamps y enruta a SQS.",
+      "why": "Estandariza y versiona eventos propios antes de ingresar a la plataforma de datos.",
+      "in": "Eventos desde Frontend y Backend Outbox.",
+      "out": "Mensajes validados hacia Amazon SQS.",
+      "dep": "Backend existente o Amazon API Gateway (alternativa condicional).",
+      "alt": "Amazon API Gateway + Kinesis / Data Firehose si el volumen escala masivamente.",
+      "cost": "Muy bajo reutilizando backend; API Gateway ~$1–$3.50 por millón de peticiones.",
+      "state": "Candidato TO-BE.",
+      "val": "Estimar volumen pico de eventos por segundo para decidir backend vs API Gateway.",
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 340,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 340,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "source": "06:21–07:20: capa intermedia propia; servicio concreto pendiente."
+    },
+    "tobe_sqs": {
+      "name": "Amazon SQS (Standard)",
+      "cat": "Mensajería Asíncrona",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Desacopla productores y consumidores, absorbe picos de tráfico y gestiona reintentos automáticos.",
+      "why": "Serverless, altamente resiliente y de coste mínimo; protege a los productores frente a caídas temporales.",
+      "in": "Eventos validados desde Colector / Outbox.",
+      "out": "Lotes de mensajes hacia AWS Lambda (y fallos agotados a DLQ).",
+      "dep": "Consumidor idempotente (SQS Standard puede entregar mensajes más de una vez).",
+      "alt": "Amazon Kinesis Data Streams, Amazon MSK / Apache Kafka (solo si se requiere streaming avanzado o replay complejo).",
+      "cost": "~$0.40 USD por millón de solicitudes.",
+      "state": "Candidato TO-BE.",
+      "val": "Definir requisitos de latencia, ordenamiento y retención.",
+      "serviceKey": "aws-sqs",
+      "serviceKeys": [
+        "aws-sqs"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 620,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 620,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_dlq": {
+      "name": "SQS Dead-Letter Queue (DLQ)",
+      "cat": "Contingencia de Eventos",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Retiene mensajes que no pudieron procesarse tras los reintentos configurados para análisis y reproceso.",
+      "why": "Garantiza cero pérdida silenciosa de eventos y facilita recuperación controlada.",
+      "in": "Mensajes fallidos desde SQS / Lambda.",
+      "out": "Alertas en CloudWatch/SNS y reprocesamiento autorizado.",
+      "dep": "Alarmas de profundidad de cola en CloudWatch.",
+      "alt": "No prescindible en arquitecturas asíncronas resilientes.",
+      "cost": "Prácticamente nulo en operación normal.",
+      "state": "Candidato TO-BE.",
+      "val": "Definir número máximo de reintentos y retención en DLQ.",
+      "serviceKey": "aws-sqs",
+      "serviceKeys": [
+        "aws-sqs"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 620,
+            "y": 430
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 620,
+            "y": 430
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_lambda": {
+      "name": "AWS Lambda (Consumidor Ligero)",
+      "cat": "Cómputo Serverless Eventos",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Consume lotes de SQS, valida, normaliza con idempotencia y agrupa eventos para persistir en S3 Bronze.",
+      "why": "Procesamiento ligero por demanda; evita archivos diminutos agrupando lotes. No usar para ETL masivo histórico.",
+      "in": "Lotes de mensajes desde Amazon SQS.",
+      "out": "Archivos de eventos agrupados en S3 Bronze.",
+      "dep": "SQS, permisos IAM y estrategia de deduplicación.",
+      "alt": "Amazon Data Firehose (excelente alternativa para entrega agrupada directa a S3) o ECS Fargate.",
+      "cost": "~$0.20/M invocaciones + GB-segundos (capa gratuita amplia).",
+      "state": "Candidato TO-BE.",
+      "val": "Evaluar Lambda vs Data Firehose según volumen real de eventos.",
+      "serviceKey": "aws-lambda",
+      "serviceKeys": [
+        "aws-lambda"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 900,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 900,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_jdbc": {
+      "name": "Ingesta Batch JDBC (AWS Glue)",
+      "cat": "Flujo A · Batch Diario",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Mantiene cargas incrementales diarias, cargas históricas por bloques y conciliaciones financieras desde Aurora.",
+      "why": "El procesamiento batch diario sigue siendo esencial para cierres, conciliaciones y reportes.",
+      "in": "Aurora MySQL (vía red privada VPC).",
+      "out": "Datos crudos y particionados hacia S3 Bronze.",
+      "dep": "VPC, Secrets Manager y orquestador corporativo.",
+      "alt": "Complementable con AWS DMS CDC para tablas que requieran baja latencia.",
+      "cost": "Pago por DPU-h bajo demanda.",
+      "state": "Evolución directa del MVP.",
+      "val": "Definir qué tablas permanecen en JDBC batch vs CDC.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 340,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 340,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_dms": {
+      "name": "AWS DMS (CDC Opcional)",
+      "cat": "Replicación Continua",
+      "st": "OPCIONAL",
+      "stClass": "st-opcional",
+      "resp": "Captura cambios continuos (inserciones, actualizaciones, eliminaciones) desde binlogs de Aurora hacia S3 Bronze.",
+      "why": "Se diferencia claramente de JDBC batch y de eventos de negocio; se activa solo si el negocio justifica CDC.",
+      "in": "Binlogs de Amazon Aurora MySQL.",
+      "out": "Cambios CDC en S3 Bronze (requiere reconciliación si coexiste con eventos de negocio).",
+      "dep": "Retención de binlogs en Aurora, impacto de lectura y red VPC.",
+      "alt": "Debezium (autogestionado; mayor carga operativa). No obligatorio en MVP.",
+      "cost": "Instancia de replicación activa 24/7 (ej. dms.t3.medium ~$52/mes).",
+      "state": "Servicio candidato condicional.",
+      "val": "Validar retención de binlogs, impacto en Aurora y necesidad real de CDC.",
+      "serviceKey": "aws-dms",
+      "serviceKeys": [
+        "aws-dms"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 620,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 620,
+            "y": 780
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_airflow": {
+      "name": "Apache Airflow / MWAA / MWAA Serverless",
+      "cat": "Orquestador Corporativo",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Centraliza DAGs, dependencias, Glue Jobs, EMR Serverless, Athena, backfills y automatización de reportes.",
+      "why": "Sustituye progresivamente a Glue Workflows en pipelines migrados sin duplicar orquestadores. No procesa eventos individuales.",
+      "in": "Horarios, sensores y eventos de control de múltiples proyectos.",
+      "out": "Disparo coordinado de Glue, EMR, Athena y alertas.",
+      "dep": "Jobs desacoplados e idempotentes.",
+      "alt": "Dagster, Prefect, Step Functions, Airflow autogestionado (EC2/ECS) o mantener Glue Workflows.",
+      "cost": "MWAA tradicional ~$350+/mes fijo; MWAA Serverless bajo demanda (evaluar restricciones y operadores).",
+      "state": "Candidato TO-BE.",
+      "val": "Evaluar viabilidad, operadores compatibles y coste real de MWAA Serverless vs Airflow EC2.",
+      "serviceKey": "aws-mwaa",
+      "serviceKeys": [
+        "aws-mwaa"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 760,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 760,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_gobierno": {
+      "name": "Data Catalog + Lake Formation + Data Quality",
+      "cat": "Gobierno y Calidad",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Catálogo centralizado de metadatos, permisos granulares por columna/fila y reglas gestionadas de calidad.",
+      "why": "Escala el gobierno corporativo conforme crecen los consumidores (Finanzas, SPLAFT, ML, BI).",
+      "in": "Esquemas y datasets de S3 Bronze, Silver y Gold.",
+      "out": "Control de acceso unificado, métricas de calidad y auditoría.",
+      "dep": "Glue Data Catalog y políticas IAM.",
+      "alt": "OpenMetadata, DataHub, OpenLineage, Great Expectations, dbt.",
+      "cost": "Data Catalog casi gratuito; Lake Formation y Data Quality solo si su beneficio compensa el coste.",
+      "state": "Data Catalog en MVP; Lake Formation y Data Quality condicionales en TO-BE.",
+      "val": "Definir matriz de acceso por área y nivel de gobierno requerido.",
+      "serviceKey": "aws-glue-catalog",
+      "serviceKeys": [
+        "aws-glue-catalog",
+        "aws-lakeformation"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1550,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1550,
+            "y": -40
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_bronze": {
+      "name": "S3 Bronze · Raw (Capa Lógica)",
+      "cat": "Data Lake · Medallion",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Preserva datos originales de Aurora, históricos, eventos front/back y cambios CDC manteniendo su procedencia.",
+      "why": "Garantiza trazabilidad, auditoría y capacidad de reprocesar ante cambios de reglas sin releer fuentes.",
+      "in": "Flujo Batch JDBC, Flujo Eventos (Lambda) y Flujo CDC (DMS opcional).",
+      "out": "Lectura hacia motor distribuido (Glue / EMR Serverless).",
+      "dep": "Particionamiento por origen/fecha y políticas de retención.",
+      "alt": "Capas lógicas dentro de S3 (no obliga a tres buckets físicos separados).",
+      "cost": "~$0.023/GB-mes (optimizable con S3 Lifecycle / Glacier).",
+      "state": "Evolución del S3 interno del MVP.",
+      "val": "Definir retención por tipo de dato y regulación.",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1250,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1250,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_compute": {
+      "name": "Glue · curación",
+      "cat": "Motor de Procesamiento Distribuido",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Normalizar, deduplicar y consolidar datos de Bronze.",
+      "why": "Cómputo bajo demanda sin clústeres 24/7. EMR Serverless se evalúa frente a Glue Spark mediante benchmark real.",
+      "in": "Bronze",
+      "out": "S3 Silver",
+      "dep": "Orquestación y código de transformación; servicio por validar.",
+      "alt": "EMR Serverless; elegir uno según coste y rendimiento.",
+      "cost": "Evaluar costes de cómputo, almacenamiento y consultas con volúmenes reales.",
+      "state": "Glue candidato; EMR Serverless alternativa sujeta a benchmark.",
+      "val": "Ejecutar benchmark comparativo con mismo dataset, transformaciones, tiempo y coste total.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1250,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1250,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_silver": {
+      "name": "S3 Silver · Curated (Parquet / Iceberg opc.)",
+      "cat": "Data Lake · Medallion",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Aloja entidades limpias, deduplicadas, homologadas (clientes, operaciones, Wallet, compras, premios, eventos) y reconciliadas.",
+      "why": "Única fuente de verdad analítica; evalúa formato de tablas Apache Iceberg sobre Parquet si hay MERGE, updates, deletes o Time Travel.",
+      "in": "Transformaciones desde S3 Bronze vía Glue / EMR Serverless.",
+      "out": "Base para modelos Gold y reconciliaciones.",
+      "dep": "Reglas de deduplicación (ID evento/operación) y control de datos tardíos.",
+      "alt": "Parquet estándar inicialmente; Apache Iceberg es formato de tabla sobre S3, no servicio AWS aparte.",
+      "cost": "Almacenamiento S3 + compactación periódica si se adopta Iceberg.",
+      "state": "Candidato TO-BE (Iceberg no obligatorio desde diciembre).",
+      "val": "Validar necesidad real de mutaciones/deletes que justifiquen Iceberg.",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1250,
+            "y": 620
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1250,
+            "y": 620
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_gold": {
+      "name": "S3 Gold · Business",
+      "cat": "Data Lake · Medallion",
+      "st": "FUTURO",
+      "stClass": "st-tobe",
+      "resp": "Modelos de negocio priorizados para reportes internos.",
+      "why": "Permite organizar métricas y modelos de reportería interna.",
+      "in": "Datos curados procesados por Glue.",
+      "out": "Consultas SQL de Athena para reportería.",
+      "dep": "Definiciones funcionales acordadas con negocio y finanzas.",
+      "alt": "Modelado en dbt o PySpark.",
+      "cost": "Volumen reducido y altamente optimizado para consulta.",
+      "state": "Propuesta de arquitectura, no requisito explícito de Alejandro.",
+      "val": "Priorizar modelos de negocio con mayor retorno operativo.",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1550,
+            "y": 820
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1550,
+            "y": 820
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "source": "Modernización de reportes 35:23–36:23; Gold es propuesta."
+    },
+    "tobe_s3_crm": {
+      "name": "S3 · Publicación CRM",
+      "cat": "Entrega Externa Estable",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Publica solo datasets aprobados y pseudonimizados, sin acceso a zonas internas.",
+      "why": "Conservar interfaz de entrega independiente del origen interno.",
+      "in": "Salida del proceso de contrato CRM (fuente Silver candidata).",
+      "out": "Optimove en lectura",
+      "dep": "Contrato versionado, QA, pseudonimización y permisos de solo lectura.",
+      "alt": "Integración streaming futura solo si existe caso de negocio y acuerdo.",
+      "cost": "Coste marginal de almacenamiento y transferencia intra-región.",
+      "state": "Bucket dedicado solicitado; Silver es propuesta pendiente de validación.",
+      "val": "Confirmar fuente, formato, esquema, frecuencia y permisos con Alejandro y Optimove.",
+      "serviceKey": "aws-s3",
+      "serviceKeys": [
+        "aws-s3"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1920,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1920,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      },
+      "source": "02:31–02:59; 14:27–15:14; 19:08–20:00."
+    },
+    "tobe_athena_pbi": {
+      "name": "Amazon Athena",
+      "cat": "Analítica Corporativa",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Consulta modelos internos en S3 vía Data Catalog.",
+      "why": "Descarga progresivamente a Aurora BI eliminando cuellos de botella en reportes pesados.",
+      "in": "Modelos de Gold en S3 y metadatos de Data Catalog.",
+      "out": "Power BI y extracciones autorizadas",
+      "dep": "Particionamiento eficiente y Workgroups con control de gasto.",
+      "alt": "Amazon QuickSight o Redshift Serverless (solo si el patrón de BI lo exige).",
+      "cost": "Dimensionar por bytes escaneados y frecuencia; validar con Martín.",
+      "state": "Candidato para acceso SQL; conector y coste pendientes de prueba.",
+      "val": "Validar conciliación numérica contra reportes actuales de Aurora BI.",
+      "serviceKey": "aws-athena",
+      "serviceKeys": [
+        "aws-athena"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1920,
+            "y": 820
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1920,
+            "y": 820
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tr_iam": {
+      "name": "AWS IAM",
+      "cat": "Seguridad Transversal",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Gestiona roles, políticas de mínimo privilegio entre servicios y acceso externo de solo lectura para Optimove.",
+      "why": "Base obligatoria de seguridad AWS Well-Architected; evita credenciales estáticas y accesos excesivos.",
+      "in": "Políticas de acceso definidas por servicio y entorno.",
+      "out": "Permisos acotados a prefijos, buckets, Glue y Athena.",
+      "dep": "Gobierno de cuentas AWS administrado por Martín.",
+      "alt": "No aplica (servicio núcleo de AWS).",
+      "cost": "Gratuito.",
+      "state": "Existente en cuenta AWS; roles específicos propuestos para MVP.",
+      "val": "Validar políticas de rol cross-account o acceso acordado con Optimove."
+    },
+    "tr_secrets": {
+      "name": "AWS Secrets Manager",
+      "cat": "Seguridad Transversal",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Almacena de forma cifrada credenciales JDBC de Aurora BI y secretos de integración.",
+      "why": "Elimina contraseñas en código o variables planas y habilita rotación controlada.",
+      "in": "Credenciales de lectura controlada de Aurora BI.",
+      "out": "Recuperación segura en tiempo de ejecución por Glue Jobs.",
+      "dep": "IAM y conectividad VPC Endpoint o red privada.",
+      "alt": "AWS Systems Manager Parameter Store (SecureString).",
+      "cost": "$0.40 USD por secreto al mes + $0.05 por 10k llamadas.",
+      "state": "Propuesta MVP.",
+      "val": "Confirmar política de rotación de credenciales con Martín."
+    },
+    "tr_kms": {
+      "name": "AWS KMS",
+      "cat": "Seguridad Transversal",
+      "st": "OPCIONAL",
+      "stClass": "st-opcional",
+      "resp": "Administra claves de cifrado (CMK) para S3, Secrets Manager y datos sensibles cuando la política lo requiera.",
+      "why": "Aporta control granular de cifrado y auditoría de uso de claves.",
+      "in": "Políticas de claves y solicitudes de cifrado/descifrado.",
+      "out": "Datos cifrados en reposo en S3 y logs.",
+      "dep": "IAM y definición de política corporativa de cifrado.",
+      "alt": "SSE-S3 (AES-256 gestionado por AWS sin coste de clave).",
+      "cost": "$1.00 USD por clave CMK/mes + llamadas API (si se usa CMK).",
+      "state": "Condicional según política de seguridad.",
+      "val": "Confirmar con Martín si se requiere CMK dedicada o SSE-S3."
+    },
+    "tr_vpc": {
+      "name": "Amazon VPC y VPC Endpoints",
+      "cat": "Redes y Aislamiento",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Provee conectividad privada hacia Aurora MySQL (subredes, Security Groups) y acceso privado a S3 sin pasar por Internet.",
+      "why": "Evaluar Gateway Endpoint para S3 evita costes innecesarios de NAT Gateway en transferencias masivas.",
+      "in": "Tráfico privado entre Glue ENI, Aurora BI y servicios AWS.",
+      "out": "Rutas privadas seguras sin exposición pública.",
+      "dep": "Topología de subredes y tablas de ruteo actuales.",
+      "alt": "NAT Gateway (más costoso para tráfico alto hacia S3).",
+      "cost": "Gateway VPC Endpoint para S3 es gratuito; Interface Endpoints ~$7.20/mes por AZ.",
+      "state": "VPC existente; VPC Endpoints a validar.",
+      "val": "Validar con Martín subredes privadas, Security Groups y presencia de VPC Endpoint S3."
+    },
+    "tr_cw": {
+      "name": "Amazon CloudWatch",
+      "cat": "Observabilidad Transversal",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Centraliza logs de ejecución (sin PII), métricas de duración/DPU y alarmas de fallos o SLA.",
+      "why": "Imprescindible para excelencia operativa y diagnóstico rápido de incidencias.",
+      "in": "Logs y métricas de Glue, Athena, Lambda, SQS y DMS.",
+      "out": "Paneles de monitoreo y disparadores de alarma hacia SNS.",
+      "dep": "Políticas de retención de logs para controlar costes.",
+      "alt": "Datadog / Grafana (no necesarios inicialmente).",
+      "cost": "Pago por GB ingerido/almacenado (muy contenido con retención definida).",
+      "state": "Existente en AWS; configuración específica para MVP.",
+      "val": "Definir días de retención de logs y umbrales de alarma."
+    },
+    "tr_sns": {
+      "name": "Amazon SNS",
+      "cat": "Alertas Operativas",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Distribuye notificaciones inmediatas ante fallos de extracción, bloqueos de QA, cuarentena o DLQ.",
+      "why": "Mecanismo nativo, desacoplado y prácticamente gratuito para alertar al equipo técnico.",
+      "in": "Alarmas de CloudWatch y eventos de fallo del pipeline.",
+      "out": "Correos o webhooks hacia equipo de Ingeniería de Datos / Cloud.",
+      "dep": "Suscripciones aprobadas.",
+      "alt": "AWS Chatbot / Slack webhooks conectados a SNS.",
+      "cost": "Prácticamente $0 en volumen operativo de alertas.",
+      "state": "Propuesta MVP.",
+      "val": "Confirmar lista de destinatarios de alertas operativas."
+    },
+    "tr_trail": {
+      "name": "AWS CloudTrail",
+      "cat": "Auditoría y Trazabilidad",
+      "st": "EXISTENTE",
+      "stClass": "st-existente",
+      "resp": "Registra auditoría de acciones AWS y trazabilidad de accesos a S3 CRM y cambios de configuración.",
+      "why": "Clave para cumplimiento regulatorio y verificación de accesos de terceros.",
+      "in": "Eventos de administración y eventos de datos S3 (si se habilitan).",
+      "out": "Bitácora inmutable de auditoría.",
+      "dep": "Configuración de trails existentes en la cuenta AWS.",
+      "alt": "No aplica (servicio estándar de auditoría AWS).",
+      "cost": "Eventos de gestión incluidos; eventos de datos S3 bajo demanda.",
+      "state": "Reutilizar / validar eventos habilitados.",
+      "val": "Confirmar con Martín si se habilitarán data events en el bucket S3 CRM."
+    },
+    "tr_budgets": {
+      "name": "AWS Budgets",
+      "cat": "Control FinOps",
+      "st": "NUEVO MVP",
+      "stClass": "st-mvp",
+      "resp": "Configura alertas tempranas de gasto real y proyectado para los servicios de datos.",
+      "why": "El control de costes es prioridad estratégica para Alejandro y Martín.",
+      "in": "Consumo etiquetado por proyecto (ej. tag Project=DataPlatform).",
+      "out": "Alertas preventivas al superar umbrales del 50%, 80% y 100%.",
+      "dep": "Estrategia de etiquetado (Cost Allocation Tags).",
+      "alt": "AWS Cost Anomaly Detection (complementario).",
+      "cost": "Gratuito para presupuestos estándar.",
+      "state": "Propuesta MVP.",
+      "val": "Acordar presupuesto mensual objetivo y umbrales de alerta."
+    },
+    "tr_eb": {
+      "name": "Amazon EventBridge (Condicional)",
+      "cat": "Integración de Eventos",
+      "st": "OPCIONAL",
+      "stClass": "st-opcional",
+      "resp": "Distribución basada en reglas o disparadores adicionales si se requiere desacoplar notificaciones.",
+      "why": "Solo se incorpora ante necesidad concreta; no debe duplicar la programación de Glue Workflows.",
+      "in": "Eventos de estado de servicios AWS o aplicaciones.",
+      "out": "Enrutamiento hacia SNS, Lambda o flujos externos.",
+      "dep": "Caso de uso justificado.",
+      "alt": "Glue Triggers nativos dentro de Glue Workflows.",
+      "cost": "Muy bajo ($1.00 por millón de eventos personalizados).",
+      "state": "Condicional.",
+      "val": "Confirmar si se requiere distribución de eventos de fallo más allá de SNS."
+    },
+    "tobe_gold_job": {
+      "name": "Glue · modelado",
+      "cat": "lake",
+      "state": "Propuesta técnica, pendiente de validación",
+      "resp": "Transformaciones y agregaciones de negocio; reutilizar el motor de curación si procede.",
+      "source": "Propuesta técnica, no servicio seleccionado por Alejandro.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1550,
+            "y": 620
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1550,
+            "y": 620
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_crm_job": {
+      "name": "Glue · contrato CRM",
+      "cat": "crm",
+      "state": "Propuesta técnica, pendiente de validación",
+      "resp": "Construye datasets autorizados desde Silver candidato y verifica contrato antes de publicar.",
+      "source": "14:27–15:14 y 19:08–20:00; Glue y Silver son candidatos.",
+      "serviceKey": "aws-glue",
+      "serviceKeys": [
+        "aws-glue"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 1920,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 1920,
+            "y": 220
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_optimove": {
+      "name": "Optimove",
+      "cat": "external",
+      "state": "Propuesta técnica, pendiente de validación",
+      "source": "02:31–02:59",
+      "resp": "Lee archivos del bucket dedicado, no de Bronze, Silver o Gold directamente.",
+      "serviceKey": "optimove",
+      "serviceKeys": [
+        "optimove"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 2260,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 2260,
+            "y": 420
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_powerbi": {
+      "name": "Power BI",
+      "cat": "reports",
+      "state": "Propuesta técnica, pendiente de validación",
+      "resp": "Consume consultas de Athena mediante conexión a validar.",
+      "serviceKey": "powerbi",
+      "serviceKeys": [
+        "powerbi"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 2260,
+            "y": 720
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 2260,
+            "y": 720
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    },
+    "tobe_excel": {
+      "name": "Excel",
+      "cat": "reports",
+      "state": "Propuesta técnica, pendiente de validación",
+      "resp": "Reportería manual autorizada; migración gradual según inventario.",
+      "serviceKey": "excel",
+      "serviceKeys": [
+        "excel"
+      ],
+      "layouts": {
+        "workflow": {
+          "position": {
+            "x": 2260,
+            "y": 920
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        },
+        "architecture": {
+          "position": {
+            "x": 2260,
+            "y": 920
+          },
+          "style": {
+            "width": 184,
+            "height": 100
+          }
+        }
+      }
+    }
+  },
+  "icons": {
+    "users": "<circle cx=\"9\" cy=\"7\" r=\"3.5\"/><path d=\"M3 19v-1.5a4.5 4.5 0 0 1 9 0V19\"/><circle cx=\"16.5\" cy=\"8.5\" r=\"2.5\"/><path d=\"M16.5 13.5a3.5 3.5 0 0 1 4.5 3.5V19\"/>",
+    "game": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"4\"/><path d=\"M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01\"/>",
+    "web": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 9h18M9 20h6M12 17v3\"/>",
+    "server": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"1.5\"/><path d=\"M7 7h.01M7 17h.01\"/>",
+    "chart": "<path d=\"M4 19V5M4 19h16M8 16v-5M13 16V8M18 16v-9\"/>",
+    "db": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>",
+    "etl": "<rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"6\" rx=\"1.5\"/><path d=\"M9 6h7v6M6 9v7h6\"/>",
+    "doc": "<path d=\"M6 3h9l5 5v13H6z\"/><path d=\"M15 3v5h5M9 13h6M9 17h4\"/>",
+    "wf": "<rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"16.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><rect x=\"15.5\" y=\"16.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><path d=\"M12 7v5M5.5 16.5V12h13v4.5\"/>",
+    "s3": "<path d=\"M4 7h16l-2.5 13h-11L4 7zM8 7V4.5h8V7M8.5 12h7\"/>",
+    "shield": "<path d=\"M12 3l8 3v6c0 4.5-3.4 8-8 9.5-4.6-1.5-8-5-8-9.5V6l8-3z\"/><path d=\"M9 12l2 2 4-4\"/>",
+    "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 12.2l2.3 2.3 4.8-5\"/>",
+    "catalog": "<path d=\"M4 5.5h16M4 12h16M4 18.5h10\"/><circle cx=\"18\" cy=\"18.5\" r=\"2.2\"/>",
+    "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L20.5 20.5\"/>",
+    "alert": "<path d=\"M12 3L21 19H3L12 3z\"/><path d=\"M12 9.5v4.5M12 16.5h.01\"/>",
+    "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8z\"/>",
+    "queue": "<rect x=\"3\" y=\"6\" width=\"4\" height=\"12\" rx=\"1\"/><rect x=\"10\" y=\"6\" width=\"4\" height=\"12\" rx=\"1\"/><rect x=\"17\" y=\"6\" width=\"4\" height=\"12\" rx=\"1\"/>",
+    "spreadsheet": "<rect x=\"3\" y=\"2\" width=\"18\" height=\"20\" rx=\"2\" fill=\"#16844a\" stroke=\"none\"/><path d=\"M7 8h10M7 12h10M7 16h10M11 7v11\" stroke=\"white\" stroke-width=\"1.5\"/><path d=\"M7 5h10\" stroke=\"#b6f4cc\"/>",
+    "bi-gold": "<rect x=\"3\" y=\"13\" width=\"4\" height=\"8\" rx=\"1\" fill=\"#e3a600\" stroke=\"none\"/><rect x=\"10\" y=\"8\" width=\"4\" height=\"13\" rx=\"1\" fill=\"#f2bf28\" stroke=\"none\"/><rect x=\"17\" y=\"3\" width=\"4\" height=\"18\" rx=\"1\" fill=\"#ffdb66\" stroke=\"none\"/>",
+    "digital-analytics": "<path d=\"M4 20V14M10 20V9M16 20V4\" stroke=\"#f9a825\" stroke-width=\"4\"/><circle cx=\"21\" cy=\"7\" r=\"2\" fill=\"#60a5fa\" stroke=\"none\"/>"
+  },
+  "graphs": {
+    "as-is": {
+      "nodes": [
+        {
+          "id": "usuarios",
+          "x": 0,
+          "y": 0,
+          "title": "Usuarios y Clientes",
+          "sub": "B2B (teléfono) · B2C (user_id)",
+          "st": "EXISTENTE",
+          "icon": "users",
+          "accent": "#94A3B8",
+          "groups": "all op",
+          "w": 184,
+          "h": 100,
+          "section": "op"
+        },
+        {
+          "id": "frontend",
+          "x": 0,
+          "y": 175,
+          "title": "Frontend Web",
+          "sub": "Portal, apuestas, recargas",
+          "st": "EXISTENTE",
+          "icon": "web",
+          "accent": "#38BDF8",
+          "groups": "all op ext",
+          "w": 184,
+          "h": 100,
+          "section": "op"
+        },
+        {
+          "id": "backend",
+          "x": 0,
+          "y": 350,
+          "title": "Backend / Middleware",
+          "sub": "Wallet, premios, sorteos",
+          "st": "EXISTENTE",
+          "icon": "server",
+          "accent": "#38BDF8",
+          "groups": "all op",
+          "w": 184,
+          "h": 100,
+          "section": "op"
+        },
+        {
+          "id": "ga_meta",
+          "x": 390,
+          "y": 0,
+          "w": 184,
+          "title": "Google Analytics & Meta",
+          "sub": "Analítica externa (parcial)",
+          "st": "EXISTENTE",
+          "icon": "digital-analytics",
+          "accent": "#FBBF24",
+          "groups": "all ext pain",
+          "h": 100,
+          "section": "analytics"
+        },
+        {
+          "id": "proveedores",
+          "x": 760,
+          "y": 0,
+          "w": 184,
+          "title": "Proveedores de Juegos",
+          "sub": "Instantáneos · Video loterías",
+          "st": "EXISTENTE",
+          "icon": "game",
+          "accent": "#94A3B8",
+          "groups": "all op",
+          "h": 100,
+          "section": "partners"
+        },
+        {
+          "id": "aurora_oltp",
+          "x": 390,
+          "y": 350,
+          "w": 184,
+          "title": "Aurora MySQL OLTP",
+          "sub": "Tablas fragmentadas · 34M ref.",
+          "st": "EXISTENTE",
+          "icon": "db",
+          "accent": "#38BDF8",
+          "groups": "all op pain",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "etl_nocturno",
+          "x": 700,
+          "y": 350,
+          "w": 184,
+          "title": "ETL Nocturno y SP",
+          "sub": "Sin orquestador corporativo",
+          "st": "EXISTENTE",
+          "icon": "etl",
+          "accent": "#FB7185",
+          "groups": "all op pain",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "aurora_bi",
+          "x": 1010,
+          "y": 350,
+          "w": 184,
+          "title": "Aurora MySQL BI",
+          "sub": "Reportes · Carga analítica",
+          "st": "EXISTENTE",
+          "icon": "db",
+          "accent": "#FB7185",
+          "groups": "all op pain",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "powerbi",
+          "x": 1390,
+          "y": 225,
+          "w": 184,
+          "title": "Power BI",
+          "sub": "Dashboards y reportes",
+          "st": "EXISTENTE",
+          "icon": "bi-gold",
+          "accent": "#f2c811",
+          "groups": "all op",
+          "h": 100,
+          "section": "bi"
+        },
+        {
+          "id": "reportes_manuales",
+          "x": 1390,
+          "y": 450,
+          "w": 184,
+          "title": "Excel · reportes manuales",
+          "sub": "Extracciones y conciliaciones",
+          "st": "EXISTENTE",
+          "icon": "spreadsheet",
+          "accent": "#21a366",
+          "groups": "all op pain",
+          "h": 100,
+          "section": "bi"
+        }
+      ],
+      "edges": [
+        {
+          "id": "as1",
+          "from": "usuarios",
+          "to": "frontend",
+          "particle": true,
+          "groups": "all op"
+        },
+        {
+          "id": "as2",
+          "from": "frontend",
+          "to": "ga_meta",
+          "cls": "edge-event",
+          "particle": true,
+          "label": "Eventos externos",
+          "groups": "all ext"
+        },
+        {
+          "id": "as3",
+          "from": "frontend",
+          "to": "backend",
+          "particle": true,
+          "groups": "all op"
+        },
+        {
+          "id": "as4",
+          "from": "proveedores",
+          "to": "backend",
+          "cls": "edge-meta",
+          "label": "Conceptual",
+          "groups": "all op"
+        },
+        {
+          "id": "as5",
+          "from": "backend",
+          "to": "aurora_oltp",
+          "particle": true,
+          "groups": "all op"
+        },
+        {
+          "id": "as6",
+          "from": "aurora_oltp",
+          "to": "etl_nocturno",
+          "particle": true,
+          "groups": "all op pain"
+        },
+        {
+          "id": "as7",
+          "from": "etl_nocturno",
+          "to": "aurora_bi",
+          "particle": true,
+          "groups": "all op pain"
+        },
+        {
+          "id": "as8",
+          "from": "aurora_bi",
+          "to": "powerbi",
+          "particle": true,
+          "groups": "all op pain"
+        },
+        {
+          "id": "as9",
+          "from": "aurora_bi",
+          "to": "reportes_manuales",
+          "particle": true,
+          "groups": "all op pain"
+        }
+      ]
+    },
+    "mvp": {
+      "nodes": [
+        {
+          "id": "etl_cierre_bi",
+          "x": 0,
+          "y": 0,
+          "w": 184,
+          "title": "Disponibilidad de BI",
+          "sub": "Control de fin de carga",
+          "st": "PROPUESTA",
+          "icon": "check",
+          "accent": "#2DD4BF",
+          "groups": "all batch orch",
+          "h": 100,
+          "section": "source"
+        },
+        {
+          "id": "mvp_aurora_bi",
+          "x": 0,
+          "y": 260,
+          "w": 184,
+          "title": "Aurora MySQL BI",
+          "sub": "Reader controlado (VPC)",
+          "st": "EXISTENTE",
+          "icon": "db",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "source"
+        },
+        {
+          "id": "mvp_workflows",
+          "x": 400,
+          "y": 0,
+          "w": 184,
+          "title": "AWS Glue Workflows",
+          "sub": "Orquestación batch inicial",
+          "st": "NUEVO MVP",
+          "icon": "wf",
+          "accent": "#818CF8",
+          "groups": "all orch",
+          "h": 100,
+          "section": "workflow"
+        },
+        {
+          "id": "mvp_etapa1",
+          "x": 360,
+          "y": 260,
+          "w": 184,
+          "title": "Glue · extracción",
+          "sub": "JDBC incremental",
+          "st": "NUEVO MVP",
+          "icon": "etl",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "mvp_s3_interno",
+          "x": 650,
+          "y": 260,
+          "w": 184,
+          "title": "S3 · Zona Interna",
+          "sub": "Parquet · Staging · Control",
+          "st": "NUEVO MVP",
+          "icon": "s3",
+          "accent": "#34D399",
+          "groups": "all batch orch",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "mvp_etapa2",
+          "x": 940,
+          "y": 260,
+          "w": 184,
+          "title": "Glue · contrato CRM",
+          "sub": "Consolidación / pseudonimización",
+          "st": "NUEVO MVP",
+          "icon": "shield",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "mvp_etapa3",
+          "x": 940,
+          "y": 460,
+          "w": 184,
+          "title": "Glue · calidad",
+          "sub": "Reglas y conciliación SQL",
+          "st": "NUEVO MVP",
+          "icon": "check",
+          "accent": "#2DD4BF",
+          "groups": "all batch orch error",
+          "h": 100,
+          "section": "etl"
+        },
+        {
+          "id": "mvp_etapa4",
+          "x": 1300,
+          "y": 260,
+          "w": 184,
+          "title": "Glue · publicación",
+          "sub": "Lote aprobado / manifest",
+          "st": "NUEVO MVP",
+          "icon": "etl",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "pub"
+        },
+        {
+          "id": "mvp_s3_crm",
+          "x": 1300,
+          "y": 460,
+          "w": 184,
+          "title": "S3 · Publicación CRM",
+          "sub": "Solo Parquet aprobados",
+          "st": "NUEVO MVP",
+          "icon": "s3",
+          "accent": "#34D399",
+          "groups": "all batch",
+          "h": 100,
+          "section": "pub"
+        },
+        {
+          "id": "mvp_optimove",
+          "x": 1670,
+          "y": 460,
+          "w": 184,
+          "title": "Optimove",
+          "sub": "Consumo batch externo",
+          "st": "NUEVO MVP",
+          "icon": "web",
+          "accent": "#FBBF24",
+          "groups": "all batch",
+          "h": 100,
+          "section": "ext"
+        },
+        {
+          "id": "mvp_catalog",
+          "x": 360,
+          "y": 760,
+          "w": 184,
+          "title": "Glue Data Catalog",
+          "sub": "Esquemas y particiones",
+          "st": "NUEVO MVP",
+          "icon": "catalog",
+          "accent": "#818CF8",
+          "groups": "all orch",
+          "h": 100,
+          "section": "catalog"
+        },
+        {
+          "id": "mvp_athena",
+          "x": 650,
+          "y": 760,
+          "w": 184,
+          "title": "Amazon Athena",
+          "sub": "SQL sobre Parquet S3",
+          "st": "NUEVO MVP",
+          "icon": "search",
+          "accent": "#818CF8",
+          "groups": "all batch orch",
+          "h": 100,
+          "section": "catalog"
+        },
+        {
+          "id": "mvp_error_cuarentena",
+          "x": 1040,
+          "y": 760,
+          "w": 184,
+          "title": "Bloqueo y Cuarentena",
+          "sub": "Sin entrega · Sin watermark",
+          "st": "NUEVO MVP",
+          "icon": "alert",
+          "accent": "#FB7185",
+          "groups": "all error",
+          "h": 100,
+          "section": "error"
+        },
+        {
+          "id": "mvp_alertas_reproceso",
+          "x": 1330,
+          "y": 760,
+          "w": 184,
+          "title": "CloudWatch / SNS",
+          "sub": "Alerta → Reproceso seguro",
+          "st": "NUEVO MVP",
+          "icon": "bolt",
+          "accent": "#FB7185",
+          "groups": "all error",
+          "h": 100,
+          "section": "error"
+        }
+      ],
+      "edges": [
+        {
+          "id": "m1",
+          "from": "mvp_aurora_bi",
+          "to": "etl_cierre_bi",
+          "cls": "edge-orch",
+          "label": "Estado de carga",
+          "groups": "all batch orch"
+        },
+        {
+          "id": "m2",
+          "from": "etl_cierre_bi",
+          "to": "mvp_workflows",
+          "cls": "edge-orch",
+          "label": "Confirmación cierre",
+          "groups": "all orch"
+        },
+        {
+          "id": "m3",
+          "from": "mvp_aurora_bi",
+          "to": "mvp_etapa1",
+          "particle": true,
+          "label": "JDBC",
+          "groups": "all batch"
+        },
+        {
+          "id": "m4",
+          "from": "mvp_etapa1",
+          "to": "mvp_s3_interno",
+          "particle": true,
+          "groups": "all batch"
+        },
+        {
+          "id": "m5",
+          "from": "mvp_s3_interno",
+          "to": "mvp_etapa2",
+          "particle": true,
+          "groups": "all batch"
+        },
+        {
+          "id": "m6",
+          "from": "mvp_etapa2",
+          "to": "mvp_etapa3",
+          "particle": true,
+          "groups": "all batch"
+        },
+        {
+          "id": "m7",
+          "from": "mvp_etapa3",
+          "to": "mvp_etapa4",
+          "particle": true,
+          "label": "QA Aprobado",
+          "groups": "all batch"
+        },
+        {
+          "id": "m8",
+          "from": "mvp_etapa4",
+          "to": "mvp_s3_crm",
+          "particle": true,
+          "groups": "all batch"
+        },
+        {
+          "id": "m9",
+          "from": "mvp_s3_crm",
+          "to": "mvp_optimove",
+          "particle": true,
+          "label": "Solo lectura",
+          "groups": "all batch"
+        },
+        {
+          "id": "m10",
+          "from": "mvp_workflows",
+          "to": "mvp_etapa1",
+          "cls": "edge-orch",
+          "groups": "all orch"
+        },
+        {
+          "id": "m11",
+          "from": "mvp_workflows",
+          "to": "mvp_etapa3",
+          "cls": "edge-orch",
+          "groups": "all orch"
+        },
+        {
+          "id": "m12",
+          "from": "mvp_s3_interno",
+          "to": "mvp_catalog",
+          "cls": "edge-meta",
+          "groups": "all orch"
+        },
+        {
+          "id": "m13",
+          "from": "mvp_s3_interno",
+          "to": "mvp_athena",
+          "particle": true,
+          "groups": "all batch orch"
+        },
+        {
+          "id": "m14",
+          "from": "mvp_catalog",
+          "to": "mvp_athena",
+          "cls": "edge-meta",
+          "label": "Metadatos",
+          "groups": "all orch"
+        },
+        {
+          "id": "m15",
+          "from": "mvp_athena",
+          "to": "mvp_etapa3",
+          "cls": "edge-orch",
+          "label": "Conciliación SQL",
+          "groups": "all batch orch"
+        },
+        {
+          "id": "m16",
+          "from": "mvp_etapa3",
+          "to": "mvp_error_cuarentena",
+          "cls": "edge-error",
+          "particle": true,
+          "label": "QA Fallo → Bloqueo",
+          "groups": "all error"
+        },
+        {
+          "id": "m17",
+          "from": "mvp_error_cuarentena",
+          "to": "mvp_alertas_reproceso",
+          "cls": "edge-error",
+          "particle": true,
+          "groups": "all error"
+        }
+      ]
+    },
+    "to-be": {
+      "nodes": [
+        {
+          "id": "tobe_frontend",
+          "x": 0,
+          "y": 220,
+          "w": 184,
+          "title": "Frontend + Instrument.",
+          "sub": "Eventos propios web/app",
+          "st": "FUTURO",
+          "icon": "web",
+          "accent": "#FBBF24",
+          "groups": "all events",
+          "h": 100,
+          "section": "apps"
+        },
+        {
+          "id": "tobe_ga_meta",
+          "x": 0,
+          "y": -40,
+          "w": 184,
+          "title": "GA / Meta (Destinos)",
+          "sub": "Externos · No almacén ppal.",
+          "st": "EXISTENTE",
+          "icon": "digital-analytics",
+          "accent": "#94A3B8",
+          "groups": "all events",
+          "h": 100,
+          "section": "analytics"
+        },
+        {
+          "id": "tobe_backend",
+          "x": 0,
+          "y": 430,
+          "w": 184,
+          "title": "Backend + Outbox",
+          "sub": "Pagos, boletos, Wallet",
+          "st": "FUTURO",
+          "icon": "server",
+          "accent": "#FBBF24",
+          "groups": "all events",
+          "h": 100,
+          "section": "apps"
+        },
+        {
+          "id": "tobe_aurora",
+          "x": 0,
+          "y": 780,
+          "w": 184,
+          "title": "Aurora MySQL",
+          "sub": "OLTP + BI en transición",
+          "st": "EXISTENTE",
+          "icon": "db",
+          "accent": "#38BDF8",
+          "groups": "all batch cdc",
+          "h": 100,
+          "section": "source"
+        },
+        {
+          "id": "tobe_airflow",
+          "x": 760,
+          "y": -40,
+          "w": 184,
+          "title": "Airflow / MWAA Serverless",
+          "sub": "Orquestador corporativo futuro",
+          "st": "FUTURO",
+          "icon": "wf",
+          "accent": "#818CF8",
+          "groups": "all gov",
+          "h": 100,
+          "section": "orch"
+        },
+        {
+          "id": "tobe_gobierno",
+          "x": 1550,
+          "y": -40,
+          "w": 184,
+          "title": "Catalog + Lake Form. + DQ",
+          "sub": "Metadatos, acceso y calidad",
+          "st": "FUTURO",
+          "icon": "catalog",
+          "accent": "#818CF8",
+          "groups": "all gov",
+          "h": 100,
+          "section": "gov"
+        },
+        {
+          "id": "tobe_colector",
+          "x": 340,
+          "y": 220,
+          "w": 184,
+          "title": "Colector de eventos",
+          "sub": "Backend / API candidata",
+          "st": "FUTURO",
+          "icon": "bolt",
+          "accent": "#FBBF24",
+          "groups": "all events",
+          "h": 100,
+          "section": "events"
+        },
+        {
+          "id": "tobe_sqs",
+          "x": 620,
+          "y": 220,
+          "w": 184,
+          "title": "Amazon SQS",
+          "sub": "Cola asíncrona · Picos",
+          "st": "FUTURO",
+          "icon": "queue",
+          "accent": "#FBBF24",
+          "groups": "all events",
+          "h": 100,
+          "section": "events"
+        },
+        {
+          "id": "tobe_dlq",
+          "x": 620,
+          "y": 430,
+          "w": 184,
+          "title": "SQS Dead-Letter Q",
+          "sub": "Fallos · Alerta · Reproceso",
+          "st": "FUTURO",
+          "icon": "alert",
+          "accent": "#FB7185",
+          "groups": "all events",
+          "h": 100,
+          "section": "events"
+        },
+        {
+          "id": "tobe_jdbc",
+          "x": 340,
+          "y": 780,
+          "w": 184,
+          "title": "Ingesta Batch JDBC",
+          "sub": "Glue incremental diario",
+          "st": "NUEVO MVP",
+          "icon": "etl",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "batch"
+        },
+        {
+          "id": "tobe_dms",
+          "x": 620,
+          "y": 780,
+          "w": 184,
+          "title": "AWS DMS (CDC)",
+          "sub": "Binlogs · Solo si justifica",
+          "st": "OPCIONAL",
+          "icon": "db",
+          "accent": "#FBBF24",
+          "groups": "all cdc",
+          "h": 100,
+          "section": "batch"
+        },
+        {
+          "id": "tobe_lambda",
+          "x": 900,
+          "y": 220,
+          "w": 184,
+          "title": "AWS Lambda",
+          "sub": "Idempotente · Agrupa lotes",
+          "st": "FUTURO",
+          "icon": "bolt",
+          "accent": "#FBBF24",
+          "groups": "all events",
+          "h": 100,
+          "section": "events"
+        },
+        {
+          "id": "tobe_bronze",
+          "x": 1250,
+          "y": 220,
+          "w": 184,
+          "title": "S3 Bronze · Raw",
+          "sub": "Batch + Eventos + CDC",
+          "st": "FUTURO",
+          "icon": "s3",
+          "accent": "#34D399",
+          "groups": "all batch events cdc gov",
+          "h": 100,
+          "section": "lake"
+        },
+        {
+          "id": "tobe_compute",
+          "x": 1250,
+          "y": 420,
+          "w": 184,
+          "title": "Glue · curación",
+          "sub": "Bronze → Silver",
+          "st": "FUTURO",
+          "icon": "etl",
+          "accent": "#818CF8",
+          "groups": "all batch events cdc gov",
+          "h": 100,
+          "section": "lake"
+        },
+        {
+          "id": "tobe_silver",
+          "x": 1250,
+          "y": 620,
+          "w": 184,
+          "title": "S3 Silver · Curated",
+          "sub": "Parquet / Iceberg opc.",
+          "st": "FUTURO",
+          "icon": "s3",
+          "accent": "#34D399",
+          "groups": "all batch events cdc gov",
+          "h": 100,
+          "section": "lake"
+        },
+        {
+          "id": "tobe_gold",
+          "x": 1550,
+          "y": 820,
+          "w": 184,
+          "title": "S3 Gold · Business",
+          "sub": "Modelos para explotación interna",
+          "st": "FUTURO",
+          "icon": "s3",
+          "accent": "#34D399",
+          "groups": "all batch events cdc gov",
+          "h": 100,
+          "section": "lake"
+        },
+        {
+          "id": "tobe_s3_crm",
+          "x": 1920,
+          "y": 420,
+          "w": 184,
+          "title": "S3 · Publicación CRM",
+          "sub": "Contrato aprobado · aislado",
+          "st": "NUEVO MVP",
+          "icon": "web",
+          "accent": "#38BDF8",
+          "groups": "all batch",
+          "h": 100,
+          "section": "crm"
+        },
+        {
+          "id": "tobe_athena_pbi",
+          "x": 1920,
+          "y": 820,
+          "w": 184,
+          "title": "Amazon Athena",
+          "sub": "Motor SQL sobre S3",
+          "st": "NUEVO MVP",
+          "icon": "search",
+          "accent": "#34D399",
+          "groups": "all batch events",
+          "h": 100,
+          "section": "query"
+        },
+        {
+          "id": "tobe_gold_job",
+          "x": 1550,
+          "y": 620,
+          "w": 184,
+          "h": 100,
+          "title": "Glue · modelado",
+          "sub": "Silver → Gold",
+          "st": "FUTURO",
+          "icon": "etl",
+          "accent": "#a78bfa",
+          "groups": "all batch events",
+          "section": "lake"
+        },
+        {
+          "id": "tobe_crm_job",
+          "x": 1920,
+          "y": 220,
+          "w": 184,
+          "h": 100,
+          "title": "Glue · contrato CRM",
+          "sub": "QA / pseudonimización",
+          "st": "FUTURO",
+          "icon": "etl",
+          "accent": "#a78bfa",
+          "groups": "all batch events",
+          "section": "crm"
+        },
+        {
+          "id": "tobe_optimove",
+          "x": 2260,
+          "y": 420,
+          "w": 184,
+          "h": 100,
+          "title": "Optimove",
+          "sub": "CRM externo · lectura",
+          "st": "FUTURO",
+          "icon": "web",
+          "accent": "#fbbf24",
+          "groups": "all batch events",
+          "section": "external"
+        },
+        {
+          "id": "tobe_powerbi",
+          "x": 2260,
+          "y": 720,
+          "w": 184,
+          "h": 100,
+          "title": "Power BI",
+          "sub": "Dashboards internos",
+          "st": "FUTURO",
+          "icon": "bi-gold",
+          "accent": "#f2c811",
+          "groups": "all batch events",
+          "section": "reports"
+        },
+        {
+          "id": "tobe_excel",
+          "x": 2260,
+          "y": 920,
+          "w": 184,
+          "h": 100,
+          "title": "Excel",
+          "sub": "Extracciones autorizadas",
+          "st": "FUTURO",
+          "icon": "spreadsheet",
+          "accent": "#21a366",
+          "groups": "all batch events",
+          "section": "reports"
+        }
+      ],
+      "edges": [
+        {
+          "id": "t1",
+          "from": "tobe_frontend",
+          "to": "tobe_ga_meta",
+          "cls": "edge-meta",
+          "label": "Autorizados",
+          "groups": "all events",
+          "sourceHandle": "left",
+          "targetHandle": "left"
+        },
+        {
+          "id": "t2",
+          "from": "tobe_frontend",
+          "to": "tobe_colector",
+          "cls": "edge-event",
+          "particle": true,
+          "groups": "all events"
+        },
+        {
+          "id": "t3",
+          "from": "tobe_backend",
+          "to": "tobe_colector",
+          "cls": "edge-event",
+          "particle": true,
+          "label": "Outbox",
+          "groups": "all events"
+        },
+        {
+          "id": "t4",
+          "from": "tobe_colector",
+          "to": "tobe_sqs",
+          "cls": "edge-event",
+          "particle": true,
+          "groups": "all events"
+        },
+        {
+          "id": "t5",
+          "from": "tobe_sqs",
+          "to": "tobe_dlq",
+          "cls": "edge-error",
+          "label": "Reintentos",
+          "groups": "all events"
+        },
+        {
+          "id": "t6",
+          "from": "tobe_sqs",
+          "to": "tobe_lambda",
+          "cls": "edge-event",
+          "particle": true,
+          "groups": "all events"
+        },
+        {
+          "id": "t7",
+          "from": "tobe_lambda",
+          "to": "tobe_bronze",
+          "cls": "edge-event",
+          "particle": true,
+          "groups": "all events"
+        },
+        {
+          "id": "t8",
+          "from": "tobe_aurora",
+          "to": "tobe_jdbc",
+          "particle": true,
+          "groups": "all batch"
+        },
+        {
+          "id": "t9",
+          "from": "tobe_jdbc",
+          "to": "tobe_bronze",
+          "particle": true,
+          "label": "Flujo A · Batch",
+          "groups": "all batch"
+        },
+        {
+          "id": "t10",
+          "from": "tobe_aurora",
+          "to": "tobe_dms",
+          "cls": "edge-cdc",
+          "groups": "all cdc"
+        },
+        {
+          "id": "t11",
+          "from": "tobe_dms",
+          "to": "tobe_bronze",
+          "cls": "edge-cdc",
+          "label": "CDC Opcional",
+          "groups": "all cdc"
+        },
+        {
+          "id": "t12",
+          "from": "tobe_bronze",
+          "to": "tobe_compute",
+          "particle": true,
+          "groups": "all batch events cdc"
+        },
+        {
+          "id": "t13",
+          "from": "tobe_compute",
+          "to": "tobe_silver",
+          "particle": true,
+          "groups": "all batch events cdc"
+        },
+        {
+          "id": "t14",
+          "from": "tobe_silver",
+          "to": "tobe_gold_job",
+          "particle": true,
+          "groups": "all batch events cdc"
+        },
+        {
+          "id": "t15",
+          "from": "tobe_airflow",
+          "to": "tobe_compute",
+          "cls": "edge-orch",
+          "groups": "all gov"
+        },
+        {
+          "id": "t16",
+          "from": "tobe_gobierno",
+          "to": "tobe_bronze",
+          "cls": "edge-meta",
+          "groups": "all gov"
+        },
+        {
+          "id": "t17",
+          "from": "tobe_silver",
+          "to": "tobe_crm_job",
+          "particle": true,
+          "label": "Fuente candidata",
+          "groups": "all batch"
+        },
+        {
+          "id": "t18",
+          "from": "tobe_gold",
+          "to": "tobe_athena_pbi",
+          "particle": true,
+          "groups": "all batch events"
+        },
+        {
+          "id": "t20",
+          "from": "tobe_gold_job",
+          "to": "tobe_gold",
+          "label": "",
+          "cls": "edge-data",
+          "groups": "all batch events",
+          "particle": true
+        },
+        {
+          "id": "t21",
+          "from": "tobe_crm_job",
+          "to": "tobe_s3_crm",
+          "label": "Contrato aprobado",
+          "cls": "edge-data",
+          "groups": "all batch events",
+          "particle": true
+        },
+        {
+          "id": "t22",
+          "from": "tobe_s3_crm",
+          "to": "tobe_optimove",
+          "label": "Solo lectura",
+          "cls": "edge-data",
+          "groups": "all batch events",
+          "particle": true
+        },
+        {
+          "id": "t23",
+          "from": "tobe_athena_pbi",
+          "to": "tobe_powerbi",
+          "label": "",
+          "cls": "edge-data",
+          "groups": "all batch events",
+          "particle": true
+        },
+        {
+          "id": "t24",
+          "from": "tobe_athena_pbi",
+          "to": "tobe_excel",
+          "label": "",
+          "cls": "edge-data",
+          "groups": "all batch events",
+          "particle": true
+        },
+        {
+          "id": "t25",
+          "from": "tobe_gobierno",
+          "to": "tobe_athena_pbi",
+          "label": "Catálogo",
+          "cls": "edge-meta",
+          "groups": "all batch events",
+          "particle": true,
+          "sourceHandle": "right",
+          "targetHandle": "left"
+        },
+        {
+          "id": "t26",
+          "from": "tobe_airflow",
+          "to": "tobe_gold_job",
+          "label": "",
+          "cls": "edge-orch",
+          "groups": "all batch events",
+          "particle": true
+        }
+      ]
+    }
+  },
+  "project": {
+    "id": "torito-aws-optimove",
+    "title": "Loterías Torito · Arquitectura de datos",
+    "subtitle": "Propuesta AWS / Optimove",
+    "brandName": "Loterías Torito",
+    "brandLogo": "data:image/png;base64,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",
+    "defaultPerspective": "architecture",
+    "studioVersion": "5.3.0",
+    "hiddenPerspectives": [
+      "workflow",
+      "lineage"
+    ]
+  },
+  "layoutVersion": 5
+}

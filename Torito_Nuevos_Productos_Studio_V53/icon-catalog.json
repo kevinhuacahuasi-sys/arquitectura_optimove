@@ -1,0 +1,629 @@
+{
+  "version": "1.1.0",
+  "sources": {
+    "AWS": "https://aws.amazon.com/architecture/icons/",
+    "Azure": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "Fabric": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
+    "Google Cloud": "https://cloud.google.com/icons",
+    "Icons8": "https://iconos8.es/"
+  },
+  "entries": [
+    {
+      "id": "aws-aurora",
+      "provider": "AWS",
+      "name": "Amazon Aurora",
+      "aliases": [
+        "amazon aurora",
+        "aurora mysql"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-s3",
+      "provider": "AWS",
+      "name": "Amazon S3",
+      "aliases": [
+        "amazon simple storage service",
+        "amazon s3",
+        "s3 "
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-glue",
+      "provider": "AWS",
+      "name": "AWS Glue",
+      "aliases": [
+        "aws glue",
+        "glue jdbc",
+        "glue workflows"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-athena",
+      "provider": "AWS",
+      "name": "Amazon Athena",
+      "aliases": [
+        "amazon athena",
+        "athena"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-lambda",
+      "provider": "AWS",
+      "name": "AWS Lambda",
+      "aliases": [
+        "aws lambda"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-sqs",
+      "provider": "AWS",
+      "name": "Amazon SQS",
+      "aliases": [
+        "amazon simple queue service",
+        "amazon sqs",
+        "sqs dead letter"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-dms",
+      "provider": "AWS",
+      "name": "AWS DMS",
+      "aliases": [
+        "aws database migration service",
+        "aws dms"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_AWS-Database-Migration-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-emr",
+      "provider": "AWS",
+      "name": "Amazon EMR",
+      "aliases": [
+        "amazon emr"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-mwaa",
+      "provider": "AWS",
+      "name": "Amazon MWAA",
+      "aliases": [
+        "amazon managed workflows for apache airflow",
+        "amazon mwaa",
+        "airflow mwaa"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Managed-Workflows-for-Apache-Airflow_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-cloudwatch",
+      "provider": "AWS",
+      "name": "Amazon CloudWatch",
+      "aliases": [
+        "amazon cloudwatch",
+        "cloudwatch"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-sns",
+      "provider": "AWS",
+      "name": "Amazon SNS",
+      "aliases": [
+        "amazon simple notification service",
+        "amazon sns"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-iam",
+      "provider": "AWS",
+      "name": "AWS IAM",
+      "aliases": [
+        "aws identity and access management",
+        "aws iam"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-secrets",
+      "provider": "AWS",
+      "name": "AWS Secrets Manager",
+      "aliases": [
+        "aws secrets manager",
+        "secrets manager"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Secrets-Manager_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-lakeformation",
+      "provider": "AWS",
+      "name": "AWS Lake Formation",
+      "aliases": [
+        "aws lake formation",
+        "lake formation"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Lake-Formation_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-adf",
+      "provider": "Azure",
+      "name": "Azure Data Factory",
+      "aliases": [
+        "data factory"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/10126-icon-service-Data-Factories.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-adls",
+      "provider": "Azure",
+      "name": "Azure Data Lake",
+      "aliases": [
+        "data lake storage",
+        "azure data lake"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "azure-sql",
+      "provider": "Azure",
+      "name": "Azure SQL",
+      "aliases": [
+        "sql database",
+        "azure sql"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-synapse",
+      "provider": "Azure",
+      "name": "Azure Synapse",
+      "aliases": [
+        "synapse analytics",
+        "azure synapse"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/00606-icon-service-Azure-Synapse-Analytics.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-functions",
+      "provider": "Azure",
+      "name": "Azure Functions",
+      "aliases": [
+        "function apps",
+        "azure functions"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-cosmos",
+      "provider": "Azure",
+      "name": "Azure Cosmos DB",
+      "aliases": [
+        "cosmos db"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "fabric",
+      "provider": "Fabric",
+      "name": "Microsoft Fabric",
+      "aliases": [
+        "microsoft fabric",
+        "fabric"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-onelake",
+      "provider": "Fabric",
+      "name": "OneLake",
+      "aliases": [
+        "onelake"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-lakehouse",
+      "provider": "Fabric",
+      "name": "Lakehouse",
+      "aliases": [
+        "fabric lakehouse",
+        "microsoft fabric lakehouse"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-warehouse",
+      "provider": "Fabric",
+      "name": "Warehouse",
+      "aliases": [
+        "fabric warehouse",
+        "microsoft fabric warehouse"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "gcp-bigquery",
+      "provider": "Google Cloud",
+      "name": "BigQuery",
+      "aliases": [
+        "bigquery"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-storage",
+      "provider": "Google Cloud",
+      "name": "Cloud Storage",
+      "aliases": [
+        "cloud storage"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-dataflow",
+      "provider": "Google Cloud",
+      "name": "Dataflow",
+      "aliases": [
+        "dataflow"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "gcp-pubsub",
+      "provider": "Google Cloud",
+      "name": "Pub/Sub",
+      "aliases": [
+        "pub sub"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "databricks",
+      "provider": "Databricks",
+      "name": "Databricks",
+      "aliases": [
+        "databricks"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "airflow",
+      "provider": "Open Source",
+      "name": "Apache Airflow",
+      "aliases": [
+        "apache airflow"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "spark",
+      "provider": "Open Source",
+      "name": "Apache Spark",
+      "aliases": [
+        "apache spark"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "powerbi",
+      "provider": "BI",
+      "name": "Power BI",
+      "aliases": [
+        "power bi",
+        "powerbi"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "mysql",
+      "provider": "Databases",
+      "name": "MySQL",
+      "aliases": [
+        "mysql"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "postgresql",
+      "provider": "Databases",
+      "name": "PostgreSQL",
+      "aliases": [
+        "postgresql"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "optimove",
+      "provider": "CRM",
+      "name": "Optimove",
+      "aliases": [
+        "optimove"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "aws-glue-catalog",
+      "provider": "AWS",
+      "name": "AWS Glue Data Catalog",
+      "aliases": [
+        "glue data catalog"
+      ],
+      "asset": "svg/aws/Resource-Icons_07312026/Res_Analytics/Res_AWS-Glue_Data-Catalog_48.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-api-gateway",
+      "provider": "AWS",
+      "name": "Amazon API Gateway",
+      "aliases": [
+        "amazon api gateway",
+        "api gateway"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-API-Gateway_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-databricks",
+      "provider": "Azure",
+      "name": "Azure Databricks",
+      "aliases": [
+        "azure databricks"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/10787-icon-service-Azure-Databricks.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-powerbi-embedded",
+      "provider": "Azure",
+      "name": "Power BI Embedded",
+      "aliases": [
+        "power bi embedded"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/03332-icon-service-Power-BI-Embedded.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-ai-hypercomputer",
+      "provider": "Google Cloud",
+      "name": "AI Hypercomputer",
+      "aliases": [
+        "ai hypercomputer"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/AI Hypercomputer/SVG/AIHypercomputer-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-alloydb",
+      "provider": "Google Cloud",
+      "name": "AlloyDB",
+      "aliases": [
+        "alloydb"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/AlloyDB/SVG/AlloyDB-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-anthos",
+      "provider": "Google Cloud",
+      "name": "Anthos",
+      "aliases": [
+        "anthos"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Anthos/SVG/Anthos-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-apigee",
+      "provider": "Google Cloud",
+      "name": "Apigee",
+      "aliases": [
+        "apigee"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Apigee/SVG/Apigee-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-run",
+      "provider": "Google Cloud",
+      "name": "Cloud Run",
+      "aliases": [
+        "cloud run"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-sql",
+      "provider": "Google Cloud",
+      "name": "Cloud SQL",
+      "aliases": [
+        "cloud sql"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud SQL/SVG/CloudSQL-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-spanner",
+      "provider": "Google Cloud",
+      "name": "Cloud Spanner",
+      "aliases": [
+        "cloud spanner"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-compute-engine",
+      "provider": "Google Cloud",
+      "name": "Compute Engine",
+      "aliases": [
+        "compute engine"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Compute Engine/SVG/ComputeEngine-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-distributed-cloud",
+      "provider": "Google Cloud",
+      "name": "Distributed Cloud",
+      "aliases": [
+        "distributed cloud"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Distributed Cloud/SVG/DistributedCloud-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-gke",
+      "provider": "Google Cloud",
+      "name": "GKE",
+      "aliases": [
+        "gke"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/GKE/SVG/GKE-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-hyperdisk",
+      "provider": "Google Cloud",
+      "name": "Hyperdisk",
+      "aliases": [
+        "hyperdisk"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Hyperdisk/SVG/Hyperdisk-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-looker",
+      "provider": "Google Cloud",
+      "name": "Looker",
+      "aliases": [
+        "looker"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Looker/SVG/Looker-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-mandiant",
+      "provider": "Google Cloud",
+      "name": "Mandiant",
+      "aliases": [
+        "mandiant"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Mandiant/SVG/Mandiant-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-security-operations",
+      "provider": "Google Cloud",
+      "name": "Security Operations",
+      "aliases": [
+        "security operations"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Security Operations/SVG/SecOps-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-security-command-center",
+      "provider": "Google Cloud",
+      "name": "Security Command Center",
+      "aliases": [
+        "security command center"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Security Command Center/SVG/SecurityCommandCenter-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-threat-intelligence",
+      "provider": "Google Cloud",
+      "name": "Threat Intelligence",
+      "aliases": [
+        "threat intelligence"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Threat Intelligence/SVG/ThreatIntelligence-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-vertex-ai",
+      "provider": "Google Cloud",
+      "name": "Vertex AI",
+      "aliases": [
+        "vertex ai"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "excel",
+      "name": "Microsoft Excel",
+      "provider": "Producto comercial",
+      "aliases": [
+        "excel",
+        "microsoft excel"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "provider": "Producto comercial",
+      "aliases": [
+        "google analytics"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    },
+    {
+      "id": "meta",
+      "name": "Meta Pixel",
+      "provider": "Producto comercial",
+      "aliases": [
+        "meta pixel"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    }
+  ],
+  "assets": {}
+}

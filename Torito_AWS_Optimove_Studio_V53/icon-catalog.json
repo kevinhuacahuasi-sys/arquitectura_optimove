@@ -1,0 +1,708 @@
+{
+  "version": "1.2.0",
+  "sources": {
+    "AWS": "https://aws.amazon.com/architecture/icons/",
+    "Azure": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "Fabric": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
+    "Google Cloud": "https://cloud.google.com/icons",
+    "Icons8": "https://iconos8.es/"
+  },
+  "entries": [
+    {
+      "id": "aws-aurora",
+      "provider": "AWS",
+      "name": "Amazon Aurora",
+      "aliases": [
+        "amazon aurora",
+        "aurora mysql"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-s3",
+      "provider": "AWS",
+      "name": "Amazon S3",
+      "aliases": [
+        "amazon simple storage service",
+        "amazon s3",
+        "s3 "
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-glue",
+      "provider": "AWS",
+      "name": "AWS Glue",
+      "aliases": [
+        "aws glue",
+        "glue jdbc",
+        "glue workflows"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-athena",
+      "provider": "AWS",
+      "name": "Amazon Athena",
+      "aliases": [
+        "amazon athena",
+        "athena"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-lambda",
+      "provider": "AWS",
+      "name": "AWS Lambda",
+      "aliases": [
+        "aws lambda"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-sqs",
+      "provider": "AWS",
+      "name": "Amazon SQS",
+      "aliases": [
+        "amazon simple queue service",
+        "amazon sqs",
+        "sqs dead letter"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-dms",
+      "provider": "AWS",
+      "name": "AWS DMS",
+      "aliases": [
+        "aws database migration service",
+        "aws dms"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_AWS-Database-Migration-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-emr",
+      "provider": "AWS",
+      "name": "Amazon EMR",
+      "aliases": [
+        "amazon emr"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-mwaa",
+      "provider": "AWS",
+      "name": "Amazon MWAA",
+      "aliases": [
+        "amazon managed workflows for apache airflow",
+        "amazon mwaa",
+        "airflow mwaa"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Managed-Workflows-for-Apache-Airflow_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-cloudwatch",
+      "provider": "AWS",
+      "name": "Amazon CloudWatch",
+      "aliases": [
+        "amazon cloudwatch",
+        "cloudwatch"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-sns",
+      "provider": "AWS",
+      "name": "Amazon SNS",
+      "aliases": [
+        "amazon simple notification service",
+        "amazon sns"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-iam",
+      "provider": "AWS",
+      "name": "AWS IAM",
+      "aliases": [
+        "aws identity and access management",
+        "aws iam"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-secrets",
+      "provider": "AWS",
+      "name": "AWS Secrets Manager",
+      "aliases": [
+        "aws secrets manager",
+        "secrets manager"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Secrets-Manager_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-lakeformation",
+      "provider": "AWS",
+      "name": "AWS Lake Formation",
+      "aliases": [
+        "aws lake formation",
+        "lake formation"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Lake-Formation_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-adf",
+      "provider": "Azure",
+      "name": "Azure Data Factory",
+      "aliases": [
+        "data factory"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/10126-icon-service-Data-Factories.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-adls",
+      "provider": "Azure",
+      "name": "Azure Data Lake",
+      "aliases": [
+        "data lake storage",
+        "azure data lake"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "azure-sql",
+      "provider": "Azure",
+      "name": "Azure SQL",
+      "aliases": [
+        "sql database",
+        "azure sql"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-synapse",
+      "provider": "Azure",
+      "name": "Azure Synapse",
+      "aliases": [
+        "synapse analytics",
+        "azure synapse"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/00606-icon-service-Azure-Synapse-Analytics.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-functions",
+      "provider": "Azure",
+      "name": "Azure Functions",
+      "aliases": [
+        "function apps",
+        "azure functions"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-cosmos",
+      "provider": "Azure",
+      "name": "Azure Cosmos DB",
+      "aliases": [
+        "cosmos db"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "fabric",
+      "provider": "Fabric",
+      "name": "Microsoft Fabric",
+      "aliases": [
+        "microsoft fabric",
+        "fabric"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-onelake",
+      "provider": "Fabric",
+      "name": "OneLake",
+      "aliases": [
+        "onelake"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-lakehouse",
+      "provider": "Fabric",
+      "name": "Lakehouse",
+      "aliases": [
+        "fabric lakehouse",
+        "microsoft fabric lakehouse"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "fabric-warehouse",
+      "provider": "Fabric",
+      "name": "Warehouse",
+      "aliases": [
+        "fabric warehouse",
+        "microsoft fabric warehouse"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "gcp-bigquery",
+      "provider": "Google Cloud",
+      "name": "BigQuery",
+      "aliases": [
+        "bigquery"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-storage",
+      "provider": "Google Cloud",
+      "name": "Cloud Storage",
+      "aliases": [
+        "cloud storage"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-dataflow",
+      "provider": "Google Cloud",
+      "name": "Dataflow",
+      "aliases": [
+        "dataflow"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "gcp-pubsub",
+      "provider": "Google Cloud",
+      "name": "Pub/Sub",
+      "aliases": [
+        "pub sub"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "databricks",
+      "provider": "Databricks",
+      "name": "Databricks",
+      "aliases": [
+        "databricks"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "airflow",
+      "provider": "Open Source",
+      "name": "Apache Airflow",
+      "aliases": [
+        "apache airflow"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "spark",
+      "provider": "Open Source",
+      "name": "Apache Spark",
+      "aliases": [
+        "apache spark"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "powerbi",
+      "provider": "BI",
+      "name": "Power BI",
+      "aliases": [
+        "power bi",
+        "powerbi"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "mysql",
+      "provider": "Databases",
+      "name": "MySQL",
+      "aliases": [
+        "mysql"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "postgresql",
+      "provider": "Databases",
+      "name": "PostgreSQL",
+      "aliases": [
+        "postgresql"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "optimove",
+      "provider": "CRM",
+      "name": "Optimove",
+      "aliases": [
+        "optimove"
+      ],
+      "asset": null,
+      "status": "pendiente de importar SVG autorizado"
+    },
+    {
+      "id": "aws-glue-catalog",
+      "provider": "AWS",
+      "name": "AWS Glue Data Catalog",
+      "aliases": [
+        "glue data catalog"
+      ],
+      "asset": "svg/aws/Resource-Icons_07312026/Res_Analytics/Res_AWS-Glue_Data-Catalog_48.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "aws-api-gateway",
+      "provider": "AWS",
+      "name": "Amazon API Gateway",
+      "aliases": [
+        "amazon api gateway",
+        "api gateway"
+      ],
+      "asset": "svg/aws/Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-API-Gateway_64.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-databricks",
+      "provider": "Azure",
+      "name": "Azure Databricks",
+      "aliases": [
+        "azure databricks"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/10787-icon-service-Azure-Databricks.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "azure-powerbi-embedded",
+      "provider": "Azure",
+      "name": "Power BI Embedded",
+      "aliases": [
+        "power bi embedded"
+      ],
+      "asset": "svg/azure/Azure_Public_Service_Icons/Icons/analytics/03332-icon-service-Power-BI-Embedded.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-ai-hypercomputer",
+      "provider": "Google Cloud",
+      "name": "AI Hypercomputer",
+      "aliases": [
+        "ai hypercomputer"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/AI Hypercomputer/SVG/AIHypercomputer-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-alloydb",
+      "provider": "Google Cloud",
+      "name": "AlloyDB",
+      "aliases": [
+        "alloydb"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/AlloyDB/SVG/AlloyDB-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-anthos",
+      "provider": "Google Cloud",
+      "name": "Anthos",
+      "aliases": [
+        "anthos"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Anthos/SVG/Anthos-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-apigee",
+      "provider": "Google Cloud",
+      "name": "Apigee",
+      "aliases": [
+        "apigee"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Apigee/SVG/Apigee-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-run",
+      "provider": "Google Cloud",
+      "name": "Cloud Run",
+      "aliases": [
+        "cloud run"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-sql",
+      "provider": "Google Cloud",
+      "name": "Cloud SQL",
+      "aliases": [
+        "cloud sql"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud SQL/SVG/CloudSQL-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-cloud-spanner",
+      "provider": "Google Cloud",
+      "name": "Cloud Spanner",
+      "aliases": [
+        "cloud spanner"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-compute-engine",
+      "provider": "Google Cloud",
+      "name": "Compute Engine",
+      "aliases": [
+        "compute engine"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Compute Engine/SVG/ComputeEngine-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-distributed-cloud",
+      "provider": "Google Cloud",
+      "name": "Distributed Cloud",
+      "aliases": [
+        "distributed cloud"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Distributed Cloud/SVG/DistributedCloud-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-gke",
+      "provider": "Google Cloud",
+      "name": "GKE",
+      "aliases": [
+        "gke"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/GKE/SVG/GKE-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-hyperdisk",
+      "provider": "Google Cloud",
+      "name": "Hyperdisk",
+      "aliases": [
+        "hyperdisk"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Hyperdisk/SVG/Hyperdisk-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-looker",
+      "provider": "Google Cloud",
+      "name": "Looker",
+      "aliases": [
+        "looker"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Looker/SVG/Looker-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-mandiant",
+      "provider": "Google Cloud",
+      "name": "Mandiant",
+      "aliases": [
+        "mandiant"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Mandiant/SVG/Mandiant-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-security-operations",
+      "provider": "Google Cloud",
+      "name": "Security Operations",
+      "aliases": [
+        "security operations"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Security Operations/SVG/SecOps-512-color-rgb.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-security-command-center",
+      "provider": "Google Cloud",
+      "name": "Security Command Center",
+      "aliases": [
+        "security command center"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Security Command Center/SVG/SecurityCommandCenter-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-threat-intelligence",
+      "provider": "Google Cloud",
+      "name": "Threat Intelligence",
+      "aliases": [
+        "threat intelligence"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Threat Intelligence/SVG/ThreatIntelligence-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "gcp-vertex-ai",
+      "provider": "Google Cloud",
+      "name": "Vertex AI",
+      "aliases": [
+        "vertex ai"
+      ],
+      "asset": "svg/gcp-product/Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg",
+      "status": "SVG original aportado por el usuario"
+    },
+    {
+      "id": "excel",
+      "name": "Microsoft Excel",
+      "provider": "Producto comercial",
+      "aliases": [
+        "excel",
+        "microsoft excel"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "provider": "Producto comercial",
+      "aliases": [
+        "google analytics"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    },
+    {
+      "id": "meta",
+      "name": "Meta Pixel",
+      "provider": "Producto comercial",
+      "aliases": [
+        "meta pixel"
+      ],
+      "asset": null,
+      "status": "Pendiente de SVG autorizado; Icons8 opcional con licencia"
+    }
+  ],
+  "assets": {
+    "aws-aurora": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tQXVyb3JhXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FtYXpvbi1BdXJvcmFfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9EYXRhYmFzZSIgZmlsbD0iI0M5MjVEMSI+CiAgICAgICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PC9yZWN0PgogICAgICAgIDwvZz4KICAgICAgICA8cGF0aCBkPSJNNDUuMDkxMTA1NSwxOC4wNDUxMjU4IEw0Mi4wODMwNjY4LDE4LjA0NTEyNTggTDQyLjA4MzA2NjgsMTYuMDI3MDc1NSBMNDUuMDkxMTA1NSwxNi4wMjcwNzU1IEw0NS4wOTExMDU1LDEzIEw0Ny4wOTY0NjQ3LDEzIEw0Ny4wOTY0NjQ3LDE2LjAyNzA3NTUgTDUwLjEwNDUwMzQsMTYuMDI3MDc1NSBMNTAuMTA0NTAzNCwxOC4wNDUxMjU4IEw0Ny4wOTY0NjQ3LDE4LjA0NTEyNTggTDQ3LjA5NjQ2NDcsMjEuMDcyMjAxNCBMNDUuMDkxMTA1NSwyMS4wNzIyMDE0IEw0NS4wOTExMDU1LDE4LjA0NTEyNTggWiBNNTcuMTIzMjYwNCwyOS4xNDQ0MDI3IEw1NC4xMTUyMjE3LDI5LjE0NDQwMjcgTDU0LjExNTIyMTcsMjcuMTI2MzUyNCBMNTcuMTIzMjYwNCwyNy4xMjYzNTI0IEw1Ny4xMjMyNjA0LDI0LjA5OTI3NjkgTDU5LjEyODYxOTYsMjQuMDk5Mjc2OSBMNTkuMTI4NjE5NiwyNy4xMjYzNTI0IEw2Mi4xMzY2NTgzLDI3LjEyNjM1MjQgTDYyLjEzNjY1ODMsMjkuMTQ0NDAyNyBMNTkuMTI4NjE5NiwyOS4xNDQ0MDI3IEw1OS4xMjg2MTk2LDMyLjE3MTQ3ODIgTDU3LjEyMzI2MDQsMzIuMTcxNDc4MiBMNTcuMTIzMjYwNCwyOS4xNDQ0MDI3IFogTTUxLjkwMTMwNTIsNjEuMDMzNjM0MiBDNDkuOTg2MTg3Miw1Ni4xNjgxMTQ4IDQ1LjU2NjM3NTcsNTEuNzIwMzMxOSA0MC43Mjk0NDk0LDQ5Ljc5MjA4NDggQzQ1LjU2NjM3NTcsNDcuODY0ODQ2NyA0OS45ODYxODcyLDQzLjQxNzA2MzcgNTEuOTAxMzA1MiwzOC41NTA1MzUzIEM1My44MTY0MjMyLDQzLjQxNzA2MzcgNTguMjM2MjM0OCw0Ny44NjQ4NDY3IDYzLjA3MjE1ODQsNDkuNzkyMDg0OCBDNTguMjM2MjM0OCw1MS43MjAzMzE5IDUzLjgxNjQyMzIsNTYuMTY4MTE0OCA1MS45MDEzMDUyLDYxLjAzMzYzNDIgTDUxLjkwMTMwNTIsNjEuMDMzNjM0MiBaIE02Ny45OTczMjA0LDQ4Ljc4MzA1OTYgQzYwLjk0NDQ3MjMsNDguNzgzMDU5NiA1Mi45MDM5ODQ4LDQwLjY5MTY4NjggNTIuOTAzOTg0OCwzMy41OTQyMDM3IEM1Mi45MDM5ODQ4LDMzLjAzNzIyMTggNTIuNDU1Nzg3LDMyLjU4NTE3ODUgNTEuOTAxMzA1MiwzMi41ODUxNzg1IEM1MS4zNDY4MjM0LDMyLjU4NTE3ODUgNTAuODk4NjI1NiwzMy4wMzcyMjE4IDUwLjg5ODYyNTYsMzMuNTk0MjAzNyBDNTAuODk4NjI1Niw0MC42OTE2ODY4IDQyLjg1NzEzNTQsNDguNzgzMDU5NiAzNS44MDQyODczLDQ4Ljc4MzA1OTYgQzM1LjI1MDgwODIsNDguNzgzMDU5NiAzNC44MDE2MDc3LDQ5LjIzNTEwMjkgMzQuODAxNjA3Nyw0OS43OTIwODQ4IEMzNC44MDE2MDc3LDUwLjM1MDA3NTcgMzUuMjUwODA4Miw1MC44MDExMDk5IDM1LjgwNDI4NzMsNTAuODAxMTA5OSBDNDIuODU3MTM1NCw1MC44MDExMDk5IDUwLjg5ODYyNTYsNTguODkyNDgyOCA1MC44OTg2MjU2LDY1Ljk5MDk3NDggQzUwLjg5ODYyNTYsNjYuNTQ3OTU2NyA1MS4zNDY4MjM0LDY3IDUxLjkwMTMwNTIsNjcgQzUyLjQ1NTc4Nyw2NyA1Mi45MDM5ODQ4LDY2LjU0Nzk1NjcgNTIuOTAzOTg0OCw2NS45OTA5NzQ4IEM1Mi45MDM5ODQ4LDU4Ljg5MjQ4MjggNjAuOTQ0NDcyMyw1MC44MDExMDk5IDY3Ljk5NzMyMDQsNTAuODAxMTA5OSBDNjguNTUwNzk5Niw1MC44MDExMDk5IDY5LDUwLjM1MDA3NTcgNjksNDkuNzkyMDg0OCBDNjksNDkuMjM1MTAyOSA2OC41NTA3OTk2LDQ4Ljc4MzA1OTYgNjcuOTk3MzIwNCw0OC43ODMwNTk2IEw2Ny45OTczMjA0LDQ4Ljc4MzA1OTYgWiBNMTMuMDA1MzU5MSwyOC45MDMyNDU3IEMxNS45MjUxNjIxLDMxLjA0MDM2MSAyMS41OTgzMjMxLDMyLjE3MTQ3ODIgMjcuMDQyODczMiwzMi4xNzE0NzgyIEMzMi40ODc0MjMzLDMyLjE3MTQ3ODIgMzguMTYwNTg0MywzMS4wNDAzNjEgNDEuMDgwMzg3MiwyOC45MDMyNDU3IEw0MS4wODAzODcyLDM4LjU2NzY4ODggQzM5LjYzNTUyNiw0MC41MDA5ODEgMzQuMzIyMzI2OSw0Mi40MDYwMjA1IDI3LjI0MzQwOTEsNDIuNDA2MDIwNSBDMTkuMDk0NjMyMiw0Mi40MDYwMjA1IDEzLjAwNTM1OTEsMzkuODQzMDk2NiAxMy4wMDUzNTkxLDM3LjU1MTYwMDQgTDEzLjAwNTM1OTEsMjguOTAzMjQ1NyBaIE0yNy4wNDI4NzMyLDIxLjA3MjIwMTQgQzM1Ljc0MDExNTgsMjEuMDcyMjAxNCA0MS4wODAzODcyLDIzLjcxNjg1NjMgNDEuMDgwMzg3MiwyNS42MTI4MTQ2IEM0MS4wODAzODcyLDI3LjUwODc3MjkgMzUuNzQwMTE1OCwzMC4xNTM0Mjc5IDI3LjA0Mjg3MzIsMzAuMTUzNDI3OSBDMTguMzQ1NjMwNiwzMC4xNTM0Mjc5IDEzLjAwNTM1OTEsMjcuNTA4NzcyOSAxMy4wMDUzNTkxLDI1LjYxMjgxNDYgQzEzLjAwNTM1OTEsMjMuNzE2ODU2MyAxOC4zNDU2MzA2LDIxLjA3MjIwMTQgMjcuMDQyODczMiwyMS4wNzIyMDE0IEwyNy4wNDI4NzMyLDIxLjA3MjIwMTQgWiBNNDEuMDgwMzg3Miw1OC45NDE5MjUgQzQxLjA4MDM4NzIsNjEuMjY3NzI4IDM1LjA3NTMzOTMsNjMuODcwMDAzOSAyNy4wMzc4NTk4LDYzLjg3MDAwMzkgQzE5LjAwNjM5NjQsNjMuODcwMDAzOSAxMy4wMDUzNTkxLDYxLjI2NzcyOCAxMy4wMDUzNTkxLDU4Ljk0MTkyNSBMMTMuMDA1MzU5MSw1Mi40OTQyNTQyIEMxNS45NjEyNTg1LDU0Ljc1MDQzNDQgMjEuNzQ3NzIyNCw1NS45NDUxMjAyIDI3LjMwMDU2MTgsNTUuOTQ1MTIwMiBDMzEuMTYxODgwOSw1NS45NDUxMjAyIDM0Ljg5NTg1OTYsNTUuMzk2MjEwNSAzNy44MTA2NDkxLDU0LjM5OTI5MzcgTDM3LjE2NjkyODksNTIuNDg4MiBDMzQuNDUzNjc3OSw1My40MTU0OTQxIDMwLjk0OTMxMjgsNTMuOTI3MDY5OSAyNy4zMDA1NjE4LDUzLjkyNzA2OTkgQzE5LjExODY5NjUsNTMuOTI3MDY5OSAxMy4wMDUzNTkxLDUxLjM2NDE0NiAxMy4wMDUzNTkxLDQ5LjA3MjY0OTggTDEzLjAwNTM1OTEsNDAuOTc5MjU4OSBDMTUuOTUzMjM3MSw0My4yMzE0MDMxIDIxLjcxNDYzMzksNDQuNDI0MDcwOSAyNy4yNDM0MDkxLDQ0LjQyNDA3MDkgQzMzLjE2NzI0LDQ0LjQyNDA3MDkgMzguMjQ3ODE3NCw0My4xOTYwODcyIDQxLjA4MDM4NzIsNDEuMjUxNjk1NyBMNDEuMDgwMzg3Miw0NC4yNzk3ODAzIEw0My4wODU3NDY0LDQ0LjI3OTc4MDMgTDQzLjA4NTc0NjQsMjUuNjEyODE0NiBDNDMuMDg1NzQ2NCwyMS4zNTI3MTA0IDM0LjgyMDY1ODcsMTkuMDU0MTUxIDI3LjA0Mjg3MzIsMTkuMDU0MTUxIEMxOS41ODE5MzQ1LDE5LjA1NDE1MSAxMS42OTE4NDg5LDIxLjE3NTEyMTkgMTEuMDYyMTY2MSwyNS4xMDgzMDIgTDExLDI1LjEwODMwMiBMMTEsNTguOTQxOTI1IEMxMSw2My40NTMyNzY1IDE5LjI2MzA4MjQsNjUuODg4MDU0MyAyNy4wMzc4NTk4LDY1Ljg4ODA1NDMgQzM0LjgxNzY1MDYsNjUuODg4MDU0MyA0My4wODU3NDY0LDYzLjQ1MzI3NjUgNDMuMDg1NzQ2NCw1OC45NDE5MjUgTDQzLjA4NTc0NjQsNTUuMzc5MDU3MSBMNDEuMDgwMzg3Miw1NS4zNzkwNTcxIEw0MS4wODAzODcyLDU4Ljk0MTkyNSBaIiBpZD0iQW1hem9uLUF1cm9yYV9JY29uXzY0X1NxdWlkIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Arch_Amazon-Aurora_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg",
+      "sha256": "0cbdccc29da3a25d4954dee4ac7afa4c2ae53dca9238bc4d995c3692e905ed4b"
+    },
+    "aws-s3": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tU2ltcGxlLVN0b3JhZ2UtU2VydmljZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tU2ltcGxlLVN0b3JhZ2UtU2VydmljZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L1N0b3JhZ2UiIGZpbGw9IiM3QUExMTYiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPGcgaWQ9Ikljb24tU2VydmljZS82NC9BbWF6b24tU2ltcGxlLVN0b3JhZ2UtU2VydmljZV82NCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuOTk5OTAwLCAxMS45OTk2MDApIiBmaWxsPSIjRkZGRkZGIj4KICAgICAgICAgICAgPHBhdGggZD0iTTQ3LjgzNiwzMC44OTMgTDQ4LjIyLDI4LjE4OSBDNTEuNzYxLDMwLjMxIDUxLjgwNywzMS4xODYgNTEuODA2MDEzMiwzMS4yMSBDNTEuOCwzMS4yMTUgNTEuMTk2LDMxLjcxOSA0Ny44MzYsMzAuODkzIEw0Ny44MzYsMzAuODkzIFogTTQ1Ljg5MywzMC4zNTMgQzM5Ljc3MywyOC41MDEgMzEuMjUsMjQuNTkxIDI3LjgwMSwyMi45NjEgQzI3LjgwMSwyMi45NDcgMjcuODA1LDIyLjkzNCAyNy44MDUsMjIuOTIgQzI3LjgwNSwyMS41OTUgMjYuNzI3LDIwLjUxNyAyNS40MDEsMjAuNTE3IEMyNC4wNzcsMjAuNTE3IDIyLjk5OSwyMS41OTUgMjIuOTk5LDIyLjkyIEMyMi45OTksMjQuMjQ1IDI0LjA3NywyNS4zMjMgMjUuNDAxLDI1LjMyMyBDMjUuOTgzLDI1LjMyMyAyNi41MTEsMjUuMTA2IDI2LjkyOCwyNC43NjEgQzMwLjk4NiwyNi42ODIgMzkuNDQzLDMwLjUzNSA0NS42MDgsMzIuMzU1IEw0My4xNyw0OS41NjEgQzQzLjE2Myw0OS42MDggNDMuMTYsNDkuNjU1IDQzLjE2LDQ5LjcwMiBDNDMuMTYsNTEuMjE3IDM2LjQ1Myw1NCAyNS40OTQsNTQgQzE0LjQxOSw1NCA3LjY0MSw1MS4yMTcgNy42NDEsNDkuNzAyIEM3LjY0MSw0OS42NTYgNy42MzgsNDkuNjExIDcuNjMyLDQ5LjU2NiBMMi41MzgsMTIuMzU5IEM2Ljk0NywxNS4zOTQgMTYuNDMsMTcgMjUuNSwxNyBDMzQuNTU2LDE3IDQ0LjAyMywxNS40IDQ4LjQ0MSwxMi4zNzQgTDQ1Ljg5MywzMC4zNTMgWiBNMiw4LjQ3OCBDMi4wNzIsNy4xNjIgOS42MzQsMiAyNS41LDIgQzQxLjM2NCwyIDQ4LjkyNyw3LjE2MSA0OSw4LjQ3OCBMNDksOC45MjcgQzQ4LjEzLDExLjg3OCAzOC4zMywxNSAyNS41LDE1IEMxMi42NDgsMTUgMi44NDMsMTEuODY4IDIsOC45MTMgTDIsOC40NzggWiBNNTEsOC41IEM1MSw1LjAzNSA0MS4wNjYsMCAyNS41LDAgQzkuOTM0LDAgMCw1LjAzNSAwLDguNSBMMC4wOTQsOS4yNTQgTDUuNjQyLDQ5Ljc3OCBDNS43NzUsNTQuMzEgMTcuODYxLDU2IDI1LjQ5NCw1NiBDMzQuOTY2LDU2IDQ1LjAyOSw1My44MjIgNDUuMTU5LDQ5Ljc4MSBMNDcuNTU1LDMyLjg4NCBDNDguODg4LDMzLjIwMyA0OS45ODUsMzMuMzY2IDUwLjg2NiwzMy4zNjYgQzUyLjA0OSwzMy4zNjYgNTIuODQ5LDMzLjA3NyA1My4zMzQsMzIuNDk5IEM1My43MzIsMzIuMDI1IDUzLjg4NCwzMS40NTEgNTMuNzcsMzAuODQgQzUzLjUxMSwyOS40NTYgNTEuODY4LDI3Ljk2NCA0OC41MjIsMjYuMDU1IEw1MC44OTgsOS4yOTMgTDUxLDguNSBaIiBpZD0iQW1hem9uLVNpbXBsZS1TdG9yYWdlLVNlcnZpY2UtSWNvbl82NF9TcXVpZCI+PC9wYXRoPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+",
+      "name": "Arch_Amazon-Simple-Storage-Service_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+      "sha256": "b92c5101cc6565dd12df37655802279f8fba0c719279f62f93106d26750b36c6"
+    },
+    "aws-glue": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtR2x1ZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtR2x1ZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L0FuYWx5dGljcyIgZmlsbD0iIzhDNEZGRiI+CiAgICAgICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PC9yZWN0PgogICAgICAgIDwvZz4KICAgICAgICA8cGF0aCBkPSJNMzMsMjMgTDM1LDIzIEwzNSwyMSBMMzMsMjEgTDMzLDIzIFogTTMxLDI0IEwzMSwyMCBDMzEsMTkuNDQ4IDMxLjQ0NywxOSAzMiwxOSBMMzYsMTkgQzM2LjU1MywxOSAzNywxOS40NDggMzcsMjAgTDM3LDI0IEMzNywyNC41NTIgMzYuNTUzLDI1IDM2LDI1IEwzMiwyNSBDMzEuNDQ3LDI1IDMxLDI0LjU1MiAzMSwyNCBMMzEsMjQgWiBNNDEsMTcgTDQzLDE3IEw0MywxNSBMNDEsMTUgTDQxLDE3IFogTTM5LDE4IEwzOSwxNCBDMzksMTMuNDQ4IDM5LjQ0NywxMyA0MCwxMyBMNDQsMTMgQzQ0LjU1MywxMyA0NSwxMy40NDggNDUsMTQgTDQ1LDE4IEM0NSwxOC41NTIgNDQuNTUzLDE5IDQ0LDE5IEw0MCwxOSBDMzkuNDQ3LDE5IDM5LDE4LjU1MiAzOSwxOCBMMzksMTggWiBNNDMsMjcgTDQ1LDI3IEw0NSwyNSBMNDMsMjUgTDQzLDI3IFogTTQyLDIzIEw0NiwyMyBDNDYuNTUzLDIzIDQ3LDIzLjQ0OCA0NywyNCBMNDcsMjggQzQ3LDI4LjU1MiA0Ni41NTMsMjkgNDYsMjkgTDQyLDI5IEM0MS40NDcsMjkgNDEsMjguNTUyIDQxLDI4IEw0MSwyNCBDNDEsMjMuNDQ4IDQxLjQ0NywyMyA0MiwyMyBMNDIsMjMgWiBNNDAsMzMuNSBDMzguMjM5LDMzLjUgMzEuODU0LDMzLjQyNSAyNy43MDEsMzIuNDA0IEwzNy44NDYsNDguNDY2IEMzNy45NDYsNDguNjI2IDM4LDQ4LjgxMSAzOCw0OSBMMzgsNTEuMjc3IEMzOS40MDQsNTEuNjg0IDQwLjcwMSw1MS42ODggNDIsNTEuMjkzIEw0Miw0OSBDNDIsNDguODExIDQyLjA1NCw0OC42MjYgNDIuMTU0LDQ4LjQ2NiBMNTIuMjk5LDMyLjQwNCBDNDguMTQ2LDMzLjQyNSA0MS43NjEsMzMuNSA0MCwzMy41IEw0MCwzMy41IFogTTI0LjI1NCwzMC42OTIgQzI0LjA5NSwzMC40NiAyNCwzMC4yMSAyNCwyOS45MzcgQzI0LDI3LjA5MiAzMy4zODQsMjYuNTY2IDM4Ljk3OCwyNi41MDUgTDM4Ljk5OSwyOC41MDUgQzMyLjEyNywyOC41OCAyNy45MjgsMjkuMzY0IDI2LjQ0OCwyOS45NDggQzI4LjAxOCwzMC42MDQgMzIuNjQzLDMxLjUgNDAsMzEuNSBDNDcuMzM4LDMxLjUgNTEuOTU3LDMwLjYwOSA1My41MzksMjkuOTU0IEM1Mi44OTMsMjkuNjkzIDUxLjU1NSwyOS4zMDcgNDguODc5LDI4Ljk4IEw0OS4xMjEsMjYuOTk1IEM1NS4xODMsMjcuNzM1IDU2LDI4Ljg5NyA1NiwyOS45MzcgQzU2LDMwLjIxIDU1LjkwNSwzMC40NiA1NS43NDYsMzAuNjkyIEw0NCw0OS4yOSBMNDQsNTIgQzQ0LDUyLjQwOCA0My43NTIsNTIuNzc2IDQzLjM3Myw1Mi45MjggQzQyLjI4Miw1My4zNjYgNDEuMTg2LDUzLjU4NCA0MC4wNjYsNTMuNTg0IEMzOC45NTYsNTMuNTg0IDM3LjgyNCw1My4zNjkgMzYuNjU0LDUyLjkzOCBDMzYuMjYyLDUyLjc5MyAzNiw1Mi40MTkgMzYsNTIgTDM2LDQ5LjI5IEwyNC4yNTQsMzAuNjkyIFogTTQ2LjkyNCw1OS42MTcgQzQ3LjA3OSw1OS45OTEgNDYuOTkzLDYwLjQyMSA0Ni43MDcsNjAuNzA3IEw0MC43MDcsNjYuNzA3IEM0MC41MTIsNjYuOTAyIDQwLjI1Niw2NyA0MCw2NyBDMzkuNzQ0LDY3IDM5LjQ4OCw2Ni45MDIgMzkuMjkzLDY2LjcwNyBMMzMuMjkzLDYwLjcwNyBDMzMuMDA3LDYwLjQyMSAzMi45MjEsNTkuOTkxIDMzLjA3Niw1OS42MTcgQzMzLjIzLDU5LjI0NCAzMy41OTYsNTkgMzQsNTkgTDM3LDU5IEwzNyw1NiBMMzksNTYgTDM5LDYwIEMzOSw2MC41NTIgMzguNTUzLDYxIDM4LDYxIEwzNi40MTQsNjEgTDQwLDY0LjU4NiBMNDMuNTg2LDYxIEw0Miw2MSBDNDEuNDQ3LDYxIDQxLDYwLjU1MiA0MSw2MCBMNDEsNTYgTDQzLDU2IEw0Myw1OSBMNDYsNTkgQzQ2LjQwNCw1OSA0Ni43Nyw1OS4yNDQgNDYuOTI0LDU5LjYxNyBMNDYuOTI0LDU5LjYxNyBaIiBpZD0iQVdTLUdsdWVfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=",
+      "name": "Arch_AWS-Glue_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg",
+      "sha256": "ca70fd98e901b5f1862d1e3183f45fff8ea37003e7ec39358c2d65544a729fbc"
+    },
+    "aws-athena": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tQXRoZW5hXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FtYXpvbi1BdGhlbmFfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9BbmFseXRpY3MiIGZpbGw9IiM4QzRGRkYiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTM4LjI5NTA1LDI3LjIyNjczMTIgQzQyLjc4NzMxOSwyNy4yMjY3MzEyIDQ1LjI0Nzg0MzcsMjguMjMzMTgyNSA0NS42OTY0NzUxLDI4LjczNzkxOTMgQzQ1LjI0Nzg0MzcsMjkuMjQyNjU2MiA0Mi43ODczMTksMzAuMjQ5MTA3NCAzOC4yOTUwNSwzMC4yNDkxMDc0IEMzMy44MDI3ODExLDMwLjI0OTEwNzQgMzEuMzQyMjU2NCwyOS4yNDI2NTYyIDMwLjg5MzYyNSwyOC43Mzc5MTkzIEMzMS4zNDIyNTY0LDI4LjIzMzE4MjUgMzMuODAyNzgxMSwyNy4yMjY3MzEyIDM4LjI5NTA1LDI3LjIyNjczMTIgTDM4LjI5NTA1LDI3LjIyNjczMTIgWiBNMzcuNzgzODg4MiwzNS4yODIzNzEyIEMzNy42MTkxMjU0LDM1LjE5Nzc0NDcgMzcuNTAyOTk3MywzNS4wMjk0OTkxIDM3LjUwMjk5NzMsMzQuODMwMDIyMyBDMzcuNTAyOTk3MywzNC41NDk5NDg3IDM3LjcyOTI5ODEsMzQuMzIxMjU1NiAzOC4wMDYyMTg4LDM0LjMyMTI1NTYgQzM4LjA4NjYxNTEsMzQuMzIxMjU1NiAzOC4xNjAwNjM2LDM0LjM0NDQyNzIgMzguMjI4NTQ5NCwzNC4zNzk2ODgyIEwzNy43ODM4ODgyLDM1LjI4MjM3MTIgWiBNNDMuNTY3NDYxMiw0My41OTA4ODM0IEM0My40OTMwMjAxLDQzLjY1MTMzMDkgNDMuMzIyMzAyLDQzLjc2ODE5NjEgNDIuOTcwOTQwMyw0My45MDkyNDAzIEM0Mi42NTgyODc5LDQ0LjAzNDE2NTIgNDIuMjg4MDY3Nyw0NC4xNDcwMDA2IDQxLjg2ODIyMDIsNDQuMjQ1NzMxNiBDNDAuNzUyNTk3MSw0NC41MDc2NzA4IDM5LjM4MDg5NjgsNDQuNjUxNzM3NCAzOC4wMDUyMjYyLDQ0LjY1MTczNzQgQzM0Ljk5NjgxNTUsNDQuNjUxNzM3NCAzMi45MDA1NTU2LDQ0LjAwMTkyNjUgMzIuNDQ4OTQ2Niw0My41OTg5NDMxIEwzMS4xMTU5NTU2LDMxLjE1MDc4MyBDMzMuMTU5NjEwNCwzMS45ODY5NzM3IDM2LjE3MDAwNjMsMzIuMjY0MDI0OSAzOC4yOTUwNSwzMi4yNjQwMjQ5IEM0MC4zODQzNjIxLDMyLjI2NDAyNDkgNDMuMzI5MjQ5OCwzMS45OTUwMzM0IDQ1LjM3MTkxMjEsMzEuMTkxMDgxMyBMNDQuNTc0ODk2NywzNi42NjU2MTIxIEM0My4wNzMxNzI2LDM2LjA5OTQyMDMgNDEuMTk5MjQzNCwzNS4yNzczMzM5IDM5LjQyMzU3NjMsMzQuNDEyOTM0NCBDMzkuMjQyOTMyNywzMy43ODYyOTUgMzguNjgwMTU4NCwzMy4zMjQ4Nzg5IDM4LjAwNjIxODgsMzMuMzI0ODc4OSBDMzcuMTg4MzU5OCwzMy4zMjQ4Nzg5IDM2LjUyMzM1MzIsMzQuMDAwODgzNyAzNi41MjMzNTMyLDM0LjgzMDAyMjMgQzM2LjUyMzM1MzIsMzUuNjYxMTc1NyAzNy4xODgzNTk4LDM2LjMzNjE3MzEgMzguMDA2MjE4OCwzNi4zMzYxNzMxIEMzOC4xOTk3NjU1LDM2LjMzNjE3MzEgMzguMzg0Mzc5MywzNi4yOTU4NzQ3IDM4LjU1MzExMjMsMzYuMjI3MzY3NSBDNDEuMDM0NDgwNSwzNy40NTI0MzczIDQyLjg4MzU5NjEsMzguMjM4MjU1MiA0NC4yNzUxNDc0LDM4LjcyMjg0MjggTDQzLjU2NzQ2MTIsNDMuNTkwODgzNCBaIE0yOC44NzE4MDYyLDI4Ljg0NjcyNDkgTDMwLjQ3ODc0MDMsNDMuODQ5ODAwMyBDMzAuNTkxODkwNyw0Ni42MzQ0MTYyIDM3LjY5OTUyMTcsNDYuNjY2NjU0OSAzOC4wMDUyMjYyLDQ2LjY2NjY1NDkgQzM5LjUyNjgwMTIsNDYuNjY2NjU0OSA0MS4wNTczMDkxLDQ2LjUwMzQ0NjYgNDIuMzE0ODY2NSw0Ni4yMDkyNjg2IEM0Mi44Mjk5OTg1LDQ2LjA4ODM3MzYgNDMuMjk2NDk1OCw0NS45NDUzMTQ0IDQzLjcwMDQ2MjUsNDUuNzgzMTEzNiBDNDQuODczNjUzNCw0NS4zMTE2MjI5IDQ1LjQ4OTAzMjcsNDQuNjY4ODY0MiA0NS41MzE3MTIyLDQzLjg3Mzk3OTMgTDQ2LjIwMDY4OTEsMzkuMjc1OTM3NiBDNDYuNjU2MjY4MywzOS4zNjk2MzEzIDQ3LjAyODQ3MzUsMzkuNDEwOTM3MSA0Ny4zMjUyNDUyLDM5LjQxMDkzNzEgQzQ4LjI1OTIzMjEsMzkuNDEwOTM3MSA0OC41MDUzODM5LDM5LjAyODEwMjggNDguNjc1MTA5NCwzOC43NjQxNDg2IEM0OC44NTM3NjgsMzguNDg2MDkgNDguOTA1MzgwNCwzOC4xNDQ1NjE1IDQ4LjgyMjAwNjQsMzcuODAxMDE4MSBDNDguNjMxNDM3NCwzNy4wMTExNzA0IDQ3LjUxNjgwNjgsMzUuOTcxNDczIDQ2Ljc3MjM5NjMsMzUuMzUzOTAwOCBMNDcuNzEzMzMxMSwyOC44ODUwMDgzIEw0Ny43MDQzOTgyLDI4Ljg4NDAwMDggQzQ3LjcwODM2ODQsMjguODM0NjM1NCA0Ny43MjQyNDkyLDI4Ljc4ODI5MjMgNDcuNzI0MjQ5MiwyOC43Mzc5MTkzIEM0Ny43MjQyNDkyLDI1Ljk1NDMxMDkgNDEuNzk2NzU2OCwyNS4yMTE4MTM4IDM4LjI5NTA1LDI1LjIxMTgxMzggQzM0Ljc5MzM0MzMsMjUuMjExODEzOCAyOC44NjU4NTA5LDI1Ljk1NDMxMDkgMjguODY1ODUwOSwyOC43Mzc5MTkzIEMyOC44NjU4NTA5LDI4Ljc3NTE5NTMgMjguODc4NzU0MSwyOC44MDg0NDE0IDI4Ljg4MDczOTEsMjguODQ1NzE3NCBMMjguODcxODA2MiwyOC44NDY3MjQ5IFogTTM3LjgzNTUwMDcsMjAuMDU5NjY5OCBDNDYuNDg2NTQyNywyMC4wNTk2Njk4IDUzLjUyNDY5NTQsMjcuMjAzNTU5NyA1My41MjQ2OTU0LDM1Ljk4NDU3IEM1My41MjQ2OTU0LDQ0Ljc2NTU4MDMgNDYuNDg2NTQyNyw1MS45MDk0NzAxIDM3LjgzNTUwMDcsNTEuOTA5NDcwMSBDMjkuMTgzNDY2MSw1MS45MDk0NzAxIDIyLjE0NTMxMzMsNDQuNzY1NTgwMyAyMi4xNDUzMTMzLDM1Ljk4NDU3IEMyMi4xNDUzMTMzLDI3LjIwMzU1OTcgMjkuMTgzNDY2MSwyMC4wNTk2Njk4IDM3LjgzNTUwMDcsMjAuMDU5NjY5OCBMMzcuODM1NTAwNywyMC4wNTk2Njk4IFogTTEyLjk4NTA5NDUsNDEuODM0ODgyOCBMMTIuOTg1MDk0NSw0My44NDk4MDAzIEwyMS45MTgwMiw0My44NDk4MDAzIEwyMS45MTgwMiw0My43MzA5MjAxIEMyNC43NzM1Nzg1LDQ5Ljc0OTQ3ODYgMzAuODI2MTMxOCw1My45MjQzODc2IDM3LjgzNTUwMDcsNTMuOTI0Mzg3NiBDNDcuNTgwMzI5OCw1My45MjQzODc2IDU1LjUwOTc5LDQ1Ljg3NjgwNzIgNTUuNTA5NzksMzUuOTg0NTcgQzU1LjUwOTc5LDI2LjA5MjMzMjcgNDcuNTgwMzI5OCwxOC4wNDQ3NTI0IDM3LjgzNTUwMDcsMTguMDQ0NzUyNCBDMzAuMjUzNDMyLDE4LjA0NDc1MjQgMjMuNzkwOTU2NywyMi45MjQ4ODI1IDIxLjI4NTc2NzQsMjkuNzQ1Mzc4MSBMMTIuOTg1MDk0NSwyOS43NDUzNzgxIEwxMi45ODUwOTQ1LDMxLjc2MDI5NTUgTDIwLjY3NjM0MzQsMzEuNzYwMjk1NSBDMjAuMzY2NjY4NiwzMy4wNTY4OTQ5IDIwLjE4NTAzMjUsMzQuNDAxODUyMyAyMC4xNzAxNDQzLDM1Ljc5MDEzMDQgTDExLDM1Ljc5MDEzMDQgTDExLDM3LjgwNTA0NzkgTDIwLjI1MTUzMzEsMzcuODA1MDQ3OSBDMjAuMzkxNDgyMywzOS4yMDQ0MDgxIDIwLjcwNjExOTgsNDAuNTQ4MzU4IDIxLjE0NDgyNTcsNDEuODM0ODgyOCBMMTIuOTg1MDk0NSw0MS44MzQ4ODI4IFogTTY3LjA3OTkxMzYsNjYuMDM1MDQ5IEM2NS44Nzg5MzE0LDY3LjI1NjA4ODkgNjMuNzk2NTY3Miw2Ny4yNjMxNDEyIDYyLjU5NjU3NzUsNjYuMDQ2MTMxIEw1MS45MzI2NDk2LDU1LjIyMDk4NyBDNTMuNjQ4NzYzOCw1My45MjIzNzI3IDU1LjE4MDI2NDMsNTIuMzkwMDI3OSA1Ni40OTM0MDQzLDUwLjY3NjM0MDYgTDY3LjA5MTgyNDEsNjEuNDg1MzY1MyBDNjcuNjg4MzQ1LDYyLjA5MTg1NTUgNjguMDE2ODc4Miw2Mi44OTk4Mzc0IDY4LjAxNDkwMiw2My43NTkxOTk3IEM2OC4wMTM5MDA1LDY0LjYyMDU3NjkgNjcuNjgyMzg5OCw2NS40Mjc1NTEzIDY3LjA3OTkxMzYsNjYuMDM1MDQ5IEw2Ny4wNzk5MTM2LDY2LjAzNTA0OSBaIE02OC40OTcyNzExLDYwLjA2MjgzMzYgTDU3LjY2MTYzMjUsNDkuMDEwMDAzOSBDNjAuMDYzNTk2OSw0NS4yNTYyMTI3IDYxLjQ2NTA3MzYsNDAuNzg1MTEwOCA2MS40NjUwNzM2LDM1Ljk4NDU3IEM2MS40NjUwNzM2LDIyLjc1ODY1MTggNTAuODY0NjY4NywxMiAzNy44MzU1MDA3LDEyIEMyOC40NzI4MDIyLDEyIDE5Ljk4MjU1MjgsMTcuNjE5NjA0OCAxNi4yMDM5MjU0LDI2LjMxNjk5NiBMMTguMDIwMjg2OSwyNy4xMjkwMDc3IEMyMS40ODEyOTkyLDE5LjE2MzAzMTYgMjkuMjU4ODk5NywxNC4wMTQ5MTc1IDM3LjgzNTUwMDcsMTQuMDE0OTE3NSBDNDkuNzcwODgxNiwxNC4wMTQ5MTc1IDU5LjQ3OTk3OTEsMjMuODY5ODc4OCA1OS40Nzk5NzkxLDM1Ljk4NDU3IEM1OS40Nzk5NzkxLDQ4LjA5ODI1MzcgNDkuNzcwODgxNiw1Ny45NTQyMjI1IDM3LjgzNTUwMDcsNTcuOTU0MjIyNSBDMjkuODYyMzY4NCw1Ny45NTQyMjI1IDIyLjU1NzIyMDUsNTMuNTI0NDI2NSAxOC43Njg2Njc1LDQ2LjM5MzYzMzYgTDE3LjAyMTc4NDMsNDcuMzUwNzE5NCBDMjEuMTU1NzQzNyw1NS4xMzQzNDU1IDI5LjEzMTg1MzYsNTkuOTY5MTM5OSAzNy44MzU1MDA3LDU5Ljk2OTEzOTkgQzQyLjM5MTI5MjYsNTkuOTY5MTM5OSA0Ni42NDgzMjc5LDU4LjY1MDM3NjUgNTAuMjYwMjA3NCw1Ni4zNzM1MTk3IEw2MS4xOTQxMDgyLDY3LjQ3MTY4NTEgQzYyLjE2NDgxOTUsNjguNDU2OTc5NyA2My40NTYxMjM1LDY5IDY0LjgyNzgyMzgsNjkgQzY2LjIwNzQ2NDUsNjkgNjcuNTA2NzA4OSw2OC40NTI5NDk5IDY4LjQ4MTM5MDMsNjcuNDYyNjE4IEM2OS40NTgwNTY4LDY2LjQ3NzMyMzMgNjkuOTk4MDAyNSw2NS4xNjM1OTcyIDcwLDYzLjc2MjIyMjEgQzcwLjAwMjk2NTMsNjIuMzYyODYxOSA2OS40Njc5ODIzLDYxLjA0OTEzNTcgNjguNDk3MjcxMSw2MC4wNjI4MzM2IEw2OC40OTcyNzExLDYwLjA2MjgzMzYgWiIgaWQ9IkFtYXpvbi1BdGhlbmFfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=",
+      "name": "Arch_Amazon-Athena_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg",
+      "sha256": "03844d38ca3ed4fdcd102d9e654c35aa091c1f11b4c04fa4eb76dab864d6deba"
+    },
+    "aws-lambda": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtTGFtYmRhXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FXUy1MYW1iZGFfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9Db21wdXRlIiBmaWxsPSIjRUQ3MTAwIj4KICAgICAgICAgICAgPHJlY3QgaWQ9IlJlY3RhbmdsZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48L3JlY3Q+CiAgICAgICAgPC9nPgogICAgICAgIDxwYXRoIGQ9Ik0yOC4wMDc1MzUyLDY2IEwxNS41OTA3Mjc0LDY2IEwyOS4zMjM1ODg1LDM3LjI5NiBMMzUuNTQ2MDI0OSw1MC4xMDYgTDI4LjAwNzUzNTIsNjYgWiBNMzAuMjE5NjY3NCwzNC41NTMgQzMwLjA1MTI3NjgsMzQuMjA4IDI5LjcwMDQ2MjksMzMuOTg5IDI5LjMxNzU3NDUsMzMuOTg5IEwyOS4zMTQ1Njc2LDMzLjk4OSBDMjguOTI4NjcyMywzMy45OSAyOC41Nzc4NTgzLDM0LjIxMSAyOC40MTI0NzQ2LDM0LjU1OCBMMTMuMDk3OTQ0LDY2LjU2OSBDMTIuOTQ5NTk5OSw2Ni44NzkgMTIuOTcwNjQ4Nyw2Ny4yNDMgMTMuMTU1MDc2Niw2Ny41MzQgQzEzLjMzNzQ5OTgsNjcuODI0IDEzLjY1ODI0MzksNjggMTQuMDAyMDQxNiw2OCBMMjguNjQyMDA3Miw2OCBDMjkuMDI5OTA3MSw2OCAyOS4zODE3MjM0LDY3Ljc3NyAyOS41NDgxMDk0LDY3LjQyOCBMMzcuNTYzNzA2LDUwLjUyOCBDMzcuNjkzMDA2LDUwLjI1NCAzNy42OTIwMDM3LDQ5LjkzNyAzNy41NTg2OTQ0LDQ5LjY2NSBMMzAuMjE5NjY3NCwzNC41NTMgWiBNNjQuOTk1MzQ5MSw2NiBMNTIuNjU4NzI3NCw2NiBMMzIuODY2ODA5LDI0LjU3IEMzMi43MDE0MjUzLDI0LjIyMiAzMi4zNDg2MDY3LDI0IDMxLjk2MTcwOTEsMjQgTDIzLjg4OTk4MjIsMjQgTDIzLjg5OTAwMzEsMTQgTDM5LjcxOTcwODEsMTQgTDU5LjQyMDQxNDksNTUuNDI5IEM1OS41ODU3OTg2LDU1Ljc3NyA1OS45Mzg2MTcyLDU2IDYwLjMyNTUxNDgsNTYgTDY0Ljk5NTM0OTEsNTYgTDY0Ljk5NTM0OTEsNjYgWiBNNjUuOTk3Njc0NSw1NCBMNjAuOTU5OTg2OCw1NCBMNDEuMjU5MjgsMTIuNTcxIEM0MS4wOTM4OTYzLDEyLjIyMyA0MC43NDEwNzc3LDEyIDQwLjM1MzE3NzgsMTIgTDIyLjg5NzY4LDEyIEMyMi4zNDUzOTg3LDEyIDIxLjg5NjM1NjksMTIuNDQ3IDIxLjg5NTM1NDUsMTIuOTk5IEwyMS44ODQzMjksMjQuOTk5IEMyMS44ODQzMjksMjUuMjY1IDIxLjk4ODU3MDgsMjUuNTE5IDIyLjE3ODAxMDMsMjUuNzA3IEMyMi4zNjU0NDUyLDI1Ljg5NSAyMi42MjAwMzU4LDI2IDIyLjg4NjY1NDQsMjYgTDMxLjMyOTI0MTcsMjYgTDUxLjEyMjE2MjUsNjcuNDMgQzUxLjI4ODU0ODUsNjcuNzc4IDUxLjYzOTM2MjQsNjggNTIuMDI2MjYsNjggTDY1Ljk5NzY3NDUsNjggQzY2LjU1MTk2MDUsNjggNjcsNjcuNTUyIDY3LDY3IEw2Nyw1NSBDNjcsNTQuNDQ4IDY2LjU1MTk2MDUsNTQgNjUuOTk3Njc0NSw1NCBMNjUuOTk3Njc0NSw1NCBaIiBpZD0iQVdTLUxhbWJkYV9JY29uXzY0X1NxdWlkIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Arch_AWS-Lambda_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+      "sha256": "5818c80cd8e7d08891a2492c7694f472ca914fb3a99d9ef8e597db0b37ad7f13"
+    },
+    "aws-sqs": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tU2ltcGxlLVF1ZXVlLVNlcnZpY2VfNjQ8L3RpdGxlPgogICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLzY0L0FyY2hfQW1hem9uLVNpbXBsZS1RdWV1ZS1TZXJ2aWNlXzY0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUtQkcvNjQvQXBwbGljYXRpb24tSW50ZWdyYXRpb24iIGZpbGw9IiNFNzE1N0IiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTI4LjcxNjk5NjYsNDMuNjg3Njc1NiBMMzEuNzE4OTI2NSw0MC43MjE4MjYgQzMxLjkwNzA0NzQsNDAuNTM1OTAxMSAzMi4wMTMxMTU2LDQwLjI4MzM2MTQgMzIuMDE0MTIzMyw0MC4wMTk4ODUgQzMyLjAxNTExNjksMzkuNzU2NDA4NiAzMS45MTAwNDkzLDM5LjUwMjg3NDcgMzEuNzIyOTI5LDM5LjMxNTk1NTYgTDI4LjcyMDk5OTIsMzYuMzE2MzAxNCBMMjcuMzAyMDg3MSwzNy43MTgxOTQ4IEwyOC41ODk5MTQ5LDM5LjAwNTc0OTQgTDI0LjAwODk3MDEsMzkuMDA1NzQ5NCBMMjQuMDA4OTcwMSw0MC45OTQyNTA2IEwyOC42MDU5MjUyLDQwLjk5NDI1MDYgTDI3LjMwNjA4OTYsNDIuMjc3ODI4MiBMMjguNzE2OTk2Niw0My42ODc2NzU2IFogTTUxLjYyNzcyNSw0My43NzgxNTI0IEw1NS42MzAyOTgsNDAuNzkzNDEyIEM1NS44ODA0NTg5LDQwLjYwNTQ5ODYgNTYuMDI5NTU0Nyw0MC4zMTEyMDA0IDU2LjAyOTU1NDcsMzkuOTk5MDA1NyBDNTYuMDI5NTU0NywzOS42ODU4MTY4IDU1Ljg4MDQ1ODksMzkuMzkwNTI0NCA1NS42MjkyOTc0LDM5LjIwMjYxMSBMNTEuNjI2NzI0MywzNi4yMjE4NDc2IEw1MC40MjU5NTI0LDM3LjgxMjY0ODYgTDUyLjAyNjk4MTYsMzkuMDA1NzQ5NCBMNDguMDI0NDA4NSwzOS4wMDU3NDk0IEw0OC4wMjQ0MDg1LDQwLjk5NDI1MDYgTDUyLjAyNTk4MSw0MC45OTQyNTA2IEw1MC40MjQ5NTE4LDQyLjE4NzM1MTQgTDUxLjYyNzcyNSw0My43NzgxNTI0IFogTTM1LjIwODE2OTUsNDAgQzM1LjIwODE2OTUsNDIuMTEwNzk0MSAzNC44NDI5MzQ3LDQ0LjEwMTI4MzkgMzQuMTYwNDk2LDQ1LjgzMzI2ODUgQzM1Ljk2MDY1MzMsNDUuMTQxMjcgMzcuOTkwOTU4NSw0NC43OTUyNzA4IDQwLjAxOTI2MjQsNDQuNzk1MjcwOCBDNDIuMDQ3NTY2Myw0NC43OTUyNzA4IDQ0LjA3Nzg3MTUsNDUuMTQxMjcgNDUuODc3MDI4MSw0NS44MzMyNjg1IEM0NS4xOTU1OSw0NC4xMDEyODM5IDQ0LjgzMDM1NTIsNDIuMTEwNzk0MSA0NC44MzAzNTUyLDQwIEM0NC44MzAzNTUyLDM3Ljg4OTIwNTkgNDUuMTk1NTksMzUuODk5NzEwNCA0NS44NzcwMjgxLDM0LjE2NjczMTUgQzQyLjI3NzcxNDIsMzUuNTQ5NzM0MSAzNy43NjA4MTA1LDM1LjU0OTczNDEgMzQuMTYwNDk2LDM0LjE2NjczMTUgQzM0Ljg0MjkzNDcsMzUuODk5NzEwNCAzNS4yMDgxNjk1LDM3Ljg4OTIwNTkgMzUuMjA4MTY5NSw0MCBMMzUuMjA4MTY5NSw0MCBaIE0zMC4zMDYwMTgyLDQ5LjY1MTE5MDkgQzMwLjExMDg5MjcsNDkuNDU3MzEyMSAzMC4wMTI4Mjk3LDQ5LjIwMjc4MzkgMzAuMDEyODI5Nyw0OC45NDgyNTU3IEMzMC4wMTI4Mjk3LDQ4LjY5MzcyNzYgMzAuMTEwODkyNyw0OC40MzkxOTk0IDMwLjMwNjAxODIsNDguMjQ1MzIwNSBDMzIuMTIyMTg1Nyw0Ni40NDA3NTU2IDMzLjIwNjg4Myw0My4zNTc1ODQ0IDMzLjIwNjg4Myw0MCBDMzMuMjA2ODgzLDM2LjY0MjQxNTYgMzIuMTIyMTg1NywzMy41NTkyNDQ0IDMwLjMwNjAxODIsMzEuNzU0Njc5NSBDMzAuMTEwODkyNywzMS41NjA4MDA2IDMwLjAxMjgyOTcsMzEuMzA2MjcyNCAzMC4wMTI4Mjk3LDMxLjA1MTc0NDMgQzMwLjAxMjgyOTcsMzAuNzk3MjE2MSAzMC4xMTA4OTI3LDMwLjU0MjY4NzkgMzAuMzA2MDE4MiwzMC4zNDg4MDkxIEMzMC42OTcyNjk3LDI5Ljk2MDA1NzEgMzEuMzI5Njc2MiwyOS45NjAwNTcxIDMxLjcyMDkyNzcsMzAuMzQ4ODA5MSBDMzUuNTk4NDIwNCwzNC4yMDE1MzAzIDQ0LjQ0MDEwNDQsMzQuMjAxNTMwMyA0OC4zMTc1OTcsMzAuMzQ4ODA5MSBDNDguNzA4ODQ4NSwyOS45NjAwNTcxIDQ5LjM0MTI1NTEsMjkuOTYwMDU3MSA0OS43MzI1MDY2LDMwLjM0ODgwOTEgQzQ5LjkyNzYzMiwzMC41NDI2ODc5IDUwLjAyNTY5NTEsMzAuNzk3MjE2MSA1MC4wMjU2OTUxLDMxLjA1MTc0NDMgQzUwLjAyNTY5NTEsMzEuMzA2MjcyNCA0OS45Mjc2MzIsMzEuNTYwODAwNiA0OS43MzI1MDY2LDMxLjc1NDY3OTUgQzQ3LjkxNjMzOTEsMzMuNTU5MjQ0NCA0Ni44MzE2NDE4LDM2LjY0MjQxNTYgNDYuODMxNjQxOCw0MCBDNDYuODMxNjQxOCw0My4zNTc1ODQ0IDQ3LjkxNjMzOTEsNDYuNDQwNzU1NiA0OS43MzI1MDY2LDQ4LjI0NTMyMDUgQzQ5LjkyNzYzMiw0OC40MzkxOTk0IDUwLjAyNTY5NTEsNDguNjkzNzI3NiA1MC4wMjU2OTUxLDQ4Ljk0ODI1NTcgQzUwLjAyNTY5NTEsNDkuMjAyNzgzOSA0OS45Mjc2MzIsNDkuNDU3MzEyMSA0OS43MzI1MDY2LDQ5LjY1MTE5MDkgQzQ5LjUzNzM4MTIsNDkuODQ1MDY5OCA0OS4yODEyMTY1LDQ5Ljk0MjUwNjQgNDkuMDI1MDUxOCw0OS45NDI1MDY0IEM0OC43Njg4ODcxLDQ5Ljk0MjUwNjQgNDguNTEyNzIyNSw0OS44NDUwNjk4IDQ4LjMxNzU5Nyw0OS42NTExOTA5IEM0NC40NDAxMDQ0LDQ1Ljc5ODQ2OTcgMzUuNTk4NDIwNCw0NS43OTg0Njk3IDMxLjcyMDkyNzcsNDkuNjUxMTkwOSBDMzEuMzI5Njc2Miw1MC4wMzk5NDI5IDMwLjY5NzI2OTcsNTAuMDM5OTQyOSAzMC4zMDYwMTgyLDQ5LjY1MTE5MDkgTDMwLjMwNjAxODIsNDkuNjUxMTkwOSBaIE02Ni4wMDA5NjQ5LDQwLjAwNDk3MTMgQzY2LjAwMDk2NDksMzkuMDc4MzI5NyA2NS42Mzc3MzE0LDM4LjIwNzM2NjEgNjQuOTc4MzA3NSwzNy41NTIxNTQ5IEM2NC4yOTc4NzAxLDM2Ljg3NTA3MDIgNjMuNDAzMjk1LDM2LjUzODAxOTMgNjIuNTA5NzIwNSwzNi41MzgwMTkzIEM2MS42MTYxNDYxLDM2LjUzODAxOTMgNjAuNzIxNTcxLDM2Ljg3NTA3MDIgNjAuMDQxMTMzNiwzNy41NTIxNTQ5IEM1OC42NzkyNTgxLDM4LjkwNDMzNTggNTguNjc5MjU4MSw0MS4xMDQ2MTI1IDYwLjA0MTEzMzYsNDIuNDU3Nzg3NiBDNjEuNDAyMDA4NCw0My44MDk5Njg0IDYzLjYxNTQzMTMsNDMuODEwOTYyNyA2NC45NzgzMDc1LDQyLjQ1Nzc4NzYgQzY1LjYzNzczMTQsNDEuODAyNTc2NCA2Ni4wMDA5NjQ5LDQwLjkzMTYxMjggNjYuMDAwOTY0OSw0MC4wMDQ5NzEzIEw2Ni4wMDA5NjQ5LDQwLjAwNDk3MTMgWiBNNjYuMzkzMjE3MSw0My44NjM2NTggQzY1LjMyMjUyODgsNDQuOTI3NTA2MiA2My45MTY2MjUsNDUuNDU5NDMwMyA2Mi41MDk3MjA1LDQ1LjQ1OTQzMDMgQzYxLjEwMjgxNjEsNDUuNDU5NDMwMyA1OS42OTY5MTIzLDQ0LjkyNzUwNjIgNTguNjI2MjI0LDQzLjg2MzY1OCBDNTYuNDgzODQ2OCw0MS43MzU5NjE2IDU2LjQ4Mzg0NjgsMzguMjczOTgwOSA1OC42MjYyMjQsMzYuMTQ2Mjg0NSBDNjAuNzY4NjAxMiwzNC4wMTY1OTk3IDY0LjI1Mjg0MTEsMzQuMDE4NTg4MiA2Ni4zOTMyMTcxLDM2LjE0NjI4NDUgQzY4LjUzNTU5NDMsMzguMjczOTgwOSA2OC41MzU1OTQzLDQxLjczNTk2MTYgNjYuMzkzMjE3MSw0My44NjM2NTggTDY2LjM5MzIxNzEsNDMuODYzNjU4IFogTTIwLjk4MDAyMjksNDAuMDI3ODM5IEMyMC45ODAwMjI5LDM5LjEwMTE5NzQgMjAuNjE2Nzg5NCwzOC4yMzAyMzM5IDE5Ljk1NzM2NTQsMzcuNTc1MDIyNyBDMTkuMjk3OTQxNSwzNi45MTk4MTE1IDE4LjQyMTM3OCwzNi41NTg4OTg1IDE3LjQ4ODc3ODUsMzYuNTU4ODk4NSBDMTYuNTU3MTc5NiwzNi41NTg4OTg1IDE1LjY4MDYxNjEsMzYuOTE5ODExNSAxNS4wMjAxOTE2LDM3LjU3NTAyMjcgQzE0LjM2MDc2NzYsMzguMjMwMjMzOSAxMy45OTg1MzQ4LDM5LjEwMTE5NzQgMTMuOTk4NTM0OCw0MC4wMjc4MzkgQzEzLjk5ODUzNDgsNDAuOTUzNDg2NCAxNC4zNjA3Njc2LDQxLjgyNDQ0OTkgMTUuMDIwMTkxNiw0Mi40ODA2NTUzIEMxNi4zNDAwNCw0My43OTAwODM0IDE4LjYzODUxNzYsNDMuNzkwMDgzNCAxOS45NTczNjU0LDQyLjQ4MDY1NTMgQzIwLjYxNjc4OTQsNDEuODI0NDQ5OSAyMC45ODAwMjI5LDQwLjk1MzQ4NjQgMjAuOTgwMDIyOSw0MC4wMjc4MzkgTDIwLjk4MDAyMjksNDAuMDI3ODM5IFogTTIxLjM3MjI3NSw0My44ODY1MjU3IEMyMC4zMDE1ODY3LDQ0Ljk1MDM3MzkgMTguODk1NjgyOSw0NS40ODIyOTggMTcuNDg4Nzc4NSw0NS40ODIyOTggQzE2LjA4Mjg3NDcsNDUuNDgyMjk4IDE0LjY3Njk3MDksNDQuOTUwMzczOSAxMy42MDUyODIsNDMuODg2NTI1NyBDMTEuNDY0OTA2LDQxLjc1ODgyOTQgMTEuNDY0OTA2LDM4LjI5Njg0ODcgMTMuNjA1MjgyLDM2LjE2OTE1MjMgQzE1Ljc0NzY1OTIsMzQuMDQxNDU1OSAxOS4yMzA4OTg0LDM0LjA0MTQ1NTkgMjEuMzcyMjc1LDM2LjE2OTE1MjMgQzIzLjUxMzY1MTYsMzguMjk2ODQ4NyAyMy41MTM2NTE2LDQxLjc1ODgyOTQgMjEuMzcyMjc1LDQzLjg4NjUyNTcgTDIxLjM3MjI3NSw0My44ODY1MjU3IFogTTU0Ljg5NTgyNTksNTQuODU2MDkzIEM1MC45MDEyNTgsNTguODI2MTM1OCA0NS41ODg4NDI4LDYxLjAxMTQ5ODcgMzkuOTM5MjEwOSw2MS4wMTE0OTg3IEMzNC4yODc1Nzc3LDYxLjAxMTQ5ODcgMjguOTc2MTYzMiw1OC44MjYxMzU4IDI0Ljk4MTU5NTMsNTQuODU2MDkzIEMyMi4yNDE4MzQsNTIuMTM0ODI5IDIwLjczMzg2NDYsNDguODgyNjM1MiAxOS45NTEzNjE2LDQ2LjYzNDYzNDUgTDE4LjA2MDE0NTgsNDcuMjg0ODc0NCBDMTguOTExNjkzMiw0OS43MzA3MzEgMjAuNTU3NzUxNCw1My4yNzMyNDYgMjMuNTY2Njg1Nyw1Ni4yNjE5NjM0IEMyNy45Mzk0OTY4LDYwLjYwNzgzMyAzMy43NTMyMzQyLDYzIDM5LjkzOTIxMDksNjMgQzQ2LjEyNDE4Nyw2MyA1MS45Mzc5MjQ0LDYwLjYwNzgzMyA1Ni4zMTA3MzU1LDU2LjI2MTk2MzQgQzU4LjgzNzM1OTcsNTMuNzUzNDY5MSA2MC44NDk2NTMzLDUwLjU2MzkxMyA2MS45NzkzNzk2LDQ3LjI4MTg5MTcgTDYwLjA4NjE2MjUsNDYuNjM3NjE3MyBDNTkuMDUzNDk4Nyw0OS42MzgyNjU3IDU3LjIxMDMxMzgsNTIuNTU3Mzg1NiA1NC44OTU4MjU5LDU0Ljg1NjA5MyBMNTQuODk1ODI1OSw1NC44NTYwOTMgWiBNMTkuOTUwMzYwOSwzMy4zNjYzNTk3IEwxOC4wNjExNDY1LDMyLjcxNDEzMTMgQzE5LjI3MTkyNDgsMjkuMjUwMTYyMSAyMS4yMjkxODMsMjYuMDYwNjA2MSAyMy41NzI2ODk2LDIzLjczMzA2NTMgQzI3Ljk0MzQ5OTQsMTkuMzkxMTcyOCAzMy43NTUyMzU1LDE3IDM5LjkzOTIxMDksMTcgQzQ2LjEyMzE4NjMsMTcgNTEuOTM0OTIyNSwxOS4zOTExNzI4IDU2LjMwNDczMTYsMjMuNzMzMDY1MyBDNTguNzcxMzE3MywyNi4xODM4OTMxIDYwLjgzOTY0NjksMjkuNDU2OTY2MiA2MS45NzczNzgzLDMyLjcxNDEzMTMgTDYwLjA4ODE2MzgsMzMuMzY2MzU5NyBDNTkuMDQ0NDkyOSwzMC4zODM2MDc4IDU3LjE1MDI3NTIsMjcuMzg0OTQ3OSA1NC44ODk4MjIsMjUuMTM4OTM1NyBDNTAuODk4MjU2LDIxLjE3MTg3NTcgNDUuNTg3ODQyMiwxOC45ODg1MDEzIDM5LjkzOTIxMDksMTguOTg4NTAxMyBDMzQuMjg5NTc5LDE4Ljk4ODUwMTMgMjguOTgwMTY1OCwyMS4xNzE4NzU3IDI0Ljk4NzU5OTIsMjUuMTM4OTM1NyBDMjIuODU0MjI3NywyNy4yNTk2NzIzIDIxLjA2NTA3NzUsMzAuMTgxNzc1IDE5Ljk1MDM2MDksMzMuMzY2MzU5NyBMMTkuOTUwMzYwOSwzMy4zNjYzNTk3IFoiIGlkPSJBV1MtU2ltcGxlLVF1ZXVlLVNlcnZpY2VfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=",
+      "name": "Arch_Amazon-Simple-Queue-Service_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg",
+      "sha256": "bbab2545dccba2e11aff74e42c7f8078a9051b14b16114e539da1c4b09bdbdcd"
+    },
+    "aws-dms": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtRGF0YWJhc2UtTWlncmF0aW9uLVNlcnZpY2VfNjQ8L3RpdGxlPgogICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLzY0L0FyY2hfQVdTLURhdGFiYXNlLU1pZ3JhdGlvbi1TZXJ2aWNlXzY0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUtQkcvNjQvRGF0YWJhc2UiIGZpbGw9IiNDOTI1RDEiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTQ0LDY3IEw0Niw2NyBMNDYsNjAgTDQ0LDYwIEw0NCw2NyBaIE0zNSw2Ni44NiBMMzcsNjYuODYgTDM3LDYwIEwzNSw2MCBMMzUsNjYuODYgWiBNNTMsNjUgTDU1LDY1IEw1NSw1OSBMNTMsNTkgTDUzLDY1IFogTTI2LDY1IEwyOCw2NSBMMjgsNTkgTDI2LDU5IEwyNiw2NSBaIE00MCwzNSBDMzIuNDg5LDM1IDI4LDMyLjk2NiAyOCwzMSBMMjgsMjMuMzU5IEMzMC4zMiwyNS4wMjIgMzQuNTMzLDI2IDQwLDI2IEM0NC45ODMsMjYgNTAuMjI1LDI1LjEwNiA1MywyMy4yIEw1MywzMSBDNTMsMzIuOTMyIDQ3Ljc3NywzNSA0MCwzNSBMNDAsMzUgWiBNNDAsNDUgQzMyLjQ4OSw0NSAyOCw0Mi45NjYgMjgsNDEgTDI4LDM0LjM1OSBDMzAuMzIsMzYuMDIyIDM0LjUzMywzNyA0MCwzNyBDNDQuOTgzLDM3IDUwLjIyNSwzNi4xMDYgNTMsMzQuMiBMNTMsNDEgQzUzLDQyLjkzMiA0Ny43NzcsNDUgNDAsNDUgTDQwLDQ1IFogTTQwLDU1IEMzMi4yMDYsNTUgMjgsNTIuOTM5IDI4LDUxIEwyOCw0NC4zNTkgQzMwLjMyLDQ2LjAyMiAzNC41MzMsNDcgNDAsNDcgQzQ0Ljk4Myw0NyA1MC4yMjUsNDYuMTA2IDUzLDQ0LjIgTDUzLDUxIEM1Myw1Mi45MzIgNDcuNzc3LDU1IDQwLDU1IEw0MCw1NSBaIE00MCwxNiBDNDcuNjYxLDE2IDUzLDE4LjEwOCA1MywyMCBDNTMsMjEuODkyIDQ3LjY2MSwyNCA0MCwyNCBDMzIuNDg5LDI0IDI4LDIxLjk2NiAyOCwyMCBDMjgsMTguMDM0IDMyLjQ4OSwxNiA0MCwxNiBMNDAsMTYgWiBNNDAsMTQgQzMxLjQ5NSwxNCAyNiwxNi4zNTUgMjYsMjAgTDI2LDUxIEMyNiw1NC42NDUgMzEuNDk1LDU3IDQwLDU3IEM0Ny4yMjUsNTcgNTUsNTUuMTIzIDU1LDUxIEw1NSwyMCBDNTUsMTUuODc3IDQ3LjIyNSwxNCA0MCwxNCBMNDAsMTQgWiIgaWQ9IkFXUy1EYXRhYmFzZS1NaWdyYXRpb24tU2VydmljZV9JY29uXzY0X1NxdWlkIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Arch_AWS-Database-Migration-Service_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_AWS-Database-Migration-Service_64.svg",
+      "sha256": "4884a4efb9fe79b23ef96c3fc90c49e4cf5cff682c96447d4f4263926cd596fd"
+    },
+    "aws-emr": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRU1SXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FtYXpvbi1FTVJfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9BbmFseXRpY3MiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNTA0MjEyLCAwLjAwMDAwMCkiIGZpbGw9IiM4QzRGRkYiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTY0LjgxNTQyMSw0Ny42ODgyNDc2IEM2NC4wMjQyNzcxLDQ2Ljg5NjI0MzUgNjIuOTg2MDg4NCw0Ni41MDA3NDIgNjEuOTQ2ODk5NCw0Ni41MDA3NDIgQzYwLjkwNzcxMDUsNDYuNTAwNzQyIDU5Ljg2OTUyMTcsNDYuODk2MjQzNSA1OS4wNzgzNzc5LDQ3LjY4ODI0NzYgQzU4LjMxMjIzODYsNDguNDU1MjIgNTcuODg5MTYxNyw0OS40NzU1MTM2IDU3Ljg4OTE2MTcsNTAuNTU5ODg4NCBDNTcuODg5MTYxNyw1MS42NDQyNjMzIDU4LjMxMjIzODYsNTIuNjY0NTU2OCA1OS4wNzgzNzc5LDUzLjQzMTUyOTMgQzYwLjY2MDY2NTYsNTUuMDE0NTM2MyA2My4yMzMxMzMzLDU1LjAxNDUzNjMgNjQuODE1NDIxLDUzLjQzMTUyOTMgQzY2LjM5NjcwODUsNTEuODQ3NTIxIDY2LjM5NjcwODUsNDkuMjcxMjU0NiA2NC44MTU0MjEsNDcuNjg4MjQ3NiBMNjQuODE1NDIxLDQ3LjY4ODI0NzYgWiBNNTYuMjg2ODcwMyw0OC40MTAxNjI5IEM1Ni41NzY5MjMxLDQ3LjY0MjE4OTIgNTcuMDIyMDA0LDQ2LjkzNjI5NDIgNTcuNjEwMTEwOSw0Ni4zMzE1Mjc1IEw1NS40NTY3MTk0LDQyLjIyODMyNTIgTDUyLjc3NTIzMTksNDcuMjk5NzU1IEw1Ni4yODY4NzAzLDQ4LjQxMDE2MjkgWiBNNDkuODg0NzA2Myw0OC40ODUyNTgxIEwzOC4wODY1NjEyLDQ0Ljc1NDUyODEgQzM3LjQ1NDQ0NjMsNDYuMzcwNTc3IDM2LjQ5MjI3MTMsNDcuODg1NDk3NyAzNS4xOTAwMzQ2LDQ5LjE4OTE1MDUgQzM1LjAyNjAwNDcsNDkuMzUyMzU3NSAzNC44NDk5NzI3LDQ5LjQ5NjU0MDMgMzQuNjc5OTQxOCw0OS42NDk3MzQ1IEwzOS44ODI4ODc4LDU2Ljg3Njg5NzUgQzQwLjg2NjA2NjYsNTYuMjI0MDY5OCA0Mi4wMTYyNzU3LDU1Ljg3MzYyNTUgNDMuMjIxNDk0OCw1NS44NzM2MjU1IEM0NC4wODk2NTI3LDU1Ljg3MzYyNTUgNDQuOTI2ODA0OSw1Ni4wNjA4NjI5IDQ1LjY5Njk0NDksNTYuNDA2MzAwOCBMNDkuODg0NzA2Myw0OC40ODUyNTgxIFogTTQ3LjI3ODIzMjQsNjEuOTM2MzEyMSBDNDcuMjc4MjMyNCw2MC44NTE5MzczIDQ2Ljg1NjE1NTcsNTkuODMxNjQzNyA0Ni4wOTAwMTY0LDU5LjA2NDY3MTMgQzQ1LjMyMzg3NzEsNTguMjk4NzAwMSA0NC4zMDQ2OTE4LDU3Ljg3NjE2NDQgNDMuMjIxNDk0OCw1Ny44NzYxNjQ0IEM0Mi4xMzgyOTc5LDU3Ljg3NjE2NDQgNDEuMTIwMTEyNyw1OC4yOTg3MDAxIDQwLjM1Mzk3MzQsNTkuMDY0NjcxMyBDMzkuNTg3ODM0Miw1OS44MzE2NDM3IDM5LjE2NDc1NzIsNjAuODUxOTM3MyAzOS4xNjQ3NTcyLDYxLjkzNjMxMjEgQzM5LjE2NDc1NzIsNjMuMDIwNjg2OSAzOS41ODc4MzQyLDY0LjA0MDk4MDUgNDAuMzUzOTczNCw2NC44MDc5NTI5IEM0MS4xMjAxMTI3LDY1LjU3NDkyNTQgNDIuMTM4Mjk3OSw2NS45OTc0NjExIDQzLjIyMTQ5NDgsNjUuOTk3NDYxMSBDNDQuMzA0NjkxOCw2NS45OTc0NjExIDQ1LjMyMzg3NzEsNjUuNTc0OTI1NCA0Ni4wOTAwMTY0LDY0LjgwNzk1MjkgQzQ2Ljg1NjE1NTcsNjQuMDQwOTgwNSA0Ny4yNzgyMzI0LDYzLjAyMDY4NjkgNDcuMjc4MjMyNCw2MS45MzYzMTIxIEw0Ny4yNzgyMzI0LDYxLjkzNjMxMjEgWiBNMzMuNzc1Nzc3NCw0Ny43NzIzNTQyIEMzOC4wNjU1NTc0LDQzLjQ3NzkwOTUgMzguMDY1NTU3NCwzNi40OTEwNTEyIDMzLjc3NTc3NzQsMzIuMTk2NjA2NCBDMzEuNjMwMzg3MywzMC4wNDk4ODQ3IDI4LjgxMjg3NTEsMjguOTc2NTIzOCAyNS45OTUzNjI4LDI4Ljk3NjUyMzggQzIzLjE3Nzg1MDUsMjguOTc2NTIzOCAyMC4zNjEzMzg0LDMwLjA0ODg4MzQgMTguMjE1OTQ4NCwzMi4xOTY2MDY0IEMxMy45MjYxNjg0LDM2LjQ5MTA1MTIgMTMuOTI2MTY4NCw0My40Nzc5MDk1IDE4LjIxNTk0ODQsNDcuNzcyMzU0MiBDMjIuNTA1NzI4Myw1Mi4wNjY3OTkgMjkuNDg1OTk3NSw1Mi4wNjY3OTkgMzMuNzc1Nzc3NCw0Ny43NzIzNTQyIEwzMy43NzU3Nzc0LDQ3Ljc3MjM1NDIgWiBNMzQuNjYzOTM4OSwzMC4zMDUyMDg0IEMzNC44Mzg5NzA3LDMwLjQ2MjQwNzcgMzUuMDIxMDAzOCwzMC42MTE1OTY4IDM1LjE5MDAzNDYsMzAuNzgwODExNCBDMzYuNDM5MjYxNywzMi4wMzEzOTY5IDM3LjM3NjQzMjEsMzMuNDc2MjI4OCAzOC4wMTA1NDc0LDM1LjAxODE4MzggTDQ5Ljc2MzY4NDMsMzEuMzg0NTc2OSBMNDUuNjc5OTQxOCwyMy42MDI3MTA2IEM0NC45MTU4MDI5LDIzLjk0NDE0MzUgNDQuMDgyNjUxNCwyNC4xMjczNzU4IDQzLjIyMTQ5NDgsMjQuMTI3Mzc1OCBDNDIuMDA5Mjc0NCwyNC4xMjczNzU4IDQwLjg1MjA2NCwyMy43NzM5Mjc3IDM5Ljg2Nzg4NTEsMjMuMTE0MDkxMSBMMzQuNjYzOTM4OSwzMC4zMDUyMDg0IFogTTM5LjE2NDc1NzIsMTguMDY0Njg5MiBDMzkuMTY0NzU3MiwxOS4xNDkwNjQgMzkuNTg3ODM0MiwyMC4xNjgzNTYzIDQwLjM1Mzk3MzQsMjAuOTM1MzI4NyBDNDEuMTIwMTEyNywyMS43MDIzMDExIDQyLjEzODI5NzksMjIuMTI0ODM2OCA0My4yMjE0OTQ4LDIyLjEyNDgzNjggQzQ0LjMwNDY5MTgsMjIuMTI0ODM2OCA0NS4zMjM4NzcxLDIxLjcwMjMwMTEgNDYuMDkwMDE2NCwyMC45MzUzMjg3IEM0Ni44NTYxNTU3LDIwLjE2ODM1NjMgNDcuMjc4MjMyNCwxOS4xNDkwNjQgNDcuMjc4MjMyNCwxOC4wNjQ2ODkyIEM0Ny4yNzgyMzI0LDE2Ljk3OTMxMzEgNDYuODU2MTU1NywxNS45NjAwMjA3IDQ2LjA5MDAxNjQsMTUuMTkyMDQ3MSBDNDUuMzIzODc3MSwxNC40MjUwNzQ2IDQ0LjMwNDY5MTgsMTQuMDAyNTM4OSA0My4yMjE0OTQ4LDE0LjAwMjUzODkgQzQyLjEzODI5NzksMTQuMDAyNTM4OSA0MS4xMjAxMTI3LDE0LjQyNTA3NDYgNDAuMzUzOTczNCwxNS4xOTIwNDcxIEMzOS41ODc4MzQyLDE1Ljk2MDAyMDcgMzkuMTY0NzU3MiwxNi45NzkzMTMxIDM5LjE2NDc1NzIsMTguMDY0Njg5MiBMMzkuMTY0NzU3MiwxOC4wNjQ2ODkyIFogTTM4LjY2NDY2NjMsNDIuODM3MDk3IEw1MC44MzU4NzkzLDQ2LjY4NTk3NjkgTDU0LjMyOTUxNDUsNDAuMDgwNjAyMiBMNTAuNzEwODU2NSwzMy4xODc4NjMyIEwzOC42MTU2NTc0LDM2LjkyNjYwMzQgQzM5LjA4MTc0MjEsMzguODY4MDY0OSAzOS4wOTk3NDU0LDQwLjg4OTYyNzkgMzguNjY0NjY2Myw0Mi44MzcwOTcgTDM4LjY2NDY2NjMsNDIuODM3MDk3IFogTTUyLjY1NjIxMDIsMzIuNTg2MTAwMiBMNTUuNDYyNzIwNSwzNy45MzQ4ODE3IEw1OC4wOTUxOTkxLDMyLjk1NTU2ODcgQzU3Ljk1MzE3MzMsMzIuODM2NDE3NiA1Ny43OTgxNDUxLDMyLjczNzI5MTkgNTcuNjY0MTIwNywzMi42MDMxMjE4IEM1Ny4yODIwNTEzLDMyLjIyMDYzNjkgNTYuOTYxOTkzMSwzMS43OTMwOTQ4IDU2LjY5OTk0NTQsMzEuMzM2NTE1OSBMNTIuNjU2MjEwMiwzMi41ODYxMDAyIFogTTU3Ljg4OTE2MTcsMjguMzE0Njg0NyBDNTcuODg5MTYxNywyOS40MDAwNjA4IDU4LjMxMjIzODYsMzAuNDE5MzUzMSA1OS4wNzgzNzc5LDMxLjE4NzMyNjggQzYwLjY2MDY2NTYsMzIuNzcwMzMzOCA2My4yMzMxMzMzLDMyLjc3MDMzMzggNjQuODE1NDIxLDMxLjE4NzMyNjggQzY2LjM5NjcwODUsMjkuNjAzMzE4NSA2Ni4zOTY3MDg1LDI3LjAyNzA1MjIgNjQuODE1NDIxLDI1LjQ0NDA0NTEgQzY0LjAyNDI3NzEsMjQuNjUyMDQxIDYyLjk4NjA4ODQsMjQuMjU2NTM5NSA2MS45NDY4OTk0LDI0LjI1NjUzOTUgQzYwLjkwNzcxMDUsMjQuMjU2NTM5NSA1OS44Njk1MjE3LDI0LjY1MjA0MSA1OS4wNzgzNzc5LDI1LjQ0NDA0NTEgQzU4LjMxMjIzODYsMjYuMjExMDE3NSA1Ny44ODkxNjE3LDI3LjIzMDMwOTkgNTcuODg5MTYxNywyOC4zMTQ2ODQ3IEw1Ny44ODkxNjE3LDI4LjMxNDY4NDcgWiBNNjYuMjI5Njc4MSw0Ni4yNzI0NTI2IEM2OC41OTAxMDczLDQ4LjYzNjQ0OTggNjguNTkwMTA3Myw1Mi40ODMzMjcxIDY2LjIyOTY3ODEsNTQuODQ3MzI0MyBDNjUuMDQ4NDYzNCw1Ni4wMjk4MjM1IDYzLjQ5ODE4MTUsNTYuNjIwNTcyNSA2MS45NDY4OTk0LDU2LjYyMDU3MjUgQzYwLjM5NTYxNzQsNTYuNjIwNTcyNSA1OC44NDQzMzUzLDU2LjAyOTgyMzUgNTcuNjY0MTIwNyw1NC44NDczMjQzIEM1Ni41MTk5MTI3LDUzLjcwMTg3MiA1NS44ODg3OTgsNTIuMTc4OTQxMiA1NS44ODg3OTgsNTAuNTU5ODg4NCBDNTUuODg4Nzk4LDUwLjUwMTgxNDggNTUuODk1Nzk5Miw1MC40NDQ3NDI0IDU1Ljg5Nzc5OTYsNTAuMzg2NjY4OCBMNTEuODI0MDU4OSw0OS4wOTkwMzYzIEw0Ny4zNjkyNDksNTcuNTI1NzIwMSBDNDcuNDEzMjU3LDU3LjU2Nzc3MzQgNDcuNDYwMjY1NSw1Ny42MDU4MjE3IDQ3LjUwNDI3MzUsNTcuNjQ4ODc2MyBDNDguNjQ4NDgxNSw1OC43OTQzMjg1IDQ5LjI3ODU5NjEsNjAuMzE3MjU5NCA0OS4yNzg1OTYxLDYxLjkzNjMxMjEgQzQ5LjI3ODU5NjEsNjMuNTU2MzY2MSA0OC42NDg0ODE1LDY1LjA3OTI5NyA0Ny41MDQyNzM1LDY2LjIyMzc0OCBDNDYuMzYxMDY1Niw2Ny4zNjkyMDAyIDQ0LjgzODc4ODksNjggNDMuMjIxNDk0OCw2OCBDNDEuNjA0MjAwOCw2OCA0MC4wODI5MjQyLDY3LjM2OTIwMDIgMzguOTM5NzE2Myw2Ni4yMjM3NDggQzM3Ljc5NDUwODEsNjUuMDc5Mjk3IDM3LjE2NDM5MzUsNjMuNTU2MzY2MSAzNy4xNjQzOTM1LDYxLjkzNjMxMjEgQzM3LjE2NDM5MzUsNjAuNTg4NjAzNCAzNy42MDc0NzQxLDU5LjMxMTk4NDggMzguNDEzNjIwNyw1OC4yNTk2NTA2IEwzMy4xMDI2NTUsNTAuODgzMjk4NSBDMzAuOTUyMjY0LDUyLjI4OTA4MDggMjguNDc0ODEzNiw1Mi45OTQ5NzU4IDI1Ljk5NTM2MjgsNTIuOTk0OTc1OCBDMjIuNjY1NzU3NCw1Mi45OTQ5NzU4IDE5LjMzNjE1Miw1MS43MjYzNjc0IDE2LjgwMTY5MTIsNDkuMTg5MTUwNSBDMTEuNzMyNzY5Niw0NC4xMTM3MTU2IDExLjczMjc2OTYsMzUuODU2MjQ2MyAxNi44MDE2OTEyLDMwLjc4MDgxMTQgQzIxLjIxNzQ5NDEsMjYuMzU5MjA1NCAyOC4wNDY3MzU4LDI1Ljc5MzQ4ODIgMzMuMDg0NjUxOCwyOS4wNzU2NDk1IEwzOC40MDI2MTg3LDIxLjcyNjMzMTYgQzM3LjYwMzQ3MzQsMjAuNjc3MDAxMiAzNy4xNjQzOTM1LDE5LjQwNTM4OSAzNy4xNjQzOTM1LDE4LjA2NDY4OTIgQzM3LjE2NDM5MzUsMTYuNDQ0NjM1MiAzNy43OTU1MDgzLDE0LjkyMTcwNDMgMzguOTM5NzE2MywxMy43NzYyNTIgQzQwLjA4MjkyNDIsMTIuNjMwNzk5OCA0MS42MDQyMDA4LDEyIDQzLjIyMTQ5NDgsMTIgQzQ0LjgzODc4ODksMTIgNDYuMzYxMDY1NiwxMi42MzA3OTk4IDQ3LjUwNDI3MzUsMTMuNzc2MjUyIEM0OC42NDg0ODE1LDE0LjkyMTcwNDMgNDkuMjc4NTk2MSwxNi40NDQ2MzUyIDQ5LjI3ODU5NjEsMTguMDY0Njg5MiBDNDkuMjc4NTk2MSwxOS42ODM3NDE5IDQ4LjY0ODQ4MTUsMjEuMjA2NjcyNyA0Ny41MDQyNzM1LDIyLjM1MTEyMzcgQzQ3LjQ1NzI2NSwyMi4zOTkxODQ3IDQ3LjQwNDI1NTMsMjIuNDQxMjM4IDQ3LjM1NTI0NjQsMjIuNDg4Mjk3NyBMNTEuNzA5MDM4LDMwLjc4MjgxMzkgTDU1Ljk5ODgxOCwyOS40NTcxMzMyIEM1NS45MjY4MDQ5LDI5LjA4NDY2MDkgNTUuODg4Nzk4LDI4LjcwMzE3NzIgNTUuODg4Nzk4LDI4LjMxNDY4NDcgQzU1Ljg4ODc5OCwyNi42OTU2MzIgNTYuNTE5OTEyNywyNS4xNzI3MDExIDU3LjY2NDEyMDcsMjQuMDI4MjUwMSBDNjAuMDI1NTUwMSwyMS42NjMyNTE2IDYzLjg2ODI0ODgsMjEuNjYzMjUxNiA2Ni4yMjk2NzgxLDI0LjAyODI1MDEgQzY4LjU5MDEwNzMsMjYuMzkxMjQ2IDY4LjU5MDEwNzMsMzAuMjM4MTIzMyA2Ni4yMjk2NzgxLDMyLjYwMzEyMTggQzY1LjA0ODQ2MzQsMzMuNzg0NjE5OCA2My40OTgxODE1LDM0LjM3NjM3IDYxLjk0Njg5OTQsMzQuMzc2MzcgQzYxLjIyMzc2OCwzNC4zNzYzNyA2MC41MDM2MzcsMzQuMjM0MTg5OCA1OS44MTg1MTI1LDMzLjk3Nzg2NDggTDU2LjU4OTkyNTQsNDAuMDgzNjA2IEw1OS4yNTQ0MDk5LDQ1LjE1OTA0MDkgQzYxLjUyMTgyMjEsNDQuMDI5NjA5IDY0LjM0MjMzNSw0NC4zODQwNTg0IDY2LjIyOTY3ODEsNDYuMjcyNDUyNiBMNjYuMjI5Njc4MSw0Ni4yNzI0NTI2IFogTTI2Ljk5NTU0NDYsMzguOTgzMjEwOSBMMzEuOTk2NDUzOSwzOC45ODMyMTA5IEwzMS45OTY0NTM5LDQwLjk4NTc0OTggTDI2Ljk5NTU0NDYsNDAuOTg1NzQ5OCBMMjYuOTk1NTQ0Niw0NS45OTIwOTcxIEwyNC45OTUxODA5LDQ1Ljk5MjA5NzEgTDI0Ljk5NTE4MDksNDAuOTg1NzQ5OCBMMTkuOTk0MjcxNyw0MC45ODU3NDk4IEwxOS45OTQyNzE3LDM4Ljk4MzIxMDkgTDI0Ljk5NTE4MDksMzguOTgzMjEwOSBMMjQuOTk1MTgwOSwzMy45NzY4NjM1IEwyNi45OTU1NDQ2LDMzLjk3Njg2MzUgTDI2Ljk5NTU0NDYsMzguOTgzMjEwOSBaIiBpZD0iQW1hem9uLUVNUl9JY29uXzY0X1NxdWlkIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Arch_Amazon-EMR_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg",
+      "sha256": "8549b81ce32a02f4ff775938e2cbd9bf37be7dc7d03117e376123a3d246f1fb5"
+    },
+    "aws-mwaa": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tTWFuYWdlZC1Xb3JrZmxvd3MtZm9yLUFwYWNoZS1BaXJmbG93XzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FtYXpvbi1NYW5hZ2VkLVdvcmtmbG93cy1mb3ItQXBhY2hlLUFpcmZsb3dfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9BcHBsaWNhdGlvbi1JbnRlZ3JhdGlvbiIgZmlsbD0iI0U3MTU3QiI+CiAgICAgICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PC9yZWN0PgogICAgICAgIDwvZz4KICAgICAgICA8ZyBpZD0iSWNvbi1TZXJ2aWNlLzY0L0FtYXpvbi1NYW5hZ2VkLVdvcmtmbG93cy1mb3ItQXBhY2hlLUFpcmZsb3dfNjQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyLjAwMDAwMCwgMTIuMDg0MDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik00OS4wODQsNDggQzQ2LjM3NCw0OCA0NC4xNjksNDUuNzk1IDQ0LjE2OSw0My4wODQgQzQ0LjE2OSw0MC4zNzQgNDYuMzc0LDM4LjE2OCA0OS4wODQsMzguMTY4IEM1MS43OTUsMzguMTY4IDU0LDQwLjM3NCA1NCw0My4wODQgQzU0LDQ1Ljc5NSA1MS43OTUsNDggNDkuMDg0LDQ4IEw0OS4wODQsNDggWiBNNDkuMDg0LDM2LjE2OCBDNDUuMjcxLDM2LjE2OCA0Mi4xNjksMzkuMjcxIDQyLjE2OSw0My4wODQgQzQyLjE2OSw0Ni44OTcgNDUuMjcxLDUwIDQ5LjA4NCw1MCBDNTIuODk3LDUwIDU2LDQ2Ljg5NyA1Niw0My4wODQgQzU2LDM5LjI3MSA1Mi44OTcsMzYuMTY4IDQ5LjA4NCwzNi4xNjggTDQ5LjA4NCwzNi4xNjggWiBNNDkuMDg0LDMzIEM0Ni4zNzQsMzMgNDQuMTY5LDMwLjc5NSA0NC4xNjksMjguMDg0IEM0NC4xNjksMjUuMzc0IDQ2LjM3NCwyMy4xNjggNDkuMDg0LDIzLjE2OCBDNTEuNzk1LDIzLjE2OCA1NCwyNS4zNzQgNTQsMjguMDg0IEM1NCwzMC43OTUgNTEuNzk1LDMzIDQ5LjA4NCwzMyBMNDkuMDg0LDMzIFogTTQ5LjA4NCwyMS4xNjggQzQ1LjI3MSwyMS4xNjggNDIuMTY5LDI0LjI3MSA0Mi4xNjksMjguMDg0IEM0Mi4xNjksMzEuODk3IDQ1LjI3MSwzNSA0OS4wODQsMzUgQzUyLjg5NywzNSA1NiwzMS44OTcgNTYsMjguMDg0IEM1NiwyNC4yNzEgNTIuODk3LDIxLjE2OCA0OS4wODQsMjEuMTY4IEw0OS4wODQsMjEuMTY4IFogTTQ5LjA4NCwxNy44MzIgQzQ2LjM3NCwxNy44MzIgNDQuMTY5LDE1LjYyNiA0NC4xNjksMTIuOTE2IEM0NC4xNjksMTAuMjA1IDQ2LjM3NCw4IDQ5LjA4NCw4IEM1MS43OTUsOCA1NCwxMC4yMDUgNTQsMTIuOTE2IEM1NCwxNS42MjYgNTEuNzk1LDE3LjgzMiA0OS4wODQsMTcuODMyIEw0OS4wODQsMTcuODMyIFogTTQ5LjA4NCw2IEM0NS4yNzEsNiA0Mi4xNjksOS4xMDMgNDIuMTY5LDEyLjkxNiBDNDIuMTY5LDE2LjcyOSA0NS4yNzEsMTkuODMyIDQ5LjA4NCwxOS44MzIgQzUyLjg5NywxOS44MzIgNTYsMTYuNzI5IDU2LDEyLjkxNiBDNTYsOS4xMDMgNTIuODk3LDYgNDkuMDg0LDYgTDQ5LjA4NCw2IFogTTU2LDAgTDU2LDIgTDM4LDIgTDM4LDU0IEw1Niw1NCBMNTYsNTYgTDM3LDU2IEMzNi40NDcsNTYgMzYsNTUuNTUyIDM2LDU1IEwzNiwyOSBMMjAuMTA1LDI5IEwyMC4xMDUsMjcgTDM2LDI3IEwzNiwxIEMzNiwwLjQ0OCAzNi40NDcsMCAzNywwIEw1NiwwIFogTTIsMzQuMzMzIEwyLDIxLjY2NyBMMTMuODc1LDI4IEwyLDM0LjMzMyBaIE0xNi40NzEsMjcuMTE4IEwxLjQ3MSwxOS4xMTggQzEuMTU5LDE4Ljk1MSAwLjc4NiwxOC45NjIgMC40ODUsMTkuMTQzIEMwLjE4NSwxOS4zMjMgMCwxOS42NDkgMCwyMCBMMCwzNiBDMCwzNi4zNTEgMC4xODUsMzYuNjc3IDAuNDg1LDM2Ljg1NyBDMC42NDQsMzYuOTUyIDAuODIxLDM3IDEsMzcgQzEuMTYxLDM3IDEuMzIzLDM2Ljk2MSAxLjQ3MSwzNi44ODIgTDE2LjQ3MSwyOC44ODIgQzE2Ljc5NywyOC43MDggMTcsMjguMzY5IDE3LDI4IEMxNywyNy42MzEgMTYuNzk3LDI3LjI5MiAxNi40NzEsMjcuMTE4IEwxNi40NzEsMjcuMTE4IFogTTIsMTQgTDE0LDE0IEwxNCwyIEwyLDIgTDIsMTQgWiBNMSwxNiBMMTUsMTYgQzE1LjU1MywxNiAxNiwxNS41NTIgMTYsMTUgTDE2LDEgQzE2LDAuNDQ4IDE1LjU1MywwIDE1LDAgTDEsMCBDMC40NDcsMCAwLDAuNDQ4IDAsMSBMMCwxNSBDMCwxNS41NTIgMC40NDcsMTYgMSwxNiBMMSwxNiBaIE04LjI1OCw1NCBDNC44MDgsNTQgMiw1MS4xOTIgMiw0Ny43NDIgQzIsNDQuMjkxIDQuODA4LDQxLjQ4NCA4LjI1OCw0MS40ODQgQzExLjcwOSw0MS40ODQgMTQuNTE3LDQ0LjI5MSAxNC41MTcsNDcuNzQyIEMxNC41MTcsNTEuMTkyIDExLjcwOSw1NCA4LjI1OCw1NCBMOC4yNTgsNTQgWiBNOC4yNTgsMzkuNDg0IEMzLjcwNCwzOS40ODQgMCw0My4xODggMCw0Ny43NDIgQzAsNTIuMjk1IDMuNzA0LDU2IDguMjU4LDU2IEMxMi44MTIsNTYgMTYuNTE3LDUyLjI5NSAxNi41MTcsNDcuNzQyIEMxNi41MTcsNDMuMTg4IDEyLjgxMiwzOS40ODQgOC4yNTgsMzkuNDg0IEw4LjI1OCwzOS40ODQgWiIgaWQ9IkZpbGwtMSI+PC9wYXRoPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+",
+      "name": "Arch_Amazon-Managed-Workflows-for-Apache-Airflow_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Managed-Workflows-for-Apache-Airflow_64.svg",
+      "sha256": "1c82841f4ca45455b17679795d7d79b733d859bff5e62cd9584a3f678215e20f"
+    },
+    "aws-cloudwatch": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tQ2xvdWRXYXRjaF82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tQ2xvdWRXYXRjaF82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L01hbmFnZW1lbnQtR292ZXJuYW5jZSIgZmlsbD0iI0U3MTU3QiI+CiAgICAgICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PC9yZWN0PgogICAgICAgIDwvZz4KICAgICAgICA8cGF0aCBkPSJNNTUuMDU5MjMxNSw0Ni43NzczNzA3IEM1NS4wNTkyMzE1LDQyLjg2ODAyODEgNTEuODU3NTU4OCwzOS42ODc2MzA1IDQ3LjkyMjA2NDYsMzkuNjg3NjMwNSBDNDMuOTg2NTcwNSwzOS42ODc2MzA1IDQwLjc4NTkwMyw0Mi44NjgwMjgxIDQwLjc4NTkwMyw0Ni43NzczNzA3IEM0MC43ODU5MDMsNTAuNjg2NzEzMyA0My45ODY1NzA1LDUzLjg2NzExMDggNDcuOTIyMDY0Niw1My44NjcxMTA4IEM1MS44NTc1NTg4LDUzLjg2NzExMDggNTUuMDU5MjMxNSw1MC42ODY3MTMzIDU1LjA1OTIzMTUsNDYuNzc3MzcwNyBNNTcuMDY5NzAxMSw0Ni43NzczNzA3IEM1Ny4wNjk3MDExLDUxLjc4ODExOTQgNTIuOTY2MzMyNyw1NS44NjQyMjA3IDQ3LjkyMjA2NDYsNTUuODY0MjIwNyBDNDIuODc4ODAxOCw1NS44NjQyMjA3IDM4Ljc3NTQzMzQsNTEuNzg4MTE5NCAzOC43NzU0MzM0LDQ2Ljc3NzM3MDcgQzM4Ljc3NTQzMzQsNDEuNzY2NjIxOSA0Mi44Nzg4MDE4LDM3LjY5MDUyMDYgNDcuOTIyMDY0NiwzNy42OTA1MjA2IEM1Mi45NjYzMzI3LDM3LjY5MDUyMDYgNTcuMDY5NzAxMSw0MS43NjY2MjE5IDU3LjA2OTcwMTEsNDYuNzc3MzcwNyBNNjUuNTA5NjUyMiw2MC40NzM1NTA0IEw1OC41MDExNTU0LDU0LjIwMjYyNTMgQzU3LjkzNTIwODIsNTQuOTk0NDc5NCA1Ny4yODA4MDA0LDU1LjcxNzQzMzIgNTYuNTU0MDE1Niw1Ni4zNjM0OTgyIEw2My41NTI0NjAxLDYyLjYzMzQyNDggQzY0LjE0OTU2OTYsNjMuMTY4NjUwMiA2NS4wNzg0MDY1LDYzLjExODcyMjUgNjUuNjE4MjE3Niw2Mi41MjU1ODA4IEM2Ni4xNTUwMTMsNjEuOTMyNDM5MiA2Ni4xMDY3NjE3LDYxLjAxMDc3MyA2NS41MDk2NTIyLDYwLjQ3MzU1MDQgTTQ3LjkyMjA2NDYsNTcuNjYxNjE5NyBDNTMuOTY0NTMwOSw1Ny42NjE2MTk3IDU4Ljg4MDEyODksNTIuNzc4Njg1OSA1OC44ODAxMjg5LDQ2Ljc3NzM3MDcgQzU4Ljg4MDEyODksNDAuNzc1MDU2OSA1My45NjQ1MzA5LDM1Ljg5MzEyMTcgNDcuOTIyMDY0NiwzNS44OTMxMjE3IEM0MS44ODA2MDM2LDM1Ljg5MzEyMTcgMzYuOTY1MDA1Niw0MC43NzUwNTY5IDM2Ljk2NTAwNTYsNDYuNzc3MzcwNyBDMzYuOTY1MDA1Niw1Mi43Nzg2ODU5IDQxLjg4MDYwMzYsNTcuNjYxNjE5NyA0Ny45MjIwNjQ2LDU3LjY2MTYxOTcgTTY3LjExMTk5NjUsNjMuODYyNjQ1OSBDNjYuNDI2NDI2NCw2NC42MTY1NTQ5IDY1LjQ3ODQ5LDY1IDY0LjUyODU0MzEsNjUgQzYzLjcwMDIyOTYsNjUgNjIuODY5OTA1Nyw2NC43MDg0MjIgNjIuMjA3NDU2LDY0LjExNzI3NzQgTDU0LjkzMDU2MTUsNTcuNTk4NzEwNyBDNTIuOTA3MDIzOSw1OC44OTY4MzIxIDUwLjUwNTUxOCw1OS42NTg3Mjk2IDQ3LjkyMjA2NDYsNTkuNjU4NzI5NiBDNDAuNzcxODI5Nyw1OS42NTg3Mjk2IDM0Ljk1NDUzNjEsNTMuODgwMDkyMSAzNC45NTQ1MzYxLDQ2Ljc3NzM3MDcgQzM0Ljk1NDUzNjEsMzkuNjc0NjQ5MyA0MC43NzE4Mjk3LDMzLjg5NjAxMTggNDcuOTIyMDY0NiwzMy44OTYwMTE4IEM1NS4wNzMzMDQ4LDMzLjg5NjAxMTggNjAuODkwNTk4NSwzOS42NzQ2NDkzIDYwLjg5MDU5ODUsNDYuNzc3MzcwNyBDNjAuODkwNTk4NSw0OC44MTU0MjEzIDYwLjM5OTAzODcsNTAuNzM2NjQxMSA1OS41NDY1OTk2LDUyLjQ1MTE1OTkgTDY2Ljg1NTY2MTYsNTguOTkwNjk2MyBDNjguMjc1MDUzMSw2MC4yNjU4NTEgNjguMzg5NjQ5OSw2Mi40NDk2OTA3IDY3LjExMTk5NjUsNjMuODYyNjQ1OSBNMjEuMjgwMzI3NCwyOS4zOTI1MjkgQzIxLjI4MDMyNzQsMjkuOTExNzc3NiAyMS4zMTI0OTQ5LDMwLjQyOTAyOSAyMS4zNzM4MTQzLDMwLjkyOTMwNTEgQzIxLjQwODk5NzUsMzEuMjEzODkzMiAyMS4zMjA1MzY4LDMxLjQ5ODQ4MTQgMjEuMTI5NTQyMiwzMS43MTMxNzA3IEMyMC45Nzc3NTE4LDMxLjg4MzkyMzYgMjAuNzczNjg5MSwzMS45OTY3NjAzIDIwLjU1MDUyNywzMi4wMzQ3MDU0IEMxOC4wNzg2NTQ3LDMyLjY2ODc4NzggMTQuMDEwNDY5NSwzNC41ODgwMTA0IDE0LjAxMDQ2OTUsNDAuMzQ1Njc4MiBDMTQuMDEwNDY5NSw0NC42OTMzODY1IDE2LjQyNDAzODIsNDcuMDkyOTE0MSAxOC40NDk1ODYzLDQ4LjM0MTEwNzcgQzE5LjE0MTE4NzgsNDguNzc0NDgwNiAxOS45NTk0NDg5LDQ5LjAwNTE0NjggMjAuODIyOTQ1Niw0OS4wMTQxMzM4IEwzMi45NDUwNzE3LDQ5LjAyNTExNzkgTDMyLjk0MzA2MTMsNTEuMDIyMjI3OCBMMjAuODExODg4LDUxLjAxMTI0MzcgQzE5LjU2NjQwMjEsNTAuOTk4MjYyNSAxOC4zODQyNDYsNTAuNjYwNzUwOSAxNy4zODQwMzc0LDUwLjAzNDY1NjkgQzE1LjM3NjU4MzYsNDguNzk3NDQ3NCAxMiw0NS44ODk2NTUzIDEyLDQwLjM0NTY3ODIgQzEyLDMzLjY2MjM1IDE2LjU5OTk1NDMsMzEuMTkxOTI1IDE5LjMwMDAxNDksMzAuMzE5MTg4IEMxOS4yNzk5MTAyLDMwLjAxMTYzMzEgMTkuMjY5ODU3OSwyOS43MDIwODEgMTkuMjY5ODU3OSwyOS4zOTI1MjkgQzE5LjI2OTg1NzksMjMuOTMyNDMwNSAyMi45OTgyNzM3LDE4LjI2OTYyNTQgMjcuOTQyMDE4MywxNi4yMjE1ODkyIEMzMy43MjQxMjg3LDEzLjgxNTA3MTcgMzkuODUwMDI5NCwxNS4wMDgzNDQ5IDQ0LjMyNjMzOTksMTkuNDEwOTczNyBDNDUuNzEzNTYzOCwyMC43NzQ5OTk4IDQ2Ljg1NDUwNTMsMjIuNDMxNjAyNCA0Ny43MzAwNjQ4LDI0LjM0NzgyOTQgQzQ4LjkwNjE4OTUsMjMuMzgwMjI5NiA1MC4zNTU3MzgsMjIuODQ2MDAyNyA1MS44ODM2OTQ5LDIyLjg0NjAwMjcgQzU0Ljg4NjMzMTIsMjIuODQ2MDAyNyA1OC4yNjU5MzA1LDI1LjEwOTcyNjggNTguODY4MDY2MSwzMC4wNjA1NjIyIEM2MS42Nzk3MDc4LDMwLjcwNDYzMDIgNjcuNjIwNjQ1MywzMi45NTUzNzMxIDY3LjYyMDY0NTMsNDAuNDIyNTY3IEM2Ny42MjA2NDUzLDQzLjQwNDI1MjEgNjYuNjc5NzQ1NSw0NS44NjY2ODg2IDY0LjgyMzA3NjksNDcuNzQxOTc0OCBMNjMuMzg5NjEyMSw0Ni4zNDEwMDIyIEM2NC44NjMyODYzLDQ0Ljg1MzE1NTMgNjUuNjEwMTc1Nyw0Mi44NjIwMzY3IDY1LjYxMDE3NTcsNDAuNDIyNTY3IEM2NS42MTAxNzU3LDMzLjg5MTAxOSA2MC4xMDU1MTAxLDMyLjI2NjM3MDEgNTcuNzM3MTc3LDMxLjg3MTk0MDkgQzU3LjQ2Nzc3NDEsMzEuODI3MDA2IDU3LjIyOTUzMzQsMzEuNjc1MjI1NiA1Ny4wNzU3MzI1LDMxLjQ1MTU0OTMgQzU2LjkyNTk1MjUsMzEuMjM1ODYxNCA1Ni44Njg2NTQxLDMwLjk3MTI0NDQgNTYuOTEzODg5NywzMC43MTQ2MTU3IEM1Ni41ODUxNzc5LDI2LjY2MDQ4MjYgNTQuMTYwNTUxNiwyNC44NDMxMTI2IDUxLjg4MzY5NDksMjQuODQzMTEyNiBDNTAuNDQ3MjE0NCwyNC44NDMxMTI2IDQ5LjEwMDE5OTgsMjUuNTM4MTA2OSA0OC4xODc0NDY2LDI2Ljc1MDM1MjYgQzQ3Ljk2NTI4OTcsMjcuMDQzOTI3NyA0Ny42MDQ0MTA1LDI3LjE5MzcxMSA0Ny4yMzQ0ODQxLDI3LjEzOTc4OSBDNDYuODY5NTgzOCwyNy4wODU4NjcgNDYuNTYyOTg3MiwyNi44MzYyMjgzIDQ2LjQzNzMzMjksMjYuNDkxNzI2OCBDNDUuNjE0MDQ1NiwyNC4yMjYwMDU3IDQ0LjQyNzg2ODYsMjIuMzIwNzYyOCA0Mi45MTE5NzQ1LDIwLjgzMDkxODggQzM5LjAzMjc3MzUsMTcuMDE1NDQwNCAzMy43MjgxNDk2LDE1Ljk4MDkzNzQgMjguNzE3MDU0MywxOC4wNjQ5MjE2IEMyNC41NDYzMzUyLDE5Ljc5MjQyMTcgMjEuMjgwMzI3NCwyNC43NjcyMjI0IDIxLjI4MDMyNzQsMjkuMzkyNTI5IiBpZD0iQW1hem9uLUNsb3VkV2F0Y2hfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=",
+      "name": "Arch_Amazon-CloudWatch_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg",
+      "sha256": "a84b5b88172ab39170eaa6154345332d755758a37cda6a5580981cf679e01c0b"
+    },
+    "aws-sns": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tU2ltcGxlLU5vdGlmaWNhdGlvbi1TZXJ2aWNlXzY0PC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS82NC9BcmNoX0FtYXpvbi1TaW1wbGUtTm90aWZpY2F0aW9uLVNlcnZpY2VfNjQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1CRy82NC9BcHBsaWNhdGlvbi1JbnRlZ3JhdGlvbiIgZmlsbD0iI0U3MTU3QiI+CiAgICAgICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PC9yZWN0PgogICAgICAgIDwvZz4KICAgICAgICA8cGF0aCBkPSJNMTcsMzggQzE4LjEwMywzOCAxOSwzOC44OTcgMTksNDAgQzE5LDQxLjEwMyAxOC4xMDMsNDIgMTcsNDIgQzE1Ljg5Nyw0MiAxNSw0MS4xMDMgMTUsNDAgQzE1LDM4Ljg5NyAxNS44OTcsMzggMTcsMzggTDE3LDM4IFogTTQxLDY0IEMyOS4zMTQsNjQgMTkuMjg5LDU1LjQ2NiAxNy4xOTQsNDMuOTggQzE4Ljk2NSw0My44OTQgMjAuNDI3LDQyLjY1OSAyMC44NTcsNDEgTDI3LDQxIEwyNywzOSBMMjAuODU3LDM5IEMyMC40MjcsMzcuMzQyIDE4Ljk2NiwzNi4xMDcgMTcuMTk1LDM2LjAyIEMxOS4yODUsMjQuNzEgMjkuNTExLDE2IDQxLDE2IEM0NS4zMTMsMTYgNDkuODMyLDE3LjYyMiA1NC40MjksMjAuODIxIEw1NS41NzEsMTkuMTc5IEM1MC42MzMsMTUuNzQzIDQ1LjczLDE0IDQxLDE0IEMyOC4yNywxNCAxNi45NDksMjMuODY1IDE1LjA2MywzNi41MjEgQzEzLjgzOSwzNy4yMDcgMTMsMzguNSAxMyw0MCBDMTMsNDEuNSAxMy44MzksNDIuNzkzIDE1LjA2Myw0My40NzggQzE2Ljk3LDU2LjM0MSAyOC4wNTYsNjYgNDEsNjYgQzQ2LjQwNyw2NiA1MS45NDIsNjQuMTU3IDU2LjU4NSw2MC44MTEgTDU1LjQxNSw1OS4xODkgQzUxLjExLDYyLjI5MiA0NS45OTEsNjQgNDEsNjQgTDQxLDY0IFogTTMwLjEwMSwzNi40NDIgQzMxLjk1NSwzNi44OTUgMzQuMjc1LDM3IDM2LDM3IEMzNy42NDIsMzcgMzkuODIzLDM2LjkwNSA0MS42MjksMzYuNTA2IEwzNy4xMDUsNDUuNTUzIEMzNy4wMzYsNDUuNjkxIDM3LDQ1Ljg0NSAzNyw0NiBMMzcsNTAuNDUzIEMzNi4xOTksNTAuOTY0IDM0LjgzMyw1MS44MTIgMzQsNTEuOTg2IEwzNCw0NiBDMzQsNDUuODY4IDMzLjk3NCw0NS43MzcgMzMuOTIzLDQ1LjYxNSBMMzAuMTAxLDM2LjQ0MiBaIE0zNiwzMyBDNDAuMDI1LDMzIDQyLjE3NCwzMy42MDQgNDIuODQxLDM0IEM0Mi4xNzQsMzQuMzk2IDQwLjAyNSwzNSAzNiwzNSBDMzEuOTc1LDM1IDI5LjgyNiwzNC4zOTYgMjkuMTU5LDM0IEMyOS44MjYsMzMuNjA0IDMxLjk3NSwzMyAzNiwzMyBMMzYsMzMgWiBNMzMsNTQgTDM0LDU0IEMzNC4wNDMsNTQgMzQuMDg2LDUzLjk5NyAzNC4xMjgsNTMuOTkyIEMzNS4zNTIsNTMuODMzIDM2LjkwOSw1Mi44ODcgMzguMjcyLDUyLjAxMyBMMzguNTM1LDUxLjg0NSBDMzguODI0LDUxLjY2MSAzOSw1MS4zNDIgMzksNTEgTDM5LDQ2LjIzNiBMNDQuNTU5LDM1LjEyIEM0NC44MzMsMzQuODAxIDQ1LDM0LjQzNCA0NSwzNCBDNDUsMzEuMzkgMzkuMzYxLDMxIDM2LDMxIEMzMi42MzksMzEgMjcsMzEuMzkgMjcsMzQgQzI3LDM0LjM2NiAyNy4xMiwzNC42ODQgMjcuMzIsMzQuOTY3IEwzMiw0Ni4yIEwzMiw1MyBDMzIsNTMuNTUyIDMyLjQ0Nyw1NCAzMyw1NCBMMzMsNTQgWiBNNjIsNTMgQzYzLjEwMyw1MyA2NCw1My44OTcgNjQsNTUgQzY0LDU2LjEwMyA2My4xMDMsNTcgNjIsNTcgQzYwLjg5Nyw1NyA2MCw1Ni4xMDMgNjAsNTUgQzYwLDUzLjg5NyA2MC44OTcsNTMgNjIsNTMgTDYyLDUzIFogTTYyLDIzIEM2My4xMDMsMjMgNjQsMjMuODk3IDY0LDI1IEM2NCwyNi4xMDMgNjMuMTAzLDI3IDYyLDI3IEM2MC44OTcsMjcgNjAsMjYuMTAzIDYwLDI1IEM2MCwyMy44OTcgNjAuODk3LDIzIDYyLDIzIEw2MiwyMyBaIE02NCwzOCBDNjUuMTAzLDM4IDY2LDM4Ljg5NyA2Niw0MCBDNjYsNDEuMTAzIDY1LjEwMyw0MiA2NCw0MiBDNjIuODk3LDQyIDYyLDQxLjEwMyA2Miw0MCBDNjIsMzguODk3IDYyLjg5NywzOCA2NCwzOCBMNjQsMzggWiBNNTQsNDEgTDYwLjE0Myw0MSBDNjAuNTg5LDQyLjcyIDYyLjE0Miw0NCA2NCw0NCBDNjYuMjA2LDQ0IDY4LDQyLjIwNiA2OCw0MCBDNjgsMzcuNzk0IDY2LjIwNiwzNiA2NCwzNiBDNjIuMTQyLDM2IDYwLjU4OSwzNy4yOCA2MC4xNDMsMzkgTDU0LDM5IEw1NCwyNiBMNTguMTQzLDI2IEM1OC41ODksMjcuNzIgNjAuMTQyLDI5IDYyLDI5IEM2NC4yMDYsMjkgNjYsMjcuMjA2IDY2LDI1IEM2NiwyMi43OTQgNjQuMjA2LDIxIDYyLDIxIEM2MC4xNDIsMjEgNTguNTg5LDIyLjI4IDU4LjE0MywyNCBMNTMsMjQgQzUyLjQ0NywyNCA1MiwyNC40NDggNTIsMjUgTDUyLDM5IEw0NSwzOSBMNDUsNDEgTDUyLDQxIEw1Miw1NSBDNTIsNTUuNTUyIDUyLjQ0Nyw1NiA1Myw1NiBMNTguMTQzLDU2IEM1OC41ODksNTcuNzIgNjAuMTQyLDU5IDYyLDU5IEM2NC4yMDYsNTkgNjYsNTcuMjA2IDY2LDU1IEM2Niw1Mi43OTQgNjQuMjA2LDUxIDYyLDUxIEM2MC4xNDIsNTEgNTguNTg5LDUyLjI4IDU4LjE0Myw1NCBMNTQsNTQgTDU0LDQxIFoiIGlkPSJBV1MtU2ltcGxlLU5vdGlmaWNhdGlvbi1TZXJ2aWNlX0ljb25fNjRfU3F1aWQiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICAgIDwvZz4KPC9zdmc+",
+      "name": "Arch_Amazon-Simple-Notification-Service_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg",
+      "sha256": "f0781cd57174dd2ddfe2d2033566c73f5c0bf8192610eec5194e7a7756187dfe"
+    },
+    "aws-lakeformation": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BV1MtTGFrZS1Gb3JtYXRpb25fNjQ8L3RpdGxlPgogICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLzY0L0FyY2hfQVdTLUxha2UtRm9ybWF0aW9uXzY0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQW5hbHl0aWNzIiBmaWxsPSIjOEM0RkZGIj4KICAgICAgICAgICAgPHJlY3QgaWQ9IlJlY3RhbmdsZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48L3JlY3Q+CiAgICAgICAgPC9nPgogICAgICAgIDxwYXRoIGQ9Ik01My45MzcyMDk2LDQ1LjIxMSBDNTQuNzAwMTkzNyw0Ni4xMDEgNTUuODMzMTcwMSw0Ni42NjYgNTcuMDk0MTQzOSw0Ni42NjYgQzU5LjM4NjA5NjEsNDYuNjY2IDYxLjI1MDA1NzMsNDQuODAxIDYxLjI1MDA1NzMsNDIuNTA5IEw1OS4yNTAwOTksNDIuNTA5IEM1OS4yNTAwOTksNDMuNjk5IDU4LjI4MzExOTEsNDQuNjY2IDU3LjA5NDE0MzksNDQuNjY2IEM1NS45MDUxNjg2LDQ0LjY2NiA1NC45MzcxODg4LDQzLjY5OSA1NC45MzcxODg4LDQyLjUwOSBMNTIuOTM3MjMwNSw0Mi41MDkgQzUyLjkzNzIzMDUsNDMuNjk5IDUxLjk3MDI1MDYsNDQuNjY2IDUwLjc4MTI3NTQsNDQuNjY2IEM0OS41OTEzMDAyLDQ0LjY2NiA0OC42MjQzMjAzLDQzLjY5OSA0OC42MjQzMjAzLDQyLjUwOSBMNDYuNjI0MzYyLDQyLjUwOSBDNDYuNjI0MzYyLDQzLjY5OSA0NS42NTYzODIyLDQ0LjY2NiA0NC40Njc0MDY5LDQ0LjY2NiBDNDMuMjc4NDMxNyw0NC42NjYgNDIuMzEwNDUxOSw0My42OTkgNDIuMzEwNDUxOSw0Mi41MDkgTDQwLjMxMDQ5MzUsNDIuNTA5IEM0MC4zMTA0OTM1LDQzLjY5OSAzOS4zNDI1MTM3LDQ0LjY2NiAzOC4xNTQ1Mzg0LDQ0LjY2NiBMMzguMTU0NTM4NCw0Ni42NjYgQzM5LjQxNjUxMjIsNDYuNjY2IDQwLjU0NzQ4ODYsNDYuMTAxIDQxLjMxMDQ3MjcsNDUuMjExIEM0Mi4wNzM0NTY4LDQ2LjEwMSA0My4yMDY0MzMyLDQ2LjY2NiA0NC40Njc0MDY5LDQ2LjY2NiBDNDUuNzI5MzgwNiw0Ni42NjYgNDYuODYxMzU3MSw0Ni4xMDEgNDcuNjI0MzQxMiw0NS4yMTEgQzQ4LjM4NjMyNTMsNDYuMTAxIDQ5LjUxOTMwMTcsNDYuNjY2IDUwLjc4MTI3NTQsNDYuNjY2IEM1Mi4wNDIyNDkxLDQ2LjY2NiA1My4xNzQyMjU1LDQ2LjEwMSA1My45MzcyMDk2LDQ1LjIxMSBMNTMuOTM3MjA5Niw0NS4yMTEgWiBNNTMuMDU5MjI3OSwzMS42MDUgTDUxLjA1OTI2OTYsMzEuNjA1IEM1MS4wNTkyNjk2LDMyLjc5NCA1MC4wOTEyODk4LDMzLjc2MSA0OC45MDIzMTQ1LDMzLjc2MSBDNDcuNzEzMzM5MywzMy43NjEgNDYuNzQ2MzU5NSwzMi43OTQgNDYuNzQ2MzU5NSwzMS42MDUgTDQ0Ljc0NjQwMTEsMzEuNjA1IEM0NC43NDY0MDExLDMyLjc5NCA0My43Nzg0MjEzLDMzLjc2MSA0Mi41ODg0NDYxLDMzLjc2MSBDNDEuNDAwNDcwOCwzMy43NjEgNDAuNDMyNDkxLDMyLjc5NCA0MC40MzI0OTEsMzEuNjA1IEwzOC40MzI1MzI3LDMxLjYwNSBDMzguNDMyNTMyNywzMi43OTQgMzcuNDY0NTUyOCwzMy43NjEgMzYuMjc2NTc3NiwzMy43NjEgTDM2LjI3NjU3NzYsMzUuNzYxIEMzNy41Mzg1NTEzLDM1Ljc2MSAzOC42Njk1Mjc3LDM1LjE5NiAzOS40MzI1MTE4LDM0LjMwNiBDNDAuMTk1NDk1OSwzNS4xOTYgNDEuMzI3NDcyMywzNS43NjEgNDIuNTg4NDQ2MSwzNS43NjEgQzQzLjg1MDQxOTgsMzUuNzYxIDQ0Ljk4MzM5NjIsMzUuMTk2IDQ1Ljc0NjM4MDMsMzQuMzA2IEM0Ni41MDgzNjQ0LDM1LjE5NiA0Ny42NDAzNDA4LDM1Ljc2MSA0OC45MDIzMTQ1LDM1Ljc2MSBDNTAuMTY0Mjg4MiwzNS43NjEgNTEuMjk2MjY0NywzNS4xOTYgNTIuMDU5MjQ4OCwzNC4zMDYgQzUyLjgyMjIzMjksMzUuMTk2IDUzLjk1NDIwOTMsMzUuNzYxIDU1LjIxNTE4MywzNS43NjEgTDU1LjIxNTE4MywzMy43NjEgQzU0LjAyNzIwNzgsMzMuNzYxIDUzLjA1OTIyNzksMzIuNzk0IDUzLjA1OTIyNzksMzEuNjA1IEw1My4wNTkyMjc5LDMxLjYwNSBaIE0zNy4yMDU1NTgyLDU4LjkyMyBDMzguNDY2NTMxOSw1OC45MjMgMzkuNTk4NTA4NCw1OC4zNTggNDAuMzYxNDkyNSw1Ny40NjggQzQxLjEyNDQ3NjYsNTguMzU4IDQyLjI1NjQ1Myw1OC45MjMgNDMuNTE4NDI2Nyw1OC45MjMgQzQ0Ljc4MDQwMDQsNTguOTIzIDQ1LjkxMjM3NjgsNTguMzU4IDQ2LjY3NDM2MSw1Ny40NjggQzQ3LjQzNzM0NTEsNTguMzU4IDQ4LjU2OTMyMTUsNTguOTIzIDQ5LjgzMTI5NTIsNTguOTIzIEw0OS44MzEyOTUyLDU2LjkyMyBDNDguNjQyMzIsNTYuOTIzIDQ3LjY3NDM0MDEsNTUuOTU2IDQ3LjY3NDM0MDEsNTQuNzY3IEw0NS42NzQzODE4LDU0Ljc2NyBDNDUuNjc0MzgxOCw1NS45NTYgNDQuNzA3NDAxOSw1Ni45MjMgNDMuNTE4NDI2Nyw1Ni45MjMgQzQyLjMyOTQ1MTUsNTYuOTIzIDQxLjM2MTQ3MTYsNTUuOTU2IDQxLjM2MTQ3MTYsNTQuNzY3IEwzOS4zNjE1MTMzLDU0Ljc2NyBDMzkuMzYxNTEzMyw1NS45NTYgMzguMzkzNTMzNSw1Ni45MjMgMzcuMjA1NTU4Miw1Ni45MjMgQzM2LjAxNTU4Myw1Ni45MjMgMzUuMDQ3NjAzMiw1NS45NTYgMzUuMDQ3NjAzMiw1NC43NjcgTDMzLjA0NzY0NDgsNTQuNzY3IEMzMy4wNDc2NDQ4LDU1Ljk1NiAzMi4wODA2NjUsNTYuOTIzIDMwLjg5MTY4OTgsNTYuOTIzIEwzMC44OTE2ODk4LDU4LjkyMyBDMzIuMTUzNjYzNSw1OC45MjMgMzMuMjg1NjM5OSw1OC4zNTggMzQuMDQ3NjI0LDU3LjQ2OCBDMzQuODEwNjA4MSw1OC4zNTggMzUuOTQzNTg0NSw1OC45MjMgMzcuMjA1NTU4Miw1OC45MjMgTDM3LjIwNTU1ODIsNTguOTIzIFogTTIzLjAwMDg1NDEsMjAgTDI0LjAwMDgzMzMsMjAgTDI0LjAwMDgzMzMsMTkgTDIzLjAwMDg1NDEsMTkgTDIzLjAwMDg1NDEsMjAgWiBNMjAuOTk5ODk1OCwyMSBMMjAuOTk5ODk1OCwxOCBDMjAuOTk5ODk1OCwxNy40NDcgMjEuNDQ3ODg2NSwxNyAyMi4wMDA4NzUsMTcgTDI1LjAwMDgxMjUsMTcgQzI1LjU1MjgwMSwxNyAyNi4wMDA3OTE3LDE3LjQ0NyAyNi4wMDA3OTE3LDE4IEwyNi4wMDA3OTE3LDIxIEMyNi4wMDA3OTE3LDIxLjU1MiAyNS41NTI4MDEsMjIgMjUuMDAwODEyNSwyMiBMMjIuMDAwODc1LDIyIEMyMS40NDc4ODY1LDIyIDIwLjk5OTg5NTgsMjEuNTUyIDIwLjk5OTg5NTgsMjEgTDIwLjk5OTg5NTgsMjEgWiBNMjkuMDAwNzI5MiwxNiBMMzAuMDAwNzA4MywxNiBMMzAuMDAwNzA4MywxNSBMMjkuMDAwNzI5MiwxNSBMMjkuMDAwNzI5MiwxNiBaIE0yNy4wMDA3NzA4LDE3IEwyNy4wMDA3NzA4LDE0IEMyNy4wMDA3NzA4LDEzLjQ0NyAyNy40NDc3NjE1LDEzIDI4LjAwMDc1LDEzIEwzMS4wMDA2ODc1LDEzIEMzMS41NTI2NzYsMTMgMzIuMDAwNjY2NywxMy40NDcgMzIuMDAwNjY2NywxNCBMMzIuMDAwNjY2NywxNyBDMzIuMDAwNjY2NywxNy41NTIgMzEuNTUyNjc2LDE4IDMxLjAwMDY4NzUsMTggTDI4LjAwMDc1LDE4IEMyNy40NDc3NjE1LDE4IDI3LjAwMDc3MDgsMTcuNTUyIDI3LjAwMDc3MDgsMTcgTDI3LjAwMDc3MDgsMTcgWiBNMzAuMDAwNzA4MywyMyBMMzEuMDAwNjg3NSwyMyBMMzEuMDAwNjg3NSwyMiBMMzAuMDAwNzA4MywyMiBMMzAuMDAwNzA4MywyMyBaIE0zMi4wMDA2NjY3LDIwIEMzMi41NTI2NTUyLDIwIDMzLjAwMDY0NTgsMjAuNDQ3IDMzLjAwMDY0NTgsMjEgTDMzLjAwMDY0NTgsMjQgQzMzLjAwMDY0NTgsMjQuNTUyIDMyLjU1MjY1NTIsMjUgMzIuMDAwNjY2NywyNSBMMjkuMDAwNzI5MiwyNSBDMjguNDQ3NzQwNywyNSAyOC4wMDA3NSwyNC41NTIgMjguMDAwNzUsMjQgTDI4LjAwMDc1LDIxIEMyOC4wMDA3NSwyMC40NDcgMjguNDQ3NzQwNywyMCAyOS4wMDA3MjkyLDIwIEwzMi4wMDA2NjY3LDIwIFogTTI4LjE4Nzc0NjEsMjguMDc1IEMyNy4xNzI3NjcyLDI4LjA3NSAyMy4zOTY4NDU5LDI4LjAzNiAyMC41NDU5MDUzLDI3LjUxMyBMMjYuODQ0Nzc0MSwzNy40NjUgQzI2Ljk0Njc3MTksMzcuNjI1IDI3LjAwMDc3MDgsMzcuODEgMjcuMDAwNzcwOCwzOCBMMjcuMDAwNzcwOCwzOS4yNjEgQzI3LjY5Mzc1NjQsMzkuNDI3IDI4LjM0ODc0MjcsMzkuNDMyIDI5LjAwMDcyOTIsMzkuMjc0IEwyOS4wMDA3MjkyLDM4IEMyOS4wMDA3MjkyLDM3LjgxMSAyOS4wNTM3MjgsMzcuNjI2IDI5LjE1NDcyNTksMzcuNDY1IEwzNS43MTY1ODkyLDI3LjUzIEMzMy41MTU2MzUxLDI3LjkyIDMwLjYxNTY5NTUsMjguMDc1IDI4LjE4Nzc0NjEsMjguMDc1IEwyOC4xODc3NDYxLDI4LjA3NSBaIE0xNy4wNjU5Nzc4LDI1LjU2NyBDMTcuMDU4OTc3OSwyNS41MiAxNy4wNDk5NzgxLDI1LjQzMSAxNy4wNDk5NzgxLDI1LjM4NCBDMTcuMDQ5OTc4MSwyNC43NjkgMTcuMDQ5OTc4MSwyMi44OTggMjYuOTgwNzcxMiwyMi43MDQgTDI3LjAxOTc3MDQsMjQuNzA0IEMyMy44MjE4MzcsMjQuNzY2IDIxLjQ1Nzg4NjMsMjUuMDcxIDIwLjExMDkxNDQsMjUuMzg0IEMyMS41ODE4ODM3LDI1LjcyNyAyNC4zMTA4MjY5LDI2LjA3NSAyOC4xODc3NDYxLDI2LjA3NSBDMzEuOTIyNjY4MywyNi4wNzUgMzQuNzEyNjEwMiwyNS43MzkgMzYuMjQ2NTc4MiwyNS4zODMgQzM1LjczNDU4ODksMjUuMjYyIDM1LjAyNDYwMzcsMjUuMTMgMzQuMDQ2NjI0LDI1LjAxMSBMMzQuMjg5NjE5LDIzLjAyNiBDMzcuODY1NTQ0NSwyMy40NjIgMzkuMzI0NTE0MSwyNC4xNDYgMzkuMzI0NTE0MSwyNS4zODQgQzM5LjMyNDUxNDEsMjUuNjQ4IDM5LjIyOTUxNjEsMjYuMDEgMzguODkwNTIzMSwyNi4zNTYgTDMxLjAwMDY4NzUsMzguMjg5IEwzMS4wMDA2ODc1LDQwIEMzMS4wMDA2ODc1LDQwLjQwOCAzMC43NTE2OTI3LDQwLjc3NSAzMC4zNzM3MDA1LDQwLjkyNyBDMjkuNjA0NzE2Niw0MS4yMzYgMjguODMyNzMyNyw0MS4zOSAyOC4wNDQ3NDkxLDQxLjM5IEMyNy4yNjY3NjUzLDQxLjM5IDI2LjQ3Mzc4MTgsNDEuMjM5IDI1LjY1NDc5ODksNDAuOTM4IEMyNS4yNjE4MDcsNDAuNzkzIDI1LjAwMDgxMjUsNDAuNDE5IDI1LjAwMDgxMjUsNDAgTDI1LjAwMDgxMjUsMzguMjkgTDE3LjMyNDk3MjQsMjYuMTYyIEMxNy4zMjI5NzI0LDI2LjE1OSAxNy4zMjA5NzI1LDI2LjE1NiAxNy4zMTg5NzI1LDI2LjE1MyBMMTcuMzEwOTcyNywyNi4xMzkgTDE3LjE2MTk3NTgsMjUuOTAzIEwxNy4xNzY5NzU1LDI1Ljg5MyBDMTcuMTIyOTc2NiwyNS43OTEgMTcuMDgyOTc3NCwyNS42ODIgMTcuMDY1OTc3OCwyNS41NjcgTDE3LjA2NTk3NzgsMjUuNTY3IFogTTI3LjAwMDc3MDgsNDUgTDI3LjAwMDc3MDgsNDIgTDI1LjAwMDgxMjUsNDIgTDI1LjAwMDgxMjUsNDQgTDIzLjAwMDg1NDEsNDQgQzIyLjYxMjg2MjIsNDQgMjIuMjU4ODY5Niw0NC4yMjQgMjIuMDk0ODczLDQ0LjU3NSBDMjEuOTI5ODc2NSw0NC45MjcgMjEuOTgzODc1Myw0NS4zNDIgMjIuMjMxODcwMiw0NS42NCBMMjcuMjMxNzY2LDUxLjY0IEMyNy40MjE3NjIsNTEuODY4IDI3LjcwMzc1NjIsNTIgMjguMDAwNzUsNTIgQzI4LjI5Njc0MzgsNTIgMjguNTc4NzM3OSw1MS44NjggMjguNzY4NzM0LDUxLjY0IEwzMy43Njg2Mjk4LDQ1LjY0IEMzNC4wMTY2MjQ3LDQ1LjM0MiAzNC4wNzA2MjM1LDQ0LjkyNyAzMy45MDU2MjcsNDQuNTc1IEMzMy43NDE2MzA0LDQ0LjIyNCAzMy4zODc2Mzc4LDQ0IDMzLjAwMDY0NTgsNDQgTDMxLjAwMDY4NzUsNDQgTDMxLjAwMDY4NzUsNDIgTDI5LjAwMDcyOTIsNDIgTDI5LjAwMDcyOTIsNDUgQzI5LjAwMDcyOTIsNDUuNTUyIDI5LjQ0NzcxOTgsNDYgMzAuMDAwNzA4Myw0NiBMMzAuODY1NjkwMyw0NiBMMjguMDAwNzUsNDkuNDM4IEwyNS4xMzQ4MDk3LDQ2IEwyNi4wMDA3OTE3LDQ2IEMyNi41NTI3ODAyLDQ2IDI3LjAwMDc3MDgsNDUuNTUyIDI3LjAwMDc3MDgsNDUgTDI3LjAwMDc3MDgsNDUgWiBNNjQsNDMgQzY0LDU2LjIzMyA1My4yMzMyMjQzLDY3IDM5Ljk5OTUsNjcgQzI2Ljc2Njc3NTcsNjcgMTYsNTYuMjMzIDE2LDQzIEMxNiwzOS4zNDIgMTYuODAxOTgzMywzNS44MzEgMTguMzgxOTUwNCwzMi41NjQgTDIwLjE4MjkxMjksMzMuNDM1IEMxOC43MzQ5NDMsMzYuNDI4IDE3Ljk5OTk1ODMsMzkuNjQ2IDE3Ljk5OTk1ODMsNDMgQzE3Ljk5OTk1ODMsNTUuMTMgMjcuODY5NzUyNyw2NSAzOS45OTk1LDY1IEM1Mi4xMzAyNDczLDY1IDYyLjAwMDA0MTcsNTUuMTMgNjIuMDAwMDQxNyw0MyBDNjIuMDAwMDQxNywzMC44NjkgNTIuMTMwMjQ3MywyMSAzOS45OTk1LDIxIEMzOC43MTM1MjY4LDIxIDM3LjQyNjU1MzYsMjEuMTExIDM2LjE3MjU3OTcsMjEuMzMxIEwzNS44Mjc1ODY5LDE5LjM2MSBDMzcuMTk0NTU4NCwxOS4xMjEgMzguNTk4NTI5MiwxOSAzOS45OTk1LDE5IEM1My4yMzMyMjQzLDE5IDY0LDI5Ljc2NiA2NCw0MyBMNjQsNDMgWiIgaWQ9IkFXUy1MYWtlLUZvcm1hdGlvbl9JY29uXzY0X1NxdWlkIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Arch_AWS-Lake-Formation_64.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Lake-Formation_64.svg",
+      "sha256": "c91be3ace19037185acbcd7780e65c6e6fe85fba507d2fdf8a2585047ee36363"
+    },
+    "aws-glue-catalog": {
+      "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDhweCIgaGVpZ2h0PSI0OHB4IiB2aWV3Qm94PSIwIDAgNDggNDgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1SZXNvdXJjZS9BbmFseXRpY3MvUmVzX0FXUy1HbHVlX0RhdGEtQ2F0YWxvZ180ODwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1SZXNvdXJjZS9BbmFseXRpY3MvUmVzX0FXUy1HbHVlX0RhdGEtQ2F0YWxvZ180OCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPHBhdGggZD0iTTIxLjMwNiwxOC4zNzUgQzIzLjY3OCwxOC45MzIgMjYuNjgsMTkgMjgsMTkgQzI5LjMyMSwxOSAzMi4zMjMsMTguOTMyIDM0LjY5NSwxOC4zNzUgTDI5LDI5Ljc2NCBMMjksMzMgTDI3LDMzIEwyNywyOS43NjQgTDIxLjMwNiwxOC4zNzUgWiBNMjgsMTUgQzMxLjk1LDE1IDM0LjU3MywxNS41NjEgMzUuNjE3LDE2IEMzNC41NzMsMTYuNDQxIDMxLjk1LDE3IDI4LDE3IEMyNC4wNTEsMTcgMjEuNDI5LDE2LjQ0MSAyMC4zODQsMTYgQzIxLjQyOSwxNS41NjEgMjQuMDUxLDE1IDI4LDE1IEwyOCwxNSBaIE0zMSwzNSBMMzEsMzAuMjM2IEwzNy42NDIsMTYuOTUyIEMzNy44NjgsMTYuNjc0IDM4LDE2LjM1OSAzOCwxNiBDMzgsMTMuMjE3IDMwLjM0NiwxMyAyOCwxMyBDMjUuNjU1LDEzIDE4LDEzLjIxNyAxOCwxNiBDMTgsMTYuMzU5IDE4LjEzMSwxNi42NzQgMTguMzU4LDE2Ljk1MiBMMjUsMzAuMjM2IEwyNSwzNSBMMzEsMzUgWiBNNCwyIEw5LDIgTDksNCBMNiw0IEw2LDQ0IEw5LDQ0IEw5LDQ2IEw0LDQ2IEw0LDIgWiBNMTYsNDIgTDQwLDQyIEw0MCw0MCBMMTYsNDAgTDE2LDQyIFogTTE2LDM4IEw0MCwzOCBMNDAsMzYgTDE2LDM2IEwxNiwzOCBaIE0xNiwxMiBMNDAsMTIgTDQwLDEwIEwxNiwxMCBMMTYsMTIgWiBNMTYsOCBMNDAsOCBMNDAsNiBMMTYsNiBMMTYsOCBaIE0xMyw0NCBMNDIsNDQgTDQyLDQgTDEzLDQgTDEzLDQ0IFogTTExLDQ2IEw0NCw0NiBMNDQsMiBMMTEsMiBMMTEsNDYgWiIgaWQ9Ikljb24tUmVzb3VyY2UvNDgvQVdTLUdsdWVfRGF0YS1DYXRhbG9nIiBmaWxsPSIjOEM0RkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==",
+      "name": "Res_AWS-Glue_Data-Catalog_48.svg",
+      "origin": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Resource-Icons_07312026/Res_Analytics/Res_AWS-Glue_Data-Catalog_48.svg",
+      "sha256": "d870d9c1e8fe9d3db69f754341438a4a366742697f6fc24f17a57aeb4a5b6b81"
+    }
+  }
+}
